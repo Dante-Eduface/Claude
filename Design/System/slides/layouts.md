@@ -38,3 +38,21 @@ Wissel af: wit, wit, navy, wit. Een navy slide markeert een overgang of een stat
 
 ## Bronnen
 Elke claim en elk cijfer krijgt zijn bron op de slide zelf, op `slide-caption` in `muted`, niet in een bronnenlijst aan het eind. Je moet "waar komt dat vandaan?" kunnen beantwoorden zonder door te klikken.
+
+## Achtergrond (afgesproken 28-11-2026)
+Lichte slides hebben Dantes gradient als achtergrond:
+
+```css
+background:
+  radial-gradient(ellipse 80% 45% at 90% 52%, #f9f8f7 0%, rgba(249,248,247,0) 100%),
+  linear-gradient(180deg, #dce7ee 0%, #e2edf1 20%, #ecf3f5 40%, #f4f6f6 55%, #eff3f3 70%, #e4edf1 90%, #dde8ee 100%);
+```
+
+Donkere slides zijn effen navy. Een deck is een mix van licht en donker, zodat je het verschil voelt, niet per se om en om. In de pptx staat de gradient als afbeelding achter de bewerkbare tekst.
+
+## Tekst (afgesproken 28-11-2026)
+Een slide heeft alleen een kop van een paar woorden en het beeld. Geen bijschrift, geen extra zin, geen scheidingslijn boven de voet. Wat erbij hoort zegt Dante zelf. Tekst komt er alleen bij als hij erom vraagt.
+
+## Logo's in de voet, Academica-deck (afgesproken 28-11-2026)
+Rechtsonder staat het Academica-logo links en het Eduface-logo rechts, met een verticaal lijntje ertussen. Op de titelslide staat in de witte kaart hetzelfde: Academica links, Eduface rechts. Dit geldt voor het Academica-deck. Voor een andere klant breder trekken alleen als Dante dat zegt.
+
