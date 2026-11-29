@@ -81,10 +81,14 @@ Salaris oktober 2.146,82 binnen op 28-10. De zorgpremie voor november (129,45) i
 
 | Pot | Stand | Peildatum |
 |---|---|---|
-| Betaalrekening | 2.105,97 | 27-11-2026 |
+| Betaalrekening | 1.879,44 | 27-11-2026 |
 | Curacao | 937,85 | 24-11-2026 |
 | Zorgverzekering | 74,75 | 24-11-2026 |
 | Savings | 0,25 | 02-10-2026 |
+
+**Het ticket naar de Dominicaanse Republiek kostte 221,03**, betaald via Booking.com op 27 november. Dat past binnen de speling, dus Curacao en de huurauto kunnen allebei doorgaan. Nog te bevestigen: of die reis een uitstapje is tijdens Curacao of een losse reis. Een ticket van 221 is te goedkoop voor een losse oversteek, dus waarschijnlijk een hop binnen de Cariben tijdens de drie weken. Staat als G24 open.
+
+**Derde keer dat de versheid van een bron misging.** De MT940-export van 29-11 08:24 miste twee transacties van 27 november: Booking.com 221,03 en SumUp 5,50. Het eindsaldo in die export was 2.105,97, terwijl de app 1.879,44 laat zien. **De MT940 loopt dus achter op de app, ook als hij later op de dag is aangemaakt.** Vraag bij twijfel om een screenshot van de app, of wacht een dag. De agenda op de pagina mist die twee posten tot de volgende export.
 
 **Het salaris komt op de 26e, niet op de 28e.** 2.146,82 van Blockbook op 26 november. Het volgende salarismoment is dus 26 december, en dat is het laatste voor hij op 26 januari vertrekt.
 
