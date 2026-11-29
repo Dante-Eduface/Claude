@@ -77,6 +77,19 @@ Salaris oktober 2.146,82 binnen op 28-10. De zorgpremie voor november (129,45) i
 - **Zorgpotje: 129 eruit op 21-10 om de NS-rekening van 167,60 te betalen.** Dat was het plan, en het werkte. Maar hij is nooit teruggestort, en de novemberpremie ging op 30-10 alsnog goed omdat het salaris twee dagen eerder binnenkwam. Dat was timing, geen buffer. Het potje staat nu op 0,30.
 - **Curaçao: 160 eruit tussen 18 en 27 oktober**, in zes stukjes met omschrijvingen als boodschappen, ei, friet voor de fam, eerste Picnic-bestelling en broek laten maken. Dat is precies het patroon van augustus en september: het potje wordt de boodschappenpot zodra de rekening krap staat.
 
+### 29-11-2026: overboekingen gedaan
+
+Dante meldt dat hij de bedragen heeft overgemaakt. Aangenomen dat het de twee geadviseerde zijn, 55 naar het zorgpotje en 381 naar Curacao. Te corrigeren zodra de volgende export binnen is.
+
+| Pot | Stand | Doel |
+|---|---|---|
+| Betaalrekening | 1.443,44 | december mee door |
+| Curacao | 1.318,85 | 1.700, nog 381 op 26 december |
+| Zorgverzekering | 129,75 | vol |
+| Savings | 0,25 | wordt mogelijk het huurautopotje |
+
+**Dit is de tweede maand op rij dat het salaris meteen verdeeld is in plaats van blijven staan.** In augustus, september en oktober bleef het op de betaalrekening en lekte het weg. Nu ging het binnen drie dagen na binnenkomst naar de potjes.
+
 ### Stand 27-11-2026: salaris binnen, overboekingen nog niet gedaan
 
 | Pot | Stand | Peildatum |
