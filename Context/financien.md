@@ -4,7 +4,7 @@
 >
 > **Kijk vooruit, niet achteruit.** Dante op 19-09-2026: *"ik wil dat je niet zo bezig bent met het verleden, de situatie is heel anders."* De historische uitgavenanalyse uit de afschriften is daarom hier niet overgenomen. Gebruik dit bestand voor waar hij naartoe gaat, niet voor wat hij vorig jaar uitgaf.
 
-_Laatst bijgewerkt: 22-11-2026. Bron: Dante zelf, plus zijn ABN-afschriften._
+_Laatst bijgewerkt: 29-11-2026. Bron: Dante zelf, plus zijn ABN-afschriften._
 
 ## Wat er binnenkomt
 
@@ -76,6 +76,39 @@ Salaris oktober 2.146,82 binnen op 28-10. De zorgpremie voor november (129,45) i
 
 - **Zorgpotje: 129 eruit op 21-10 om de NS-rekening van 167,60 te betalen.** Dat was het plan, en het werkte. Maar hij is nooit teruggestort, en de novemberpremie ging op 30-10 alsnog goed omdat het salaris twee dagen eerder binnenkwam. Dat was timing, geen buffer. Het potje staat nu op 0,30.
 - **Curaçao: 160 eruit tussen 18 en 27 oktober**, in zes stukjes met omschrijvingen als boodschappen, ei, friet voor de fam, eerste Picnic-bestelling en broek laten maken. Dat is precies het patroon van augustus en september: het potje wordt de boodschappenpot zodra de rekening krap staat.
+
+### Stand 27-11-2026: salaris binnen, overboekingen nog niet gedaan
+
+| Pot | Stand | Peildatum |
+|---|---|---|
+| Betaalrekening | 2.105,97 | 27-11-2026 |
+| Curacao | 937,85 | 24-11-2026 |
+| Zorgverzekering | 74,75 | 24-11-2026 |
+| Savings | 0,25 | 02-10-2026 |
+
+**Het salaris komt op de 26e, niet op de 28e.** 2.146,82 van Blockbook op 26 november. Het volgende salarismoment is dus 26 december, en dat is het laatste voor hij op 26 januari vertrekt.
+
+**Op 27 november was er nog niets overgemaakt naar Curacao of de huurauto.** Het geld stond los op de betaalrekening. Dat is precies de toestand waarin het in augustus, september en oktober verdween.
+
+**Het zorgpotje is gebruikt waarvoor het bedoeld was.** Op 24 november 55 euro eruit voor een verjaardagsdiner, direct doorbetaald. Potje staat op 74,75 en moet met 55 euro teruggezet worden. Dit is de eerste keer dat een potje bewust is aangesproken en niet leeggelekt.
+
+**Er is nog geen huurautopotje.** De 650 euro heeft geen rekening. Savings staat leeg op 0,25 en is gekoppeld aan het uit-huisdoel, dat toch niet haalbaar is voor augustus 2027. Voorstel: Savings wordt het huurautopotje.
+
+### November afgesloten: 249 euro over het leefgeld
+
+| Categorie | Bedrag |
+|---|---|
+| Vast | 358,18 |
+| Boodschappen | 225,38 |
+| Rest | 520,85 |
+| **Leefgeld (bood + rest)** | **746,23** van 497 |
+| Eenmalig | 306,77 |
+
+**Ik zat er met mijn voorspelling 130 euro naast.** Op 22 november stond hij op 470 en voorspelde ik dat hij op ongeveer 617 zou landen, 120 over budget. Het werd 746, dus 249 over. Mijn aanname van 17 euro per dag klopte niet: in de laatste zeven dagen gaf hij 276 uit, bijna 40 per dag. Die week had een verjaardagsdiner, twee Tikkies en een avond HEMA en Bruna.
+
+**Les voor de voorspelling: zijn dagtempo is niet vlak.** Het laatste deel van de maand is duurder dan het eerste, niet goedkoper. Een voorspelling op basis van een vlak gemiddelde onderschat structureel.
+
+**De tandarts kwam dit jaar op 306,77** (189,03 plus 117,74 voor de mondhygienist). Mijn jaarschatting van 170 tot 220 was te laag. De 20 euro per maand die in `Decisions/log.md` staat moet 26 worden.
 
 ### Stand 20-11-2026, en achttien maanden historie
 
