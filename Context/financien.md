@@ -86,7 +86,16 @@ Salaris oktober 2.146,82 binnen op 28-10. De zorgpremie voor november (129,45) i
 | Zorgverzekering | 74,75 | 24-11-2026 |
 | Savings | 0,25 | 02-10-2026 |
 
-**Het ticket naar de Dominicaanse Republiek kostte 221,03**, betaald via Booking.com op 27 november. Dat past binnen de speling, dus Curacao en de huurauto kunnen allebei doorgaan. Nog te bevestigen: of die reis een uitstapje is tijdens Curacao of een losse reis. Een ticket van 221 is te goedkoop voor een losse oversteek, dus waarschijnlijk een hop binnen de Cariben tijdens de drie weken. Staat als G24 open.
+**Het ticket naar de Dominicaanse Republiek kostte 221,03**, betaald via Booking.com op 27 november. **Bevestigd op 29-11-2026: het is een uitstapje tijdens Curacao, van 11 tot 14 februari.** De reis is dus een reis binnen een reis:
+
+| | |
+|---|---|
+| Curacao | 26 januari tot 16 februari, 21 dagen |
+| Dominicaanse Republiek | 11 tot 14 februari, 3 dagen daarvan |
+| Vliegticket DR | 221,03, al betaald |
+| Budget voor alles ter plaatse | 1.700 |
+
+**Daarmee moet die 1.700 nu 21 dagen in twee landen dragen, en dat is 81 euro per dag.** De drie dagen in de DR vragen eigen overnachting, eten en vervoer, bovenop wat Curacao kost. Twee dingen die daar nog niet van bekend zijn: of het verblijf op Curacao uberhaupt in die 1.700 zit (G22), en of de overnachting in de DR al geboekt en betaald is (G25).
 
 **Derde keer dat de versheid van een bron misging.** De MT940-export van 29-11 08:24 miste twee transacties van 27 november: Booking.com 221,03 en SumUp 5,50. Het eindsaldo in die export was 2.105,97, terwijl de app 1.879,44 laat zien. **De MT940 loopt dus achter op de app, ook als hij later op de dag is aangemaakt.** Vraag bij twijfel om een screenshot van de app, of wacht een dag. De agenda op de pagina mist die twee posten tot de volgende export.
 
