@@ -95,7 +95,11 @@ Salaris oktober 2.146,82 binnen op 28-10. De zorgpremie voor november (129,45) i
 | Vliegticket DR | 221,03, al betaald |
 | Budget voor alles ter plaatse | 1.700 |
 
-**Daarmee moet die 1.700 nu 21 dagen in twee landen dragen, en dat is 81 euro per dag.** De drie dagen in de DR vragen eigen overnachting, eten en vervoer, bovenop wat Curacao kost. Twee dingen die daar nog niet van bekend zijn: of het verblijf op Curacao uberhaupt in die 1.700 zit (G22), en of de overnachting in de DR al geboekt en betaald is (G25).
+**Hij slaapt op Curacao bij familie, en die 1.700 is puur zakgeld** (G22 beantwoord op 29-11-2026). Dat is het antwoord dat de hele reisbegroting van krap naar ruim verschuift. Geen huur, geen hotel, alleen eten, drinken, vervoer en uitjes.
+
+Gerekend over de 21 dagen is dat 81 euro per dag vrij te besteden, tegen de 16 euro per dag die hij thuis aan leefgeld uitgeeft. Zelfs als de drie dagen in de DR inclusief overnachting op 450 uitkomen, houdt hij voor de 18 dagen op Curacao bijna 70 euro per dag over. **De 1.700 is dus ruim, ook met het uitstapje erbij.**
+
+**Wat nog ontbreekt: de overnachting in de DR is nog niet betaald** (G25). Het vliegticket wel. Advies: boeken zolang het nog tien weken weg is, en betalen uit het Curacaopotje, zodat er een getal blijft in plaats van twee.
 
 **Derde keer dat de versheid van een bron misging.** De MT940-export van 29-11 08:24 miste twee transacties van 27 november: Booking.com 221,03 en SumUp 5,50. Het eindsaldo in die export was 2.105,97, terwijl de app 1.879,44 laat zien. **De MT940 loopt dus achter op de app, ook als hij later op de dag is aangemaakt.** Vraag bij twijfel om een screenshot van de app, of wacht een dag. De agenda op de pagina mist die twee posten tot de volgende export.
 

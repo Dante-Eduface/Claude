@@ -24,8 +24,7 @@ De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat 
 | W4 | Wanneer komt de NPS-meting op Enterprise er? | Tot die er is staat het doel in `current-priorities.md` als niet stuurbaar. Dante weet het nog niet. | 19-09-2026 |
 | W5 | Na twee weken deep work: welk weektarget zetten we vast? | Het schema staat op 28 uur. De eerste twee weken zijn een nulmeting. | Vanaf 03-10-2026 |
 | P11 | Wordt de vaardigheid van dit jaar "een bericht schrijven waar iemand op reageert"? | Dat volgt uit A5: als de maat geboekte gesprekken is, is dat de vaardigheid die hem bepaalt. | 19-09-2026 |
-| G25 | **Is de overnachting in de Dominicaanse Republiek al geboekt en betaald?** Het ticket van 221,03 is betaald, drie nachten verblijf nog niet bekend. | Zit dat er nog niet in, dan is het een kostenpost die in geen enkel potje staat en die de 1.700 verder uitholt. | 29-11-2026 |
-| G22 | **Zit het verblijf op Curaçao al in de 1.700, of komt dat er nog bij?** De reis duurt drie weken, dus 1.700 is ongeveer 81 per dag. | Met verblijf erin is dat krap, zonder verblijf is het ruim. Het verschil bepaalt of je in december nog moet bijsparen. | 11-11-2026 |
+| G25 | **Wat kost de overnachting in de Dominicaanse Republiek, en is hij geboekt?** Het vliegticket van 221,03 is betaald, drie nachten verblijf nog niet. | Het is de laatste onbekende post van de reis. Boeken kan beter nu dan in januari, en betalen uit het Curacaopotje houdt het op een getal. | 29-11-2026 |
 | G17 | **Waar is rekening 142509299 (Zorgverzekering) voor?** Het parkeren van de zorgtoeslag tot de premie afgeschreven wordt, of een buffer voor een heel jaar premie? | De premie van 129,45 wordt nu rechtstreeks van je betaalrekening geïncasseerd, dus het potje bouwt niets op. Bij parkeren is het doel ongeveer één maandpremie, niet de 1.548 die er nu staat. | 20-09-2026 |
 
 ## Later, geen vraag maar een richting
@@ -79,6 +78,7 @@ Blijft staan zodat zichtbaar is wat er al gevraagd is. Alles hieronder is op 19-
 | Waarom staat Jeroen's naam op je voedingsdocument? | Kladartefact, ze werken in hetzelfde document. De cijfers zijn van Dante. | `Context/personal.md` |
 | G23, heb je een aanvullende tandartsverzekering. | Nee. Alleen de Zorg Gemak Polis, de basisverzekering. Tandarts en mondhygiënist zijn volledig eigen rekening, declareren heeft geen zin. | `Context/financien.md` |
 | G24, is de Dominicaanse Republiek een losse reis of een uitstapje. | Een uitstapje tijdens Curaçao, van 11 tot 14 februari. De 1.700 moet die drie dagen dus ook dragen. | `Context/financien.md` |
+| G22, zit het verblijf op Curaçao in de 1.700. | Nee, hij slaapt bij familie. De 1.700 is puur zakgeld, dus 81 euro per dag over 21 dagen. Ruim. | `Context/financien.md` |
 | G21, wanneer kom je terug van Curaçao. | 16 februari 2027. De reis duurt dus drie weken, van 26 januari tot 16 februari. | `Context/financien.md` |
 | G20, klopte de dubbele zorgpremie van 28 en 30 september. | Ja. Het polissaldo staat op nul, dus het waren twee verschillende maanden en er valt niets terug te vragen. | `Context/financien.md` |
 | G19, zit de vlucht in het Curaçao-bedrag. | Nee. Hij heeft 1.700 nodig naast de vlucht, die al betaald is en als schuld van 950 aan zijn vader loopt. | `Context/financien.md` |
