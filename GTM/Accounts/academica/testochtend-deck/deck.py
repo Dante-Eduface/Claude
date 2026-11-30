@@ -80,7 +80,7 @@ def s_snelle(page=4):
     return els + foot_dark(page)
 
 def s_formulier(page=5):
-    els = base(page, 'Edge case', 'Beoordelingsformulier Lessenserie ontwerpen')
+    els = base(page, 'Edge case', 'Beoordelingsformulier Lessenserie uitgewerkt')
     els += [shot('assets/formulier-ontwerpen.png', 1854, 586, 1680 / 1854, 960, 300)]
     return els + foot_(page)
 
