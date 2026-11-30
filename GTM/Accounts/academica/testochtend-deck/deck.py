@@ -75,7 +75,7 @@ def s_snelle(page=4):
         els += [rect(x0, y, w, 104, '0A2C3B', r=24),
                 text(x0 + 32, y + 14, w - 64, 38, t, font=HEAD, size=30, bold=True, color=WHITE, align='left', ls=1.0),
                 text(x0 + 32, y + 56, w - 64, 40, tx, size=22, color='B9CBD3', align='left', ls=1.25)]
-    return els + page_dark(page)
+    return els + foot_dark(page)
 
 def s_formulier(page=5):
     els = base(page, 'Edge case', 'Beoordelingsformulier Lessenserie ontwerpen')
@@ -142,12 +142,12 @@ def s_vragen(page=9):
         y = 300 + i * 150
         els += [text(390, y, 100, 90, str(i + 1), font=HEAD, size=84, bold=True, color='E07B00', align='left', ls=1.0),
                 text(500, y + 18, 1300, 80, v, font=HEAD, size=52, bold=True, color=WHITE, align='left', ls=1.0)]
-    return els + page_dark(page)
+    return els + foot_dark(page)
 
 def s_zelf(page=10):
     els = dark_base('Zelf aan de slag', 'Zie de feedback die Eduface gegeven heeft')
     els += [shot('assets/opdrachten.png', 1838, 957, 0.64, 960, 292)]
-    return els + pill(930, dark=True) + page_dark(page)
+    return els + pill(930, dark=True) + foot_dark(page)
 
 SLIDES = [('titel', s_titel), ('programma', s_programma), ('modelinstructies', s_modelinstructies),
           ('snelle', s_snelle), ('edge-1-formulier', s_formulier), ('edge-2-stijlen', s_opties),

@@ -3,6 +3,12 @@ sys.path.insert(0, '/home/user/Claude/.claude/skills/pitch-deck')
 sys.dont_write_bytecode = True
 from deckbuild import *
 M = 120
+from PIL import Image as _Img
+def fit(path, x, y, w=None, h=None):
+    iw, ih = _Img.open(path).size
+    if h is not None: w = h * iw / ih
+    else: h = w * ih / iw
+    return pic(path, x, y, w, h)
 FONTS = """<style>
 @font-face{font-family:'League Spartan';font-weight:700;src:url('../assets/LeagueSpartan-Bold.ttf')}
 @font-face{font-family:'Inter';font-weight:400;src:url('../assets/Inter-Regular.ttf')}
@@ -16,44 +22,34 @@ def base(page, titel, sub=None):
     return els
 
 def foot_(page):
-    # Eduface | Academica rechtsonder, zoals in het Windesheim-deck
-    return [pic('assets/academica.png', 1384, 918, 204, 45),
+    # Academica links, Eduface rechts, met een verticaal lijntje ertussen (afgesproken 28-11-2026)
+    return [fit('assets/academica.png', 1358, 918, h=44),
             rect(1608, 912, 1, 58, 'B9C9D0'),
-            pic('assets/logo_navy.png', 1630, 918, 170, 46),
+            fit('assets/logo_navy.png', 1630, 918, h=46),
             text(1700, 1000, 100, 36, str(page), size=24, color='7E96A1', align='right')]
 
+def foot_dark(page):
+    return [fit('assets/academica-diapositief.png', 1358, 918, h=44),
+            rect(1608, 912, 1, 58, '4A6573'),
+            fit('assets/eduface-wit.png', 1634, 918, h=46),
+            text(1700, 1000, 100, 36, str(page), size=24, color='7F98A5', align='right')]
+
 def s_titel():
-    # witte kaart met beide logo's, zoals de openingsslide van het Windesheim-deck
-    cw, ch = 1120, 300
-    cx, cy = (1920 - cw) / 2, 262
-    els = [pic('assets/bg.png', 0, 0, 1920, 1080), rect(cx, cy, cw, ch, WHITE, r=44)]
-    lh = 92
-    ew = lh * 2596 / 703
-    aw = lh * 850 / 186 * 0.96
-    ah = aw * 186 / 850
+    # navy slide, wit logopaar: Academica links, Eduface rechts
+    h = 96
+    aw = h * 1648 / 320
+    ew = h * 0.94 * 0 + (h * _Img.open('assets/eduface-wit.png').size[0] / _Img.open('assets/eduface-wit.png').size[1])
     gap = 84
-    total = ew + gap + 1 + gap + aw
-    x0 = cx + (cw - total) / 2
-    y0 = cy + (ch - lh) / 2
-    els += [pic('assets/academica-wit.png', x0, cy + (ch - ah) / 2, aw, ah),
-            rect(x0 + aw + gap, y0 - 14, 1, lh + 28, 'D5DFE3'),
-            pic('assets/logo_navy.png', x0 + aw + gap + 1 + gap, y0, ew, lh)]
-    els += [text(M, 640, 1920 - 2 * M, 130, 'Testochtend Eduface', font=HEAD, size=96, bold=True,
-                 color=NAVY, align='center', ls=1.0)]
+    total = aw + gap + 1 + gap + ew
+    x0 = (1920 - total) / 2
+    y0 = 330
+    els = [rect(0, 0, 1920, 1080, NAVY),
+           fit('assets/academica-diapositief.png', x0, y0, h=h),
+           rect(x0 + aw + gap, y0 - 10, 1, h + 20, '4A6573'),
+           fit('assets/eduface-wit.png', x0 + aw + gap + 1 + gap, y0, h=h)]
+    els += [text(M, 560, 1920 - 2 * M, 130, 'Testochtend Eduface', font=HEAD, size=96, bold=True,
+                 color=WHITE, align='center', ls=1.0)]
     return els
-
-def s_formulier(page=6):
-    # inner kaart 1668x295 (incl. witte rand) -> 1680 breed, schaal 1.0072
-    sc = 1680 / 1668
-    w, h = (1668 + 200) * sc, (295 + 200) * sc
-    x, y = M - 100 * sc, 540 - (295 * sc) / 2 - 100 * sc + 30
-    return base(page, 'Edge case', 'Beoordelingsformulier Lessenserie uitgewerkt') + [pic('assets/formulier-ontwerpen.png', x, y, w, h)] + foot_(page)
-
-def s_stijlen(page=7):
-    sc = 1.4
-    w, h = (752 + 200) * sc, (356 + 200) * sc
-    x, y = 960 - (752 * sc) / 2 - 100 * sc, 540 - (356 * sc) / 2 - 100 * sc + 40
-    return base(page, 'Beoordelingsopties') + [pic('assets/stijlen-drie.png', x, y, w, h)] + foot_(page)
 
 def write(els, name):
     out = render_html(els, f'preview/{name}.html', prefix='../')
