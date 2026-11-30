@@ -4,7 +4,7 @@
 >
 > **Niets invullen wat je kunt navragen.** Alles wat open is staat in `Context/open-vragen.md`.
 
-_Laatst bijgewerkt: 20-09-2026, na twee rondes antwoorden van Dante zelf._
+_Laatst bijgewerkt: 30-11-2026 (scheren en huid). Eerder: 20-09-2026, na twee rondes antwoorden van Dante zelf._
 
 ## Basis
 
@@ -39,6 +39,10 @@ Vier dagen per week, upper/lower. Volumeprioriteit ligt op **lats en laterale de
 | Zondag | Upper B | 13:00 tot 15:00 |
 
 Consistent en wat hem betreft niet onderhandelbaar. Dat di en do om 17:00 begint, betekent dat hij die dagen de trein van 16:05 pakt en dus eerder stopt met werken. Dat is bewust.
+
+### Scheren en huid
+
+_Toegevoegd 30-11-2026, uit de chat._ Hij heeft **kroeshaar** en krijgt **kleine puistjes (scheerbultjes) van het scheermesje**. Wens: er altijd netjes geschoren uitzien. Overweegt een Braun Series 5 (52-B7650cc). Nog niet bekend: waar de bultjes zitten en hoe hij nu scheert, zie `Context/open-vragen.md`.
 
 ### Eten
 
