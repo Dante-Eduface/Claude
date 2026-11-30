@@ -10,6 +10,8 @@ def tw(t, size): return _F.getlength(t) * size / 100
 
 DASH_URL = ('https://ent-dev.eduface.me/courses/cd10dfdd-2832-4c5b-a12a-290fe9a75f9c'
             '?view=statistics&statsTab=overview&statsAssignment=605d4bd4-434a-4926-8345-70479f9a4037')
+OPDRACHT_URL = ('https://ent.eduface.me/courses/7d9461cd-5671-4fc2-bba0-af2e20ce1317'
+                '?ltiInstitutionUuid=8563b6d3-92b4-4c01-b5db-e4db8e7b0039')
 NEO_URL = 'https://academica.neolms.eu/teacher_lesson/show/68930?lesson_id=410477&section_id=1349223'
 
 def dark_base(titel, sub=None):
@@ -23,7 +25,7 @@ def page_dark(n):
     return [text(1700, 1000, 100, 36, str(n), size=24, color='7F98A5', align='right')]
 
 PILL_W = 372
-def pill(y, dark=False, label='Open in Eduface  ↗'):
+def pill(y, dark=False, label='Open Eduface  ↗'):
     x = 960 - PILL_W / 2
     return [rect(x, y, PILL_W, 72, WHITE if dark else NAVY, r=36),
             text(x, y + 17, PILL_W, 44, label, size=30, color=NAVY if dark else WHITE, align='center')]
@@ -134,7 +136,13 @@ def s_roadmap(page=8):
             text(x0 + 60, 700, tw(lab, 36) + 20, 48, lab, size=36, color=INK500, align='left')]
     return els + foot_(page)
 
-def s_vragen(page=9):
+def s_opdracht(page=9):
+    els = [pic('assets/bg.png', 0, 0, 1920, 1080),
+           text(M, 380, 1920 - 2 * M, 130, 'Deze opdracht bespreken', font=HEAD, size=96, bold=True,
+                color=NAVY, align='center', ls=1.0)]
+    return els + pill(560) + foot_(page)
+
+def s_vragen(page=10):
     els = dark_base('Vier vragen')
     vragen = ['Komt Eduface overeen met jullie beoordeling?', 'Waar is Eduface beter?',
               'Waar zit te veel ruis?', 'Wat kan Eduface niet?']
@@ -144,15 +152,15 @@ def s_vragen(page=9):
                 text(500, y + 18, 1300, 80, v, font=HEAD, size=52, bold=True, color=WHITE, align='left', ls=1.0)]
     return els + foot_dark(page)
 
-def s_zelf(page=10):
+def s_zelf(page=11):
     els = dark_base('Zelf aan de slag', 'Zie de feedback die Eduface gegeven heeft')
     els += [shot('assets/opdrachten.png', 1838, 957, 0.64, 960, 292)]
     return els + pill(930, dark=True) + foot_dark(page)
 
 SLIDES = [('titel', s_titel), ('programma', s_programma), ('modelinstructies', s_modelinstructies),
           ('snelle', s_snelle), ('edge-1-formulier', s_formulier), ('edge-2-stijlen', s_opties),
-          ('dashboard', s_dashboard), ('roadmap', s_roadmap), ('vragen', s_vragen), ('zelf', s_zelf)]
-LINKS = {6: (852, DASH_URL), 9: (930, NEO_URL)}      # slide-index (0-based): (y van de knop, url)
+          ('dashboard', s_dashboard), ('roadmap', s_roadmap), ('opdracht', s_opdracht), ('vragen', s_vragen), ('zelf', s_zelf)]
+LINKS = {6: (852, DASH_URL), 8: (560, OPDRACHT_URL), 10: (930, NEO_URL)}      # slide-index (0-based): (y van de knop, url)
 
 def build_pptx(path):
     from pptx import Presentation
