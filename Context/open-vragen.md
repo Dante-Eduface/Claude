@@ -80,6 +80,7 @@ Blijft staan zodat zichtbaar is wat er al gevraagd is. Alles hieronder is op 19-
 | G23, heb je een aanvullende tandartsverzekering. | Nee. Alleen de Zorg Gemak Polis, de basisverzekering. Tandarts en mondhygiënist zijn volledig eigen rekening, declareren heeft geen zin. | `Context/financien.md` |
 | G24, is de Dominicaanse Republiek een losse reis of een uitstapje. | Een uitstapje tijdens Curaçao, van 11 tot 14 februari. De 1.700 moet die drie dagen dus ook dragen. | `Context/financien.md` |
 | G22, zit het verblijf op Curaçao in de 1.700. | Nee, hij slaapt bij familie. De 1.700 is puur zakgeld, dus 81 euro per dag over 21 dagen. Ruim. | `Context/financien.md` |
+| G26, waar gaat het contante geld heen. | Naar de kapper en de kleermaker. Persoonlijke diensten die geen pin aannemen, ongeveer 60 euro per keer. Geen onverklaarde post. | `Context/financien.md` |
 | G21, wanneer kom je terug van Curaçao. | 16 februari 2027. De reis duurt dus drie weken, van 26 januari tot 16 februari. | `Context/financien.md` |
 | G20, klopte de dubbele zorgpremie van 28 en 30 september. | Ja. Het polissaldo staat op nul, dus het waren twee verschillende maanden en er valt niets terug te vragen. | `Context/financien.md` |
 | G19, zit de vlucht in het Curaçao-bedrag. | Nee. Hij heeft 1.700 nodig naast de vlucht, die al betaald is en als schuld van 950 aan zijn vader loopt. | `Context/financien.md` |

@@ -96,7 +96,26 @@ Dit is de derde keer dat hetzelfde patroon zichtbaar wordt en het is geen vermoe
 Twee groepen dragen het grootste deel:
 
 - **Kleding en elektronica: 315,77 in een maand**, verdeeld over vier aankopen.
-- **Contant: 180**, in drie gelijke opnames. Bekend is dat 60 euro de kapper is, maar drie keer knippen in een maand is onwaarschijnlijk. Dat is 18 procent van zijn leefgeld zonder omschrijving, want een opname heeft er geen. Staat als G26 open.
+- **Contant: 180**, in drie gelijke opnames. Contant geld gaat naar de kapper en naar de kleermaker, bevestigd door Dante op 30-11-2026. **Het is dus geen onverklaarde post maar een categorie: persoonlijke diensten die geen pin aannemen.** Een opname krijgt nooit een omschrijving, dus dit blijft de enige uitgave die ik niet uit de data kan lezen.
+
+### Hoe uitzonderlijk november was
+
+Gemeten over kleding plus contant per maand, uit de volledige historie:
+
+| Soort maand | Kleding plus contant |
+|---|---|
+| Een gewone maand | 50 tot 120 |
+| November 2026 | 496 |
+| Januari en februari 2026 | 1.051 en 736 |
+| Mei 2026 | 530 |
+
+De uitschieters van januari, februari en mei zijn contant geld op reis en een enkele grote opname. **In een gewone maand geeft hij hier 75 euro aan uit. November was bijna zeven keer zoveel.**
+
+Dat is het echte beeld, en het is milder dan het leek. Zijn leefgeld was 607 in augustus, 482 in september en 587 in oktober, tegen een budget van 497. **Hij zit normaal ongeveer 60 euro per maand over, niet 524.** November was een gewone maand plus een uitbarsting van ongeveer 460 euro aan kleding en elektronica, vlak na de salarisdag.
+
+**Correctie op wat ik eerder schreef.** Ik noemde december riskant op "novembertempo". Dat tempo is niet zijn tempo. Op een gewone maand heeft hij in december ongeveer 470 nodig van de 819,60 die er staat, en houdt hij 350 over. December is dus ruim, mits de uitbarsting van november zich niet herhaalt.
+
+**Vooruit kijken naar de reis.** In januari en februari 2027 gaat er weer veel contant op, net als tijdens de vorige reis. Dat is geen alarm maar precies waar de 1.700 voor is. Niet als ontsporing behandelen.
 
 ### December begint krap
 
@@ -108,7 +127,7 @@ Twee groepen dragen het grootste deel:
 
 De zorgpremie van december is op 30 november al geincasseerd, dus die komt niet meer.
 
-**Op novembertempo heeft hij 885 nodig en past het niet.** Op budgettempo is het 417 en blijft er 400 over. Het verschil tussen die twee bepaalt of hij de 26e haalt. Dit gaat niet over een paar tientjes: het gat is zo groot als een halve maand leefgeld.
+**Op een gewone maand heeft hij ongeveer 470 nodig en houdt hij 350 over.** Alleen als november zich herhaalt, met 885, past het niet. Zie hierboven: november was een uitschieter en geen tempo.
 
 Het plan van 26 december blijft staan: 381 naar Curacao, waarmee die vol is op 1.700, plus 325 voor de huurauto.
 
