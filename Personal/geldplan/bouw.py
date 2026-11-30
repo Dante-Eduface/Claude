@@ -5,8 +5,14 @@ De repo-versie van geldplan.html bevat bewust geen transactieregels (besluit
 19-09-2026). Dit script leest de exports, categoriseert ze, en zet het resultaat
 in een kopie die gepubliceerd wordt. Die kopie blijft buiten de repo.
 
-Gebruik:  python3 bouw.py <map-met-exports> [uitvoer.html]
+Gebruik:  python3 bouw.py <map-met-exports> [uitvoer.html] [--basis <pagina.html>]
 Leest .TAB (ABN tabgescheiden) en .STA (MT940).
+
+--basis leest de aDAG uit een al gevulde pagina en mengt de nieuwe exports
+erin, per dag. Nodig omdat de uploadmap wordt opgeschoond: op 30-11-2026 was
+de jaarhistorie van achttien maanden weg en bleef er een export van negentien
+dagen over. De gepubliceerde pagina is daarmee de enige duurzame opslag van de
+dagdata, want transactieregels mogen de repo niet in (besluit 19-09-2026).
 """
 import re, sys, json, glob, pathlib, collections
 
@@ -120,17 +126,40 @@ def bouw(map_):
     return {d: sorted(v, key=lambda x: -x['b']) for d, v in sorted(dagen.items())}
 
 
+def lees_basis(pad):
+    """Haalt de aDAG uit een eerder gevulde pagina."""
+    tekst = pathlib.Path(pad).read_text()
+    m = re.search(r'const aDAG=(\{.*?\});', tekst, re.S)
+    if not m:
+        sys.exit(f'geen aDAG gevonden in {pad}')
+    return json.loads(m.group(1))
+
+
 if __name__ == '__main__':
-    if len(sys.argv) < 2:
+    arg = sys.argv[1:]
+    basis = {}
+    if '--basis' in arg:
+        i = arg.index('--basis')
+        basis = lees_basis(arg[i + 1])
+        del arg[i:i + 2]
+    if not arg:
         sys.exit(__doc__)
     hier = pathlib.Path(__file__).parent
-    data = bouw(sys.argv[1])
+    nieuw = bouw(arg[0])
+    # Per dag wint de nieuwe export, want die is vollediger voor zijn bereik.
+    data = dict(basis)
+    data.update(nieuw)
+    data = {d: data[d] for d in sorted(data)}
+    if basis:
+        erbij = len(set(data) - set(basis))
+        print(f'basis {len(basis)} dagen, export {len(nieuw)} dagen, '
+              f'{erbij} nieuwe dagen erbij')
     pagina = (hier / 'geldplan.html').read_text()
     gevuld = re.sub(r'const aDAG=\{\}',
                     'const aDAG=' + json.dumps(data, ensure_ascii=False,
                                                separators=(',', ':')),
                     pagina, count=1)
-    uit = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else '/tmp/geldplan-gevuld.html')
+    uit = pathlib.Path(arg[1] if len(arg) > 1 else '/tmp/geldplan-gevuld.html')
     uit.write_text(gevuld)
     posten = sum(len(v) for v in data.values())
     print(f'{uit}: {len(data)} dagen, {posten} posten')

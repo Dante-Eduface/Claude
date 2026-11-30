@@ -40,3 +40,39 @@ De pinopname bij Geldmaat is de kapper. Dat weet ik van Dante, niet uit het afsc
 ## Wat hier niet staat
 
 De ruwe ABN-afschriften en de gevulde pagina. De standen en de conclusies staan in `Context/financien.md`, dat de bron blijft. Bij tegenspraak wint dat bestand, niet de pagina.
+
+
+## De gepubliceerde pagina is de opslag van de dagdata
+
+Ontdekt op 30-11-2026. De uploadmap met bankexports wordt opgeschoond: de
+jaarhistorie van achttien maanden was weg en er stond nog een export van
+negentien dagen. Een kale herbouw zou de agenda van 419 dagen naar 19 hebben
+teruggebracht.
+
+Transactieregels mogen de repo niet in (besluit 19-09-2026), en de scratchpad
+loopt ook leeg. **Daarmee is de gepubliceerde Artifact de enige duurzame opslag
+van de dagdata.** Herbouw dus altijd met de bestaande pagina als basis:
+
+```
+# 1. Haal de huidige pagina op met de Artifact-tool (action: read).
+#    Die slaat de volledige HTML lokaal op en noemt het pad.
+# 2. Bouw met dat bestand als basis:
+python3 bouw.py <map-met-exports> <uit.html> --basis <opgehaalde-pagina.html>
+```
+
+Het script meldt hoeveel dagen uit de basis kwamen, hoeveel uit de export, en
+hoeveel dagen er nieuw bij zijn. Staat daar een onverwacht lage basis, dan is
+er iets mis en moet je niet publiceren.
+
+Per dag wint de nieuwe export, want die is vollediger voor zijn eigen bereik.
+
+## De export loopt achter op de app
+
+Ook vastgesteld op 30-11-2026, en eerder al op de 29e. Een MT940 die om 08:24
+is aangemaakt miste twee transacties van twee dagen eerder, samen 226,53. Een
+TAB-export van 30-11 om 20:06 eindigde nog steeds op 27-11 en miste diezelfde
+twee posten plus de overboekingen van de 29e.
+
+Vraag bij twijfel om een screenshot van de app, of wacht een dag. Zeg nooit dat
+iets niet gebeurd is op grond van een export zonder eerst naar de einddatum te
+kijken.
