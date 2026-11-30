@@ -42,7 +42,7 @@ Consistent en wat hem betreft niet onderhandelbaar. Dat di en do om 17:00 begint
 
 ### Scheren en huid
 
-_Toegevoegd 30-11-2026, uit de chat._ Hij heeft **kroeshaar** en krijgt **kleine puistjes (scheerbultjes) van het scheermesje**. Wens: er altijd netjes geschoren uitzien. Overweegt een Braun Series 5 (52-B7650cc). Nog niet bekend: waar de bultjes zitten en hoe hij nu scheert, zie `Context/open-vragen.md`.
+_Toegevoegd 30-11-2026, uit de chat._ Hij heeft **kroeshaar**. **Met een trimmer en een (elektrische) shaver krijgt hij geen bultjes. Alleen met de safety razor krijgt hij kleine puistjes**, dus die gebruikt hij beter niet. Wens: er altijd netjes geschoren uitzien. Overweegt een Braun Series 5 (52-B7650cc). Nog niet bekend: welke shaver en trimmer hij nu heeft, zie `Context/open-vragen.md`.
 
 ### Eten
 
