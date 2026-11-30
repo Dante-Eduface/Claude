@@ -76,3 +76,16 @@ twee posten plus de overboekingen van de 29e.
 Vraag bij twijfel om een screenshot van de app, of wacht een dag. Zeg nooit dat
 iets niet gebeurd is op grond van een export zonder eerst naar de einddatum te
 kijken.
+
+**Waarom hij achterloopt.** ABN maakt genummerde afschriften per boekdag, te
+zien in de `:28:`-tag van een MT940. Een export bevat alleen afschriften die al
+uitgegeven zijn, ongeacht wanneer je hem downloadt of welk formaat je kiest. Op
+30-11-2026 eindigden zowel een TAB van 20:06 als een MT940 van 20:15 op
+afschrift 33101 van 27 november.
+
+Gevolg: een betaling in het weekend verschijnt pas twee werkdagen later. De
+overboekingen van zondag 29 november stonden op maandagavond nog in geen enkele
+export, terwijl het geld allang verplaatst was.
+
+**Praktisch: vraag een export pas een paar dagen na de laatste transactie die
+je erin wilt zien, en gebruik de app voor alles wat verser moet.**
