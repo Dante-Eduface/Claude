@@ -4,7 +4,7 @@
 >
 > **Kijk vooruit, niet achteruit.** Dante op 19-09-2026: *"ik wil dat je niet zo bezig bent met het verleden, de situatie is heel anders."* De historische uitgavenanalyse uit de afschriften is daarom hier niet overgenomen. Gebruik dit bestand voor waar hij naartoe gaat, niet voor wat hij vorig jaar uitgaf.
 
-_Laatst bijgewerkt: 29-11-2026. Bron: Dante zelf, plus zijn ABN-afschriften._
+_Laatst bijgewerkt: 30-11-2026. Bron: Dante zelf, plus zijn ABN-afschriften._
 
 ## Wat er binnenkomt
 
@@ -76,6 +76,41 @@ Salaris oktober 2.146,82 binnen op 28-10. De zorgpremie voor november (129,45) i
 
 - **Zorgpotje: 129 eruit op 21-10 om de NS-rekening van 167,60 te betalen.** Dat was het plan, en het werkte. Maar hij is nooit teruggestort, en de novemberpremie ging op 30-10 alsnog goed omdat het salaris twee dagen eerder binnenkwam. Dat was timing, geen buffer. Het potje staat nu op 0,30.
 - **Curaçao: 160 eruit tussen 18 en 27 oktober**, in zes stukjes met omschrijvingen als boodschappen, ei, friet voor de fam, eerste Picnic-bestelling en broek laten maken. Dat is precies het patroon van augustus en september: het potje wordt de boodschappenpot zodra de rekening krap staat.
+
+### November definitief afgesloten: 524 euro over het leefgeld
+
+Compleet gemaakt met een beeld uit de app op 30-11-2026, want de export liep nog tot de 27e.
+
+| Categorie | Bedrag |
+|---|---|
+| Vast | 487,63 |
+| Boodschappen | 225,38 |
+| Rest | 795,74 |
+| **Leefgeld** | **1.021,12** van 497 |
+| Eenmalig | 527,80 (tandarts en het DR-ticket) |
+
+**Dat is meer dan het dubbele van zijn budget.** Mijn tussenstanden waren 470 op de 22e en 746 op de 27e. De laatste vier dagen kostten er nog 496 bij.
+
+Dit is de derde keer dat hetzelfde patroon zichtbaar wordt en het is geen vermoeden meer: **het einde van zijn maand is veel duurder dan het begin.** Niet door veel kleine dingen, maar door een handvol grote keuzes zodra het salaris binnen is. Het salaris kwam op de 26e, en vier dagen later was er 496 vrij uitgegeven.
+
+Twee groepen dragen het grootste deel:
+
+- **Kleding en elektronica: 315,77 in een maand**, verdeeld over vier aankopen.
+- **Contant: 180**, in drie gelijke opnames. Bekend is dat 60 euro de kapper is, maar drie keer knippen in een maand is onwaarschijnlijk. Dat is 18 procent van zijn leefgeld zonder omschrijving, want een opname heeft er geen. Staat als G26 open.
+
+### December begint krap
+
+| | |
+|---|---|
+| Stand 30-11 | 1.044,60 |
+| Vaste lasten netto | 225 (huur, NS, Trainmore, min de zorgtoeslag) |
+| Blijft voor leven | 819,60 over 26 dagen, dus 31,52 per dag |
+
+De zorgpremie van december is op 30 november al geincasseerd, dus die komt niet meer.
+
+**Op novembertempo heeft hij 885 nodig en past het niet.** Op budgettempo is het 417 en blijft er 400 over. Het verschil tussen die twee bepaalt of hij de 26e haalt. Dit gaat niet over een paar tientjes: het gat is zo groot als een halve maand leefgeld.
+
+Het plan van 26 december blijft staan: 381 naar Curacao, waarmee die vol is op 1.700, plus 325 voor de huurauto.
 
 ### 29-11-2026: overboekingen gedaan
 
