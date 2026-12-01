@@ -1,6 +1,8 @@
 # Eduface
 
-_Laatst bijgewerkt: 2026-10-02._
+_Laatst bijgewerkt: 2026-12-01._
+
+**Opgehaald: €500k** (bevestigd door Dante in de chat, 01-12-2026). De lopende Lemlist-campagnes Founder Magic (Jeroen en Dante) zeggen nog €320k, die zijn niet aangepast.
 
 Het bedrijf waar Dante werkt. Juridisch heet het **Blockbook B.V.**, daar komt zijn salaris ook vandaan. Naar buiten is alles Eduface. Dit bestand is alleen het minimum dat elke sessie nodig heeft: wat we verkopen, aan wie, en wie er werkt. Alles wat dieper gaat staat in een eigen bestand, zie **Waar de details staan**.
 
