@@ -1,6 +1,6 @@
 # Open vragen
 
-_Aangelegd 19-09-2026, bijgewerkt 24-11-2026._
+_Aangelegd 19-09-2026, bijgewerkt 04-12-2026._
 
 De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat is een vraag die ik **niet zelf mag invullen**.
 
@@ -24,6 +24,7 @@ De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat 
 | W4 | Wanneer komt de NPS-meting op Enterprise er? | Tot die er is staat het doel in `current-priorities.md` als niet stuurbaar. Dante weet het nog niet. | 19-09-2026 |
 | W5 | Na twee weken deep work: welk weektarget zetten we vast? | Het schema staat op 28 uur. De eerste twee weken zijn een nulmeting. | Vanaf 03-10-2026 |
 | W6 | **Wanneer eindigt de gratis iClosed-proef van 7 dagen, en wat telt als "het heeft gewerkt"?** Bijvoorbeeld een aantal geboekte eerste gesprekken via de LIFT-widget in die week. | Op de einddatum gaat het oude blok "Demo CTA sidebar" terug op de blogpagina's als de proef niet werkt (besluit 24-11-2026). Zonder datum en maat is dat een gevoel. | 24-11-2026 |
+| W7 | **Is Calendly nu helemaal vervangen door iClosed, ook voor jouw eigen boekingen?** In `Context/current-priorities.md` en `Context/deep-work.md` staat nog "Calendly blijft open". Op de site staat geen Calendly meer (04-12-2026). | Zo klopt of die twee bestanden nog, of dat er een tweede boekingslink open staat naast de site. Ik pas ze niet aan zonder jouw antwoord. | 04-12-2026 |
 | P11 | Wordt de vaardigheid van dit jaar "een bericht schrijven waar iemand op reageert"? | Dat volgt uit A5: als de maat geboekte gesprekken is, is dat de vaardigheid die hem bepaalt. | 19-09-2026 |
 | G15 | De actuele standen van je potjes. Je levert hier een nieuw bestand voor. | `Context/financien.md` noemt bewust geen bedragen tot dat er is. | 19-09-2026 |
 | V1 | **Welke Azure-regio('s)?** De DPA zegt "Nederland + EU" en elders "gehost in Nederland". | Een instelling vraagt dit als eerste. Tot het bevestigd is zeggen we alleen "EU". | 02-10-2026 |
