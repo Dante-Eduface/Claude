@@ -209,6 +209,14 @@ def build(plan, template, out_docx):
     who = [settexts(g_proto, ["Eduface"] + [" "] * (len(cells(g_proto)) - 1))] + people(plan["eduface_team"])
     who += [settexts(g_proto, [plan["client"]] + [" "] * (len(cells(g_proto)) - 1))] + people(plan["client_team"])
     new[4] = body(t, 1, [settexts(r, [None] * len(cells(r))) for r in who])
+    if plan.get("team_hide_email"):  # e-mailkolom weg: tweede cel uit elke rij, titel over twee kolommen
+        def drop_mail(tb):
+            def fix(m):
+                r = m.group(0); cs = cells(r)
+                return r.replace(cs[1], "", 1) if len(cs) == 3 else re.sub(r'<w:gridSpan w:val="3"/>', '<w:gridSpan w:val="2"/>', r)
+            tb = re.sub(r"<w:tr[ >].*?</w:tr>", fix, tb, flags=re.S)
+            return re.sub(r'<w:tblGrid>(?:<w:gridCol [^>]*/>)+', '<w:tblGrid><w:gridCol w:w="3600"/><w:gridCol w:w="5760"/>', tb)
+        new[4] = drop_mail(new[4])
 
     # optioneel: key users als eigen tabel onder het stappenplan, in de opmaak van "Who is involved".
     # Vorm: "key_users": {"columns": [...], "widths": [...], "rows": [[...], ...]}. Met vier kolommen

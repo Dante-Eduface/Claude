@@ -326,7 +326,7 @@
     ],
     [
       "Implementatieplan samen opstellen",
-      "Marjolein Looij, Dante Torbed en de toegewezen persoon van Academica",
+      "Marjolein Looij en Dante Torbed",
       "11 dec 2026 (voorstel)",
       "Gepland"
     ],
@@ -426,15 +426,10 @@
             "Kerndocent didactiek en gedrag",
             "Moduleleider",
             "Te bevestigen"
-          ],
-          [
-            "Laura van der Bij",
-            "Blended Learning Specialist",
-            "Moduleleider",
-            "Te bevestigen"
           ]
         ]
       }
     ]
-  }
+  },
+  "team_hide_email": true
 }
