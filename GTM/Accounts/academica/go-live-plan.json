@@ -86,7 +86,7 @@
     [
       "Laura van der Bij",
       "l.vanderbij@academica-group.com",
-      "Onderwijs Ontwerper"
+      "Blended Learning Specialist"
     ]
   ],
   "steps": [
@@ -353,56 +353,88 @@
   "resources": null,
   "qa": null,
   "key_users_title": "Key users",
-  "key_users": [
-    {
-      "group": "Schoolleidersopleiding (SO) en MILE",
-      "rows": [
-        [
-          "Veronique van der Perk",
-          "v.vanderperk@academica-group.com",
-          "SO module 1 en 3, MILE module 1 en 3"
-        ],
-        [
-          "Anna-Sophie de Lugt",
-          "a.delugt@academica-group.com",
-          "MILE jaar 1, module 4 leiderschap"
-        ],
-        [
-          "Ward van der Meiden",
-          "w.vandermeiden@academica-group.com",
-          "Module 5 onderzoeksvoorstel"
-        ],
-        [
-          "Sonja Broerse",
-          "s.broerse@academica-group.com",
-          "MILE, vak te bevestigen"
+  "key_users": {
+    "columns": [
+      "Naam",
+      "Functie",
+      "Rol in Eduface",
+      "Niveau"
+    ],
+    "widths": [
+      2200,
+      3360,
+      1900,
+      1900
+    ],
+    "groups": [
+      {
+        "group": "Schoolleidersopleiding (SO) en MILE",
+        "rows": [
+          [
+            "Veronique van der Perk",
+            "Programmaleider Schoolleidersopleiding en MILE",
+            "Moduleleider",
+            "Post-hbo en master"
+          ],
+          [
+            "Ward van der Meiden",
+            "Kerndocent",
+            "Moduleleider",
+            "Post-hbo en master"
+          ]
         ]
-      ]
-    },
-    {
-      "group": "MBA Leadership in Sustainability",
-      "rows": [
-        [
-          "Agota Szabo",
-          "a.szabo@academica-group.com",
-          "Leadership case"
+      },
+      {
+        "group": "MILE",
+        "rows": [
+          [
+            "Anna-Sophie de Lugt",
+            "Directeur Portfolio School of Education & Society",
+            "Moduleleider",
+            "Master"
+          ],
+          [
+            "Sonja Broerse",
+            "Universitair docent en projectleider Research@School",
+            "Moduleleider",
+            "Master"
+          ]
         ]
-      ]
-    },
-    {
-      "group": "Opleiding te bevestigen",
-      "rows": [
-        [
-          "Laura Wildemann",
-          "l.wildemann@academica-group.com",
-          "Taal 6 (portfolio jeugdliteratuur) en didactiek (lessenserie)"
-        ],
-        [
-          "Wouter Steenbakkers",
-          "w.steenbakkers@academica-group.com",
-          "Vak te bevestigen"
+      },
+      {
+        "group": "MBA Leadership in Sustainability",
+        "rows": [
+          [
+            "Agota Szabo",
+            "Dean Business School en Professor of Governance",
+            "Moduleleider",
+            "MBA"
+          ]
         ]
-      ]
-    }
-  ]
+      },
+      {
+        "group": "Opleiding te bevestigen",
+        "rows": [
+          [
+            "Laura Wildemann",
+            "Kerndocent didactiek en gedrag",
+            "Moduleleider",
+            "Te bevestigen"
+          ],
+          [
+            "Wouter Steenbakkers",
+            "Kerndocent didactiek en gedrag",
+            "Moduleleider",
+            "Te bevestigen"
+          ],
+          [
+            "Laura van der Bij",
+            "Blended Learning Specialist",
+            "Moduleleider",
+            "Te bevestigen"
+          ]
+        ]
+      }
+    ]
+  }
 }
