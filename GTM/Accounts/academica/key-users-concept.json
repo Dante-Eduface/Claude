@@ -1,0 +1,93 @@
+{
+  "key_users_title": "Key users",
+  "key_users": {
+    "columns": [
+      "Naam",
+      "Functie",
+      "Niveau"
+    ],
+    "widths": [
+      2700,
+      4460,
+      2200
+    ],
+    "groups": [
+      {
+        "group": "Schoolleidersopleiding (SO) en MILE",
+        "rows": [
+          [
+            "Veronique van der Perk",
+            "Programmaleider Schoolleidersopleiding en MILE",
+            "Post-hbo en master"
+          ],
+          [
+            "Ward van der Meiden",
+            "Kerndocent",
+            "Post-hbo en master"
+          ]
+        ]
+      },
+      {
+        "group": "MILE",
+        "rows": [
+          [
+            "Anna-Sophie de Lugt",
+            "Directeur",
+            "Master"
+          ],
+          [
+            "Sonja Broerse",
+            "Universitair docent en projectleider Research@School",
+            "Master"
+          ]
+        ]
+      },
+      {
+        "group": "Business School: MBA Leadership in Sustainability",
+        "rows": [
+          [
+            "Agota Szabo",
+            "Dean Business School en Professor of Governance",
+            "MBA"
+          ]
+        ]
+      },
+      {
+        "group": "Kwaliteitscoördinator (KC)",
+        "rows": [
+          [
+            "Nog te benoemen",
+            "",
+            "Te bevestigen"
+          ]
+        ]
+      },
+      {
+        "group": "High Performing Schools (HPS)",
+        "rows": [
+          [
+            "Nog te benoemen",
+            "",
+            "Te bevestigen"
+          ]
+        ]
+      },
+      {
+        "group": "Opleiding te bevestigen",
+        "rows": [
+          [
+            "Laura Wildemann",
+            "Kerndocent",
+            "Te bevestigen"
+          ],
+          [
+            "Wouter Steenbakkers",
+            "Kerndocent didactiek en gedrag",
+            "Te bevestigen"
+          ]
+        ]
+      }
+    ]
+  },
+  "_toelichting": "Concept van 7 december 2026, tijdelijk uit het go-live plan gehaald. Dante vraagt de key users uit in de meeting en deelt dan een complete versie; die gaat terug in go-live-plan.json onder key_users."
+}
