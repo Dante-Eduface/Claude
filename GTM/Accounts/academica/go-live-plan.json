@@ -389,7 +389,7 @@
         "rows": [
           [
             "Anna-Sophie de Lugt",
-            "Directeur Portfolio School of Education & Society",
+            "Directeur",
             "Moduleleider",
             "Master"
           ],
@@ -402,7 +402,7 @@
         ]
       },
       {
-        "group": "MBA Leadership in Sustainability",
+        "group": "Business School: MBA Leadership in Sustainability",
         "rows": [
           [
             "Agota Szabo",
@@ -413,11 +413,33 @@
         ]
       },
       {
+        "group": "Kwaliteitscoördinator (KC)",
+        "rows": [
+          [
+            "Nog te benoemen",
+            "",
+            "Moduleleider",
+            "Te bevestigen"
+          ]
+        ]
+      },
+      {
+        "group": "High Performing Schools (HPS)",
+        "rows": [
+          [
+            "Nog te benoemen",
+            "",
+            "Moduleleider",
+            "Te bevestigen"
+          ]
+        ]
+      },
+      {
         "group": "Opleiding te bevestigen",
         "rows": [
           [
             "Laura Wildemann",
-            "Kerndocent didactiek en gedrag",
+            "Kerndocent",
             "Moduleleider",
             "Te bevestigen"
           ],
@@ -431,5 +453,6 @@
       }
     ]
   },
-  "team_hide_email": true
+  "team_hide_email": true,
+  "steps_new_page": true
 }

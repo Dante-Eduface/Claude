@@ -249,6 +249,8 @@ def build(plan, template, out_docx):
     t = T[5].group(0); rs = rows(t); proto = rs[2]
     steps = [keep_whole(shade(settexts(proto, [str(i + 1)] + list(st)), i % 2 == 1)) for i, st in enumerate(plan["steps"])]
     new[5] = body(t, 0, [keep_next(rs[0]), keep_next(rs[1])] + steps)  # kop nooit los van de tabel
+    if plan.get("steps_new_page"):  # stappenplan begint op een nieuwe pagina
+        new[5] = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' + new[5]
     if key_tbl:
         new[5] += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' + key_tbl  # key users op een nieuwe pagina
 
