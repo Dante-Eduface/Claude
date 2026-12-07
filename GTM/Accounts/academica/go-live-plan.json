@@ -277,15 +277,21 @@
       "Afgerond"
     ],
     [
-      "Verwerkersovereenkomst ondertekend terug ontvangen",
-      "Mirte van den Berg en Jeroen van Gessel",
+      "Go-live plan doorgenomen met Marjolein en Laura, key users in kaart gebracht",
+      "Marjolein Looij, Laura van der Bij en Dante Torbed",
+      "7 dec 2026",
+      "Afgerond"
+    ],
+    [
+      "Verwerkersovereenkomst ondertekend terug ontvangen. Ligt bij de IT-afdeling van Academica",
+      "Marjolein Looij of Mirte van den Berg, en Jeroen van Gessel",
       "Te bevestigen",
       "Bezig"
     ],
     [
-      "Licentieovereenkomst getekend, met de SLA als bijlage",
+      "Licentieovereenkomst getekend, met de SLA als bijlage. Ligt bij Mirte voor een laatste check",
       "Mirte van den Berg en Jeroen van Gessel",
-      "Te bevestigen",
+      "Week van 7 dec 2026 (verwacht)",
       "Bezig"
     ],
     [
@@ -295,43 +301,97 @@
       "Gepland"
     ],
     [
-      "Key users benoemd",
+      "Technische werkzaamheden voor Academica bij het techteam neergelegd: NEO LMS API voor de randvoorwaarden, export van het beoordelingsformulier naar NEO LMS en het vierogenprincipe",
+      "Dante Torbed, Menno Hahury en Samuel Rafini",
+      "Na tekenen licentie",
+      "Gepland"
+    ],
+    [
+      "Key users benoemd (zie de lijst op de laatste pagina)",
       "Marjolein Looij",
       "7 dec 2026",
+      "Afgerond"
+    ],
+    [
+      "Kerndocenten met extra rechten voor AD-DEP en MET doorgeven",
+      "Marjolein Looij",
+      "Te bevestigen",
+      "Gepland"
+    ],
+    [
+      "Overzicht per vak van de beoordelingssystematiek uit het toetsdossier: O/V, O/V/G, O/V/G/E of cijfer",
+      "Laura van der Bij",
+      "Te bevestigen",
+      "Gepland"
+    ],
+    [
+      "Rollen in NEO LMS koppelen aan Eduface. Voorstel: administrator in NEO wordt moduleleider in Eduface, docent blijft docent, Veronique krijgt moduleleider. Testen met Veronique",
+      "Laura van der Bij, Florentine van Tinteren en Dante Torbed",
+      "Te bevestigen",
       "Bezig"
     ],
     [
-      "Demovideo in NEO LMS",
+      "Koppeling van NEO LMS naar Progress testen, met de cijfers uit Eduface. Moet 100% sluitend zijn voor go-live",
+      "Laura van der Bij en Evelien (kwaliteit)",
+      "Te bevestigen",
+      "Gepland"
+    ],
+    [
+      "Vervolgmeeting na de Progress-test: wat er aan Eduface-kant nog gebouwd moet worden",
+      "Laura van der Bij en Dante Torbed",
+      "Na de Progress-test",
+      "Gepland"
+    ],
+    [
+      "Vaste contactpersoon voor de implementatie vanuit O2 gekozen",
+      "Laura van der Bij en Florentine van Tinteren",
+      "Te bevestigen",
+      "Gepland"
+    ],
+    [
+      "Docenteninstructies in de Eduface-omgeving in NEO LMS gezet",
+      "Laura van der Bij",
+      "Te bevestigen",
+      "Gepland"
+    ],
+    [
+      "Demovideo in NEO LMS, zodra de integratie staat",
       "Dante Torbed",
       "Te bevestigen",
       "Gepland"
     ],
     [
-      "Afspreken welke rollen in NEO LMS toegang krijgen tot Eduface",
-      "Marjolein Looij, Florentine van Tinteren en Dante Torbed",
-      "7 dec 2026 (voorstel)",
-      "Bezig"
-    ],
-    [
-      "Eduface toegevoegd aan de juiste vakken in NEO LMS",
+      "Eduface toegevoegd aan de juiste vakken in NEO LMS, eerst MILE en de vakken van de key users",
       "Florentine van Tinteren en Dante Torbed",
       "Na start onboarding",
       "Gepland"
     ],
     [
-      "Key users trainen: wie het beoordelingsformulier inricht en aanpast",
+      "Key user trainen: Veronique van der Perk (SO en MILE)",
+      "Veronique van der Perk en Dante Torbed",
+      "8 - 17 dec 2026 (voorstel)",
+      "Gepland"
+    ],
+    [
+      "Voortgangsupdate met Marjolein",
+      "Marjolein Looij en Dante Torbed",
+      "15 dec 2026",
+      "Gepland"
+    ],
+    [
+      "Overleg met Marjolein, start januari",
+      "Marjolein Looij en Dante Torbed",
+      "5 jan 2027",
+      "Gepland"
+    ],
+    [
+      "Key users trainen: AD-DEP, MET, Business School en KC",
       "Dante Torbed en de key users van Academica",
-      "7 - 17 dec 2026 (voorstel)",
+      "Vanaf 5 jan 2027 (voorstel)",
       "Gepland"
     ],
     [
-      "Digitale voortgang update aan Marjolein tijdens de key-user fase",
-      "Dante Torbed",
-      "11 dec 2026 (voorstel)",
-      "Gepland"
-    ],
-    [
-      "Studenten informeren over het gebruik van Eduface",
+      "Studenten informeren over het gebruik van Eduface. Dante deelt de templates",
       "Marjolein Looij en de docenten",
       "Week van 18 jan 2027 of eerder",
       "Gepland"
@@ -353,5 +413,90 @@
   "resources": null,
   "qa": null,
   "team_hide_email": true,
-  "steps_new_page": true
+  "steps_new_page": true,
+  "key_users_title": "Key users",
+  "key_users": {
+    "columns": [
+      "Naam",
+      "Functie",
+      "Niveau"
+    ],
+    "widths": [
+      2700,
+      4460,
+      2200
+    ],
+    "groups": [
+      {
+        "group": "Schoolleidersopleiding (SO) en MILE",
+        "rows": [
+          [
+            "Veronique van der Perk",
+            "Programmaleider Schoolleidersopleiding en MILE",
+            "Post-hbo en master"
+          ]
+        ]
+      },
+      {
+        "group": "Associate Degree, didactiek (AD-DEP)",
+        "rows": [
+          [
+            "Marjolein Looij",
+            "Directeur Opleidingen",
+            "Associate degree"
+          ],
+          [
+            "Kerndocenten",
+            "Nog te benoemen door Marjolein",
+            "Associate degree"
+          ]
+        ]
+      },
+      {
+        "group": "Master Excellent Teaching (MET)",
+        "rows": [
+          [
+            "Marjolein Looij",
+            "Directeur Opleidingen",
+            "Master"
+          ],
+          [
+            "Kerndocenten",
+            "Nog te benoemen door Marjolein",
+            "Master"
+          ]
+        ]
+      },
+      {
+        "group": "Business School: MBA Leadership in Sustainability",
+        "rows": [
+          [
+            "Agota Szabo",
+            "Dean Business School en Professor of Governance",
+            "MBA"
+          ]
+        ]
+      },
+      {
+        "group": "Kwaliteitscoördinator (KC)",
+        "rows": [
+          [
+            "Marjolein Looij",
+            "Directeur Opleidingen",
+            "Te bevestigen"
+          ]
+        ]
+      },
+      {
+        "group": "High Performing Schools (HPS)",
+        "rows": [
+          [
+            "Mirte van den Berg",
+            "Bestuurder. Later komt er iemand bij",
+            "Te bevestigen"
+          ]
+        ]
+      }
+    ]
+  }
 }

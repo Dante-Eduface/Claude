@@ -19,25 +19,35 @@
             "Veronique van der Perk",
             "Programmaleider Schoolleidersopleiding en MILE",
             "Post-hbo en master"
-          ],
-          [
-            "Ward van der Meiden",
-            "Kerndocent",
-            "Post-hbo en master"
           ]
         ]
       },
       {
-        "group": "MILE",
+        "group": "Associate Degree, didactiek (AD-DEP)",
         "rows": [
           [
-            "Anna-Sophie de Lugt",
-            "Directeur",
+            "Marjolein Looij",
+            "Directeur Opleidingen",
+            "Associate degree"
+          ],
+          [
+            "Kerndocenten",
+            "Nog te benoemen door Marjolein",
+            "Associate degree"
+          ]
+        ]
+      },
+      {
+        "group": "Master Excellent Teaching (MET)",
+        "rows": [
+          [
+            "Marjolein Looij",
+            "Directeur Opleidingen",
             "Master"
           ],
           [
-            "Sonja Broerse",
-            "Universitair docent en projectleider Research@School",
+            "Kerndocenten",
+            "Nog te benoemen door Marjolein",
             "Master"
           ]
         ]
@@ -56,8 +66,8 @@
         "group": "Kwaliteitscoördinator (KC)",
         "rows": [
           [
-            "Nog te benoemen",
-            "",
+            "Marjolein Looij",
+            "Directeur Opleidingen",
             "Te bevestigen"
           ]
         ]
@@ -66,28 +76,13 @@
         "group": "High Performing Schools (HPS)",
         "rows": [
           [
-            "Nog te benoemen",
-            "",
-            "Te bevestigen"
-          ]
-        ]
-      },
-      {
-        "group": "Opleiding te bevestigen",
-        "rows": [
-          [
-            "Laura Wildemann",
-            "Kerndocent",
-            "Te bevestigen"
-          ],
-          [
-            "Wouter Steenbakkers",
-            "Kerndocent didactiek en gedrag",
+            "Mirte van den Berg",
+            "Bestuurder. Later komt er iemand bij",
             "Te bevestigen"
           ]
         ]
       }
     ]
   },
-  "_toelichting": "Concept van 7 december 2026, tijdelijk uit het go-live plan gehaald. Dante vraagt de key users uit in de meeting en deelt dan een complete versie; die gaat terug in go-live-plan.json onder key_users."
+  "_toelichting": "Bijgewerkt na de meeting van 7 december 2026 met Marjolein en Laura. Kerndocenten zijn geen key users. Staat ook in go-live-plan.json."
 }
