@@ -1,7 +1,7 @@
 {
   "client": "Academica University of Applied Sciences",
   "lang": "nl",
-  "last_updated": "23 november 2026",
+  "last_updated": "7 december 2026",
   "author": "Dante Torbed",
   "client_logo": "academica-logo.png",
   "palette": "business-case",
@@ -13,7 +13,7 @@
     ],
     [
       "Beoogde datum ondertekening",
-      "Te bevestigen, na de Eduface-test ochtend"
+      "Te bevestigen. De licentieovereenkomst ligt bij de bestuurder voor een laatste check."
     ],
     [
       "Beoogde go-livedatum",
@@ -84,8 +84,8 @@
       "AVG en privacy"
     ],
     [
-      "Laura Smudde",
-      "l.smudde@academica-group.com",
+      "Laura van der Bij",
+      "l.vanderbij@academica-group.com",
       "Beheerder NEO LMS"
     ]
   ],
@@ -235,33 +235,51 @@
       "Gepland"
     ],
     [
-      "Verwerkersovereenkomst ondertekend terug ontvangen",
-      "Marjolein Looij en Jeroen van Gessel",
-      "27 nov 2026 (voorstel)",
-      "Bezig"
+      "Opmerkingen van Academica op de verwerkersovereenkomst verwerkt",
+      "Jeroen van Gessel",
+      "24 nov 2026",
+      "Afgerond"
     ],
     [
       "Voorbeelden aangeleverd voor de test ochtend: per opdracht een beoordelingsformulier en geanonimiseerde studentenopdracht",
       "Marjolein Looij en docenten",
+      "25 nov 2026",
+      "Afgerond"
+    ],
+    [
+      "Toegang tot NEO LMS voor Eduface geregeld",
+      "Florentine van Tinteren",
+      "26 nov 2026",
+      "Afgerond"
+    ],
+    [
+      "Afspraken over de looptijd van de licentieovereenkomst: start bij go-live, evaluatieperiode tot 31 aug 2027, beslismoment 30 jun 2027",
+      "Marjolein Looij en Jeroen van Gessel",
       "27 nov 2026",
-      "Gepland"
+      "Afgerond"
     ],
     [
       "Eduface-test ochtend bij Academica, Weteringschans 28, Amsterdam",
       "Marjolein Looij en Dante Torbed",
       "30 nov 2026",
-      "Gepland"
+      "Afgerond"
+    ],
+    [
+      "Feedback van Academica op de test ochtend gedeeld",
+      "Marjolein Looij",
+      "30 nov 2026",
+      "Afgerond"
+    ],
+    [
+      "Inhoudelijke reactie op de feedback: bijstellen via de modelinstructies",
+      "Jeroen van Gessel en Dante Torbed",
+      "1 dec 2026",
+      "Afgerond"
     ],
     [
       "Key users benoemd",
       "Marjolein Looij",
       "30 nov 2026 (voorstel)",
-      "Gepland"
-    ],
-    [
-      "Licentieovereenkomst getekend, met de SLA als bijlage",
-      "Jeroen van Gessel en Academica (ondertekenaar te bevestigen)",
-      "4 dec 2026 (voorstel)",
       "Gepland"
     ],
     [
@@ -274,7 +292,19 @@
       "Afspreken welke rollen in NEO LMS toegang krijgen tot Eduface",
       "Marjolein Looij, Florentine van Tinteren en Dante Torbed",
       "7 dec 2026 (voorstel)",
-      "Gepland"
+      "Bezig"
+    ],
+    [
+      "Verwerkersovereenkomst ondertekend terug ontvangen",
+      "Marjolein Looij en Jeroen van Gessel",
+      "Te bevestigen",
+      "Bezig"
+    ],
+    [
+      "Licentieovereenkomst getekend, met de SLA als bijlage",
+      "Jeroen van Gessel en Academica (ondertekenaar te bevestigen)",
+      "Te bevestigen",
+      "Bezig"
     ],
     [
       "Key users trainen: wie het beoordelingsformulier inricht en aanpast",
