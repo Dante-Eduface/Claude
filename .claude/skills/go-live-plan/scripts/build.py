@@ -210,10 +210,24 @@ def build(plan, template, out_docx):
     who += [settexts(g_proto, [plan["client"]] + [" "] * (len(cells(g_proto)) - 1))] + people(plan["client_team"])
     new[4] = body(t, 1, [settexts(r, [None] * len(cells(r))) for r in who])
 
+    # optioneel: key users als eigen tabel onder het stappenplan, zelfde opmaak als "Who is involved",
+    # met per opleiding een groepsrij ("key_users": [{"group": ..., "rows": [[naam, e-mail, vak], ...]}])
+    key_tbl = ""
+    if plan.get("key_users"):
+        title = settexts(rs[0], [plan.get("key_users_title", "Key users")] + [None] * (len(cells(rs[0])) - 1))
+        kt = [keep_next(title)]
+        for g in plan["key_users"]:
+            grp = settexts(g_proto, [g["group"]] + [" "] * (len(cells(g_proto)) - 1))
+            kt.append(keep_next(grp.replace('<w:tblHeader w:val="1"/>', '')))  # groepsrij niet herhalen op de volgende pagina
+            kt += people(g["rows"])
+        key_tbl = body(t, 0, kt)
+
     # 5 planned steps
     t = T[5].group(0); rs = rows(t); proto = rs[2]
     steps = [keep_whole(shade(settexts(proto, [str(i + 1)] + list(st)), i % 2 == 1)) for i, st in enumerate(plan["steps"])]
     new[5] = body(t, 0, [keep_next(rs[0]), keep_next(rs[1])] + steps)  # kop nooit los van de tabel
+    if key_tbl:
+        new[5] += "<w:p/>" + key_tbl
 
     # 6 days on campus (optioneel)
     t = T[6].group(0)

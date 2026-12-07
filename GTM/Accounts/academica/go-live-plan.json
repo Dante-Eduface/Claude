@@ -277,10 +277,10 @@
       "Afgerond"
     ],
     [
-      "Key users benoemd",
+      "Key users benoemd (zie de lijst onderaan)",
       "Marjolein Looij",
-      "30 nov 2026 (voorstel)",
-      "Gepland"
+      "Te bevestigen",
+      "Bezig"
     ],
     [
       "Demovideo in NEO LMS",
@@ -309,7 +309,7 @@
     [
       "Start onboarding",
       "Dante Torbed",
-      "Na ondertekening van de licentieovereenkomst",
+      "Na tekenen licentie",
       "Gepland"
     ],
     [
@@ -351,5 +351,58 @@
   ],
   "campus": null,
   "resources": null,
-  "qa": null
+  "qa": null,
+  "key_users_title": "Key users",
+  "key_users": [
+    {
+      "group": "Schoolleidersopleiding (SO) en MILE",
+      "rows": [
+        [
+          "Veronique van der Perk",
+          "v.vanderperk@academica-group.com",
+          "SO module 1 en 3, MILE module 1 en 3"
+        ],
+        [
+          "Anna-Sophie de Lugt",
+          "a.delugt@academica-group.com",
+          "MILE jaar 1, module 4 leiderschap"
+        ],
+        [
+          "Ward van der Meiden",
+          "w.vandermeiden@academica-group.com",
+          "Module 5 onderzoeksvoorstel"
+        ],
+        [
+          "Sonja Broerse",
+          "s.broerse@academica-group.com",
+          "MILE, vak te bevestigen"
+        ]
+      ]
+    },
+    {
+      "group": "MBA Leadership in Sustainability",
+      "rows": [
+        [
+          "Agota Szabo",
+          "a.szabo@academica-group.com",
+          "Leadership case"
+        ]
+      ]
+    },
+    {
+      "group": "Opleiding te bevestigen",
+      "rows": [
+        [
+          "Laura Wildemann",
+          "l.wildemann@academica-group.com",
+          "Taal 6 (portfolio jeugdliteratuur) en didactiek (lessenserie)"
+        ],
+        [
+          "Wouter Steenbakkers",
+          "w.steenbakkers@academica-group.com",
+          "Vak te bevestigen"
+        ]
+      ]
+    }
+  ]
 }
