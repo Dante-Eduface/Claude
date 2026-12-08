@@ -101,7 +101,7 @@ Lemlist zet de eigenaar van een nieuw contact standaard op **degene via wiens co
 - **Één afzender in de pool:** zijn `userId` (`usr_...`) gaat als `contactOwner` mee op elke lead in de batch.
 - **Meerdere afzenders, of een dynamische strategie:** niet raden. Vraag Dante in één regel wie de eigenaar moet worden.
 - Importeer je met `import_leads_to_campaign` (CSV), map dan een owner-kolom naar `ownerId`. Dat wordt nooit vanzelf geraden.
-- Staat een lead al in de campagne, dan wordt hij overgeslagen en verandert zijn eigenaar niet. Een bestaand contact corrigeren gaat met `create_or_update_contact` (`contactId` + `contactOwner`).
+- `add_leads_to_campaign` laat een lead die al in de campagne staat ongemoeid, dus ook zijn eigenaar. Bestaande contacten corrigeren in bulk (getest 08-12-2026, 599 contacten): CSV met `linkedinUrl` en `ownerId`, uploaden met `create_upload_url` (PUT met curl), dan `import_leads_to_campaign` met alleen die twee kolommen gemapt en `updateStrategy: overwriteIgnoreEmpty`. De teller meldt dan veel "skipped" en weinig "updated", maar de eigenaar is wel omgezet. Controleer altijd met `search_contacts`, niet met de teller. Eén contact: `create_or_update_contact` (`contactId` + `contactOwner`).
 - Controle achteraf: `search_contacts` met `ownerId is_not <afzender>` en `campaignIds is_any_of [campagne]` moet 0 geven.
 
 ## Stappen
