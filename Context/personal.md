@@ -4,7 +4,7 @@
 >
 > **Niets invullen wat je kunt navragen.** Alles wat open is staat in `Context/open-vragen.md`.
 
-_Laatst bijgewerkt: 20-09-2026, na twee rondes antwoorden van Dante zelf._
+_Laatst bijgewerkt: 08-12-2026. Gewicht wegen is van wekelijks naar dagelijks veranderd, zie Gezondheid._
 
 ## Basis
 
@@ -23,7 +23,7 @@ Gestopt met American football (Düsseldorf Panthers, nickel). Daarmee vervallen 
 
 Zijn twee prioriteiten voor gezondheid, letterlijk: **goede intensiteit tijdens gymsessies** en **goed eten**. Verder niks.
 
-**Geen metingen meer.** Geen InBody, nu niet en later niet. Gewicht en lichaamsdata interesseren hem niet. Kom dus niet met tracking, grafieken of een dashboard om zijn lichaam te meten, en stel geen doel in kilo's voor: *"ik heb niet echt een gewichtdoel, ik wil gewoon groter worden."*
+**Geen InBody en geen lichaamsmetingen met tape of apparaten, nu niet en later niet.** Stel geen doel in kilo's voor: *"ik heb niet echt een gewichtdoel, ik wil gewoon groter worden."* Uitzondering sinds 08-12-2026: hij weegt zichzelf zelf elke dag en wil daar later een analyse van, zie hieronder. Zonder dat verzoek kom ik niet met tracking, grafieken of een dashboard.
 
 **Geen app bouwen.** De trainingsapp met login en database uit de oude handoff is van de baan.
 
@@ -55,7 +55,7 @@ Consistent en wat hem betreft niet onderhandelbaar. Dat di en do om 17:00 begint
 
 **Laatste InBody, augustus 2026, en de laatste die er komt:** 89,4 kg, 10,2% vet, 46,8 kg spiermassa, BMR 2.104 kcal.
 
-**Wel: één keer per week op de weegschaal.** Zaterdagochtend, nuchter. Niet om het getal maar om de richting: gaat het harder dan een halve kilo per maand omhoog, dan 200 kcal eraf; beweegt het in twee maanden niet, dan 200 erbij. Dat is het enige signaal waarmee de 2.800 bijgesteld kan worden.
+**Wegen: elke dag (sinds 08-12-2026, was wekelijks op zaterdag).** Hij geeft het getal in de chat, ik leg het vast in `Personal/fitness/data/metingen/gewicht.csv` en doe de analyse op zijn verzoek. Kijk naar het weekgemiddelde, niet naar één dag, want dagschommelingen van een kilo zijn water. Het doel is niet het getal maar de richting: gaat het harder dan een halve kilo per maand omhoog, dan 200 kcal eraf; beweegt het in twee maanden niet, dan 200 erbij. Dat is het enige signaal waarmee de 2.800 bijgesteld kan worden.
 
 **Let op:** eten is ook zijn eerste faalpunt op een werkdag. Zijn eigen woorden: *"een dag gaat vooral mis als ik ongezond begin te eten."* Dat maakt dit geen los gezondheidsonderwerp maar een werkonderwerp.
 
