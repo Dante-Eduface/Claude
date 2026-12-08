@@ -91,12 +91,25 @@ Een lead zonder e-mailadres mag gewoon toegevoegd worden. De LinkedIn-stap werkt
 
 `add_leads_to_campaign` dedupt server-side, maar alleen op wat je meestuurt. Geef altijd op zijn minst `linkedinUrl` mee, en `email`+`companyDomain` als je die hebt. Kom je een dubbele lead tegen: hou de meest complete, verwijder de andere met `delete_campaign_leads` (eerst preview zonder `confirmed`, dan pas `confirmed: true` na akkoord van Dante).
 
+## Eigenaar van het contact: de afzender van de campagne
+
+Toegevoegd 08-12-2026, na een bevinding in de Founder Magic-campagne van Jeroen: 600 contacten stonden op Dante als eigenaar terwijl Jeroen ze verstuurde.
+
+Lemlist zet de eigenaar van een nieuw contact standaard op **degene via wiens connector je importeert**, dus op Dante, ongeacht wie de campagne verstuurt. Dat verandert alleen als je per lead `contactOwner` meegeeft. De eigenaar volgt dus de afzender, niet de importeur.
+
+- Haal voor je importeert de afzender op met `get_campaign_senders` (campagne-ID uit `profiel.json`, of door Dante genoemd).
+- **Één afzender in de pool:** zijn `userId` (`usr_...`) gaat als `contactOwner` mee op elke lead in de batch.
+- **Meerdere afzenders, of een dynamische strategie:** niet raden. Vraag Dante in één regel wie de eigenaar moet worden.
+- Importeer je met `import_leads_to_campaign` (CSV), map dan een owner-kolom naar `ownerId`. Dat wordt nooit vanzelf geraden.
+- Staat een lead al in de campagne, dan wordt hij overgeslagen en verandert zijn eigenaar niet. Een bestaand contact corrigeren gaat met `create_or_update_contact` (`contactId` + `contactOwner`).
+- Controle achteraf: `search_contacts` met `ownerId is_not <afzender>` en `campaignIds is_any_of [campagne]` moet 0 geven.
+
 ## Stappen
 
 1. **Check per lead voor je toevoegt:**
    - één verstuurmoment per organisatie: staat er al iemand van dezelfde organisatie in de batch of in de campagne? Dan maar één, de hoogste in de boom. Kijk ook over markten heen (`pipeline.py show org_x`), want een concern kan in twee markten staan.
    - één kanaal per lead: loopt er al een cold call of ander kanaal (check Close)? Dan eerst aan Dante voorleggen.
-2. **Bouw de leads** met `firstName`, `lastName`, `companyName` (+ `companyDomain`), `linkedinUrl`, `jobTitle`, en `customVariables`: `linkedInConnectionRequest` (letterlijk, niet herschrijven), `firstEmailSubject`, `firstEmail`, `reminder1`.
+2. **Bouw de leads** met `firstName`, `lastName`, `companyName` (+ `companyDomain`), `linkedinUrl`, `jobTitle`, `contactOwner` (zie hieronder), en `customVariables`: `linkedInConnectionRequest` (letterlijk, niet herschrijven), `firstEmailSubject`, `firstEmail`, `reminder1`.
 3. **Importeer** met `add_leads_to_campaign`, in batches van max 100. Geen enrichment tenzij Dante erom vraagt.
 4. **Verifieer de eerste paar met `preview_email`.**
 5. **Rapporteer kort:** hoeveel added / skipped / failed, en de namen van duplicate- of failure-gevallen.
