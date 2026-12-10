@@ -1,6 +1,6 @@
 # Open vragen
 
-_Aangelegd 19-09-2026, bijgewerkt 02-10-2026._
+_Aangelegd 19-09-2026, bijgewerkt 10-12-2026._
 
 De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat is een vraag die ik **niet zelf mag invullen**.
 
@@ -33,6 +33,10 @@ De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat 
 | V10 | **Risicoprofiel onder de AI Act, per gebruik.** Voorstel: formatieve feedback zonder scores = laag (onderbouwing onder art. 6 lid 3 vastleggen), summatief scoren = hoog (bijlage III, leerresultaten beoordelen). Bevestig je dat, en wat is de situatie bij de RBS? | Een instelling vraagt het letterlijk (RBS-vragenlijst). "Geen scores" alleen is geen vrijbrief, bijlage III noemt ook leerresultaten die het leerproces sturen. | 02-10-2026 |
 | V11 | Werkt alles in de browser zonder lokale installatie, kunnen functies per instelling aan en uit, wat moet een instelling technisch inrichten (LMS-koppeling, SSO, accountbeheer), en kunnen studenten zelf verwijderen? | Staat geel in `GTM/Knowledge/privacy-vragenlijsten/antwoorden-privacy-it-vragen-2026-10-02.docx`. | 02-10-2026 |
 | V12 | Continuïteit van het bedrijf zelf (financiering, team, exit- of escrowregeling) en het aantal getekende verwerkersovereenkomsten met Nederlandse instellingen. | Zelfde vragenlijst, vraag 9 en 12. | 02-10-2026 |
+| C1 | **Welke prijs per student per jaar noemen we aan IPLACEX?** Ons model is 3 per student per maand (36 per jaar), Diego's referentie is Turnitin op ~$3 per jaar. Bij 60.000 studenten is dat $2,16M tegenover $180.000. | Zonder besluit kan de business case geen prijs dragen. Break-even staat in `GTM/Accounts/iplacex/business-case.md`. Dit is ook de Close-taak "Pricing uitzoeken" (due 11-12). | 10-12-2026 |
+| C2 | Valt Chili onder het prijsmodel, in welke valuta (USD?), en komt er een volumestaffel boven bijvoorbeeld 10.000 studenten? | Het prijsmodel dekt NL, UK en US en kent geen volumekorting. | 10-12-2026 |
+| C3 | Hoeveel weken kost Spaans, voor welke modules, en kan het voor maart 2027? (Menno en Samuel) Geldt het ook voor Oral Examination? | Spaans is de harde voorwaarde voor de deadline van maart. Er loopt ook een traject in Argentinië. | 10-12-2026 |
+| C4 | Wie schrijft de aanpak voor docentadoptie die Jeroen aan Diego heeft toegezegd, en wanneer? | Diego noemde adoptie als een van zijn drie grootste zorgen. | 10-12-2026 |
 
 ## Later, geen vraag maar een richting
 
