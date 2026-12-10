@@ -2,41 +2,43 @@
  "slug": "universal-technical-institute",
  "coach": {
   "next_action": {
-   "wat": "EB-sessie met Ami Bhandari geboekt + Legal/IT Security-eisen ontvangen",
-   "wanneer": "binnen 2 weken na 2026-09-01",
-   "wie": "Robert Jordan",
-   "waarom": "Zonder de EB is dit een afdelingsaankoop, geen uitrolbesluit. Tegelijk is dit de champion-test."
+   "wat": "Dan Lawson stuurt zijn HVAC 101 materiaal (answer keys, rubric, twee voorbeeldlabs) en de eerste configuratiesessie staat in de agenda. Robert noemt wie bij Legal de licentieovereenkomst beoordeelt en wanneer die terugkomt.",
+   "wanneer": "Vastzetten in het gesprek van 10-12-2026 16:00 NL. Materiaal uiterlijk vr 18-12-2026 (voorstel van mij, nog niet met UTI besproken).",
+   "wie": "Dan Lawson en Robert Jordan",
+   "waarom": "Zonder UTI-materiaal is de 18-20 januari-bezoekdag een demo en geen oordeel op hun eigen werk. Zonder datum bij Legal kan de licentieovereenkomst (verstuurd 16-11) voorbij go-live schuiven."
   },
   "prep": {
-   "doel": "Advance: Robert boekt binnen 2 weken een sessie met Ami Bhandari (Division SVP Education, de EB) erbij, en start de Legal/IT Security-route die hij zelf heeft gebouwd. Secundair: aantal instructeurs dat labs nakijkt + programma-scope voor een betaalde deployment van 6 maanden (geen pilot).",
+   "doel": "Advance: Dan Lawson levert zijn HVAC 101 materiaal aan en er staat een configuratiesessie met hem in de agenda. Tweede advance: Robert noemt de Legal-reviewer en een terugkomdatum voor de licentieovereenkomst, en bevestigt (of verschuift) 18-20 jan zodat Jeroen kan boeken. Afspraak met Jeroen vooraf: hij pakt Legal en de januaridata, jij pakt Dan en de content.",
    "openers": [
-    "Before I share my screen: last time you gave me two lab documents and your answer keys, so what you'll see is your own content, not a canned demo. Ten minutes on that, then a few questions, then five minutes on what a real deployment looks like. Does that work?",
-    "Nikki, Linnea, since we haven't met: what would make this half hour worth it for you?"
+    "Thanks both. Jeroen and I have three things: where Legal is, getting Dan's course set up, and the January dates. I'd start with Dan's course since we haven't worked with him yet, then Legal, then the dates. Does that work?",
+    "Dan, we haven't spoken yet (volgens Close). Before we plan anything: what would make this half hour useful for you?"
    ],
    "vragen": [
-    "Last time you said instructors lose two to four hours a day on short-answer grading. How many instructors are we talking about who grade labs this way?",
-    "If that time came back tomorrow, what would it go into? Who would notice, and who tracks instructor time today?",
-    "Nikki: does the feedback actually map to what the objective is testing, or does it just restate the answer key?",
-    "Linnea: where would this break in how you actually build and maintain a course?",
-    "Robert, you built UTI's generative AI framework. What does this have to clear, and how long does that usually take?",
-    "When Atlanta, Houston, Glendale and Salt Lake City open, who absorbs the lab grading there?",
-    "What's your next term start? I want any timeline to land on a term boundary.",
-    "Could we get 45 minutes with your SVP of Education in the next two weeks?"
+    "[Robert, Legal] Where does the licence agreement stand with Legal, and who is the reviewer? -> kantel: what did they come back with so far / how long do they usually take / what happens after Legal, who else signs (you, Ami, procurement)?",
+    "[Robert, Ami] Where is Ami in this, and what does she want to see before year one is agreed? -> kantel: has she seen the business case, what is her question going to be?",
+    "[Dan, pijn] Walk me through HVAC 101: which assignments take your instructors the most time to mark? -> kantel: how many hours per instructor per week, when do they do it, what happens with the feedback today?",
+    "[Dan, materiaal] Which of that do you already have as answer keys, rubrics or marked student examples? -> kantel: can you send it by Friday 18 December, and which week works for a first 45-minute session?",
+    "[Dan, collega's] You have 3 to 4 instructors on this course. Who would the others go to with questions? -> kantel: how do they feel about AI marking, who would be sceptical?",
+    "[Dan, criteria] What would you need to see in the first weeks to say: this works for my instructors? -> kantel: who else would have to agree before another course is added?",
+    "[Dan, timing] When does the HVAC 101 cohort start in January, and are there breaks we have to plan around?",
+    "[Robert, data] 18-20 January: does that still work, and could Ami join day 3 when we go through the licence terms?"
    ],
    "risicos": [
-    "EB Ami Bhandari nog nooit gesproken. Zonder haar is er geen uitrolbesluit, alleen een afdelingsaankoop.",
-    "Build-vs-buy is het echte alternatief: Robert schreef zelf UTI's genAI-framework.",
-    "Geen enemy in beeld. Bij AI+beoordeling is er altijd iemand die vindt dat het de instructeursrol uitholt.",
-    "Klimaat: guidance-cut 5 aug + aandeelhoudersonderzoek. Elke nieuwe uitgave wordt voorzichtiger goedgekeurd dan 2 maanden geleden.",
-    "Bath Spa 94% is op geschreven werk, niet op short-answer labs tegen een answer key. Niet als bewijs voor hun geval presenteren.",
-    "30 minuten met 5 mensen. Alleen ruimte voor bevestigen, laten zien, vastzetten."
+    "Legal stilte: licentieovereenkomst verstuurd op 16-11, 24 dagen geleden. Alleen IT Security reageerde (2-12, akkoord met de verzekering). Geen reviewer of datum in Close.",
+    "Business case: Jeroen beloofde die op 18-11 'shortly'. De Close-taak staat nog open. Ik weet niet of Ami hem heeft gezien. Eerst met Jeroen afstemmen wat we mogen zeggen.",
+    "LTI/Blackboard: het go-live plan heeft LTI 1.3-stappen, maar een Close-taak (19-11) zegt dat we de integratie nu niet doen en op content focussen. Check met Jeroen wat UTI is beloofd voor je erover praat. Niets toezeggen.",
+    "Charlie Rosenbam: of de Blackboard-handleiding (actiepunt 19-11) is verstuurd, staat open in Close. Check je verzonden mail voor het gesprek.",
+    "Eerste cursus is klein: HVAC 101, 120-125 studenten, dus grofweg $4.500 per jaar bij $3 per student per maand (mijn rekensom, volle 12 maanden). De deal staat op EUR 500.000. Wat telt is wat Ami moet zien om uit te breiden.",
+    "Tijd: de week van 14-12 is de enige echte werkweek voor onboarding. Daarna kerst. Het plan had de eerste cursus op 7-12 klaar, dus je loopt al achter.",
+    "Vier mensen, 30 minuten: houd Dan niet op logistiek vast, zijn materiaal is het enige dat hier telt."
    ],
    "bezwaren": [
-    "'We kunnen dit zelf bouwen met ons eigen AI-framework' -> onderscheid framework (governance) van model (onderwijskundig getraind, 435 inzendingen/13 nakijkers gemeten).",
-    "'AI mag geen studenten beoordelen' -> het model stelt voor, de instructeur tekent af; niets bereikt student of gradebook zonder goedkeuring.",
-    "'Wat kost het' -> per active student per maand, schaalt met portfolio; geen getal voordat scope en aantallen vaststaan.",
-    "'Laten we een pilot doen' -> nee: betaalde deployment van 6 maanden op een afgebakende set programma's, met vooraf afgesproken meting en een termination clause."
-   ]
+    "'Dan has no time before Christmas' -> één sessie van 45 minuten in de week van 14-12, Eduface doet het configuratiewerk, Dan hoeft alleen materiaal aan te leveren.",
+    "'Legal needs more time' -> niet duwen. Vraag naam en datum, bied aan dat Jeroen met de reviewer de overeenkomst doorloopt.",
+    "'Let's wait for the campus visit' -> dan zien instructeurs op 18 januari een demo in plaats van hun eigen werk, en blijft er geen ruimte voor twee afstemrondes.",
+    "'AI mag niet beoordelen' (kan bij Dan's instructeurs komen) -> het model stelt voor, de instructeur tekent af; niets bereikt de student zonder goedkeuring."
+   ],
+   "focus_opdracht": "Focusvaardigheid: doorvragen. Elke keer dat Robert of Dan uit zichzelf een zorg, een naam of een tijdlijn noemt, stel je minstens twee vervolgvragen voor je iets anders zegt. Geen product, geen 'precies'. Let vooral op Legal en op instructeurs-weerstand."
   },
   "meddpicc": {},
   "gate": {
@@ -57,7 +59,7 @@
     "rol": "eb",
     "titel": "Division SVP Education",
     "gesproken": false,
-    "notitie": "Columbia MBA, ex-Booz Allen, 7 jaar strategie Lincoln Tech. Publiceerde over middle-skills workforce shortage. Wil de business case, niet de pedagogiek. Geen corporate officer, dus divisie-niveau."
+    "notitie": "Columbia MBA, ex-Booz Allen, 7 jaar strategie Lincoln Tech. Publiceerde over middle-skills workforce shortage. Wil de business case, niet de pedagogiek. Geen corporate officer, dus divisie-niveau. NDA getekend door Ami en Jeroen (go-live plan, nov 2026). Of Dante haar live heeft gesproken: onbekend."
    },
    {
     "naam": "Nikki Sneddon",
@@ -79,11 +81,25 @@
     "titel": "EVP & Chief Academic Officer",
     "gesproken": false,
     "notitie": "Corporate officer per FY2025 10-K. Pas relevant bij instellingsbrede uitrol."
+   },
+   {
+    "naam": "Dan Lawson",
+    "rol": "gebruiker",
+    "titel": "Lead Program Manager HVAC (Bloomfield)",
+    "gesproken": false,
+    "notitie": "Eerste cursus HVAC 101, 3-4 instructeurs. Volgens Close nog niet gesproken. Nog te bepalen: super-instructeur voor de andere instructeurs."
+   },
+   {
+    "naam": "Bas Schotsman",
+    "rol": "onbekend",
+    "titel": "Associate VP, Academic Operations",
+    "gesproken": false,
+    "notitie": "Leverde in nov de cijfers over uitval, werving en salarissen voor de business case. Taak 'Meeting met Bas' staat open. Rol in de beslissing: nog niet vastgesteld."
    }
   ],
   "calls": [],
   "diagnose": "",
-  "laatst_gecoacht": "2026-09-01"
+  "laatst_gecoacht": "2026-12-10"
  },
  "close": {
   "lead_id": "lead_iERmDIaqQjAukGdBOUKXU5XYUWLBlP86JcjrqRl4lh6",
