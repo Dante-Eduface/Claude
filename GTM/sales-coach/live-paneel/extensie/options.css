@@ -1,0 +1,15 @@
+.pagina { max-width: 640px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-size: 1.5rem; line-height: 1.25; }
+.uitleg { color: var(--text-soft); font-size: 0.8125rem; line-height: 1.45; }
+.veld { display: flex; flex-direction: column; gap: 8px; }
+label { font-size: 0.8125rem; font-weight: 600; }
+input, textarea {
+  font: inherit; font-size: 0.9375rem; color: var(--foreground); background: var(--background);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 0 12px; width: 100%;
+}
+input { height: var(--control-h); }
+textarea { padding: 8px 12px; line-height: 1.5; resize: vertical; }
+.hulp { font-size: 0.8125rem; line-height: 1.45; color: var(--text-soft); }
+.acties { display: flex; align-items: center; gap: 8px; }
+#melding { font-size: 0.8125rem; color: var(--text-soft); margin-left: 8px; }
+#melding.fout { color: var(--danger); }

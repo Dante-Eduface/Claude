@@ -1,0 +1,63 @@
+/* Tokens uit Design/System/core/tokens.css en internal/tokens.css, zelfde namen en
+   waarden. Gekopieerd en niet gelinkt: een extensie moet zelfstandig laden. Wijzigt
+   het design system, dan hier meewijzigen. */
+
+@font-face { font-family: "League Spartan"; font-weight: 700; src: url("fonts/LeagueSpartan-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Inter"; font-weight: 400; src: local("Inter"), url("fonts/Inter-Regular.ttf") format("truetype"); }
+
+:root {
+  --navy: #002333;
+  --green-deep: #007b54;
+  --ink-700: #2c4a57;
+  --ink-200: #cdd9de;
+  --ink-100: #e7eef0;
+  --ink-50:  #f3f7f8;
+
+  --background: #ffffff;
+  --foreground: var(--navy);
+  --surface: var(--ink-50);
+  --text-soft: var(--ink-700);
+  --border: var(--ink-100);
+  --border-strong: var(--ink-200);
+  --success: var(--green-deep);
+  --danger: #b3261e;
+  --primary: var(--navy);
+  --primary-foreground: #ffffff;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "League Spartan", var(--font-sans);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --row-h: 36px;
+  --control-h: 32px;
+  --pane-pad: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #002333; --foreground: #ffffff; --surface: #0a2c3b; --text-soft: #a9bcc4;
+    --border: rgba(255,255,255,.12); --border-strong: rgba(255,255,255,.18);
+    --success: #00e075; --danger: #ff6b60; --primary: #ffffff; --primary-foreground: #002333;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-font-smoothing: antialiased; }
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+h1, h2 { font-family: var(--font-display); font-weight: 700; }
+:focus-visible { outline: 2px solid #00e075; outline-offset: 2px; }
+
+.knop {
+  height: var(--control-h); padding: 0 12px; display: inline-flex; align-items: center; gap: 8px;
+  font: inherit; font-size: 0.8125rem; color: var(--foreground); cursor: pointer;
+  background: transparent; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+}
+.knop svg { width: 14px; height: 14px; }
+.knop.primair { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }

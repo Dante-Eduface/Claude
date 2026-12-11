@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live paneel, instellingen</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main class="pagina">
+  <h1>Instellingen</h1>
+  <p class="uitleg">Alles blijft in je eigen browser. Het transcript gaat alleen naar api.anthropic.com, en alleen terwijl het paneel meeleest.</p>
+
+  <div class="veld">
+    <label for="apiKey">API-sleutel van Anthropic</label>
+    <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-...">
+  </div>
+
+  <div class="veld">
+    <label for="model">Model</label>
+    <input id="model" type="text" spellcheck="false" placeholder="claude-haiku-5-5">
+    <p class="hulp">Snelheid telt hier meer dan diepgang. Laat dit op Haiku staan tenzij je een reden hebt.</p>
+  </div>
+
+  <div class="veld">
+    <label for="script">Je script</label>
+    <textarea id="script" rows="16" spellcheck="false" placeholder="## Opening&#10;Hi, met Dante van Eduface. ...&#10;&#10;## Knelpunt&#10;Vragen over hoe ze nu beoordelen ...&#10;&#10;## Impact&#10;..."></textarea>
+    <p class="hulp" id="telling">Zet boven elke stap een regel die begint met ##. Wat eronder staat leest Claude als de inhoud van die stap.</p>
+  </div>
+
+  <div class="veld">
+    <label for="extra">Extra instructies (optioneel)</label>
+    <textarea id="extra" rows="4" spellcheck="false" placeholder="Bijvoorbeeld: noem het LMS altijd in de ontdekkingsfase."></textarea>
+  </div>
+
+  <div class="veld">
+    <label for="ownName">Jouw naam in Meet (optioneel)</label>
+    <input id="ownName" type="text" spellcheck="false" placeholder="Dante">
+    <p class="hulp">Meet zet bij je eigen woorden meestal "You" of "Jij". Staat je naam er toch, vul hem hier in.</p>
+  </div>
+
+  <div class="veld">
+    <label for="captionSelector">Selector voor de ondertitels (optioneel)</label>
+    <input id="captionSelector" type="text" spellcheck="false" placeholder="[role=region][aria-label]">
+    <p class="hulp">Alleen nodig als het paneel geen ondertitels meer leest nadat Meet is aangepast.</p>
+  </div>
+
+  <div class="acties">
+    <button class="knop primair" id="opslaan" type="button">Opslaan</button>
+    <button class="knop" id="test" type="button">Test verbinding</button>
+    <span id="melding" role="status"></span>
+  </div>
+</main>
+<script src="options.js"></script>
+</body>
+</html>

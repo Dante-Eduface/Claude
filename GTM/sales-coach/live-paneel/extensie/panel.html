@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live paneel</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body data-state="setup">
+
+<main class="paneel" aria-label="Live salespaneel">
+
+  <header class="balk">
+    <span class="status" id="status" data-kind="idle">
+      <span class="punt"></span><span id="status-tekst">Laden</span>
+    </span>
+    <span class="rechts">
+      <time id="timer">0:00</time>
+      <button class="knop" id="pauze" type="button" aria-label="Pauzeer transcriptie, Alt+P">
+        <span id="pauze-icoon"></span><span id="pauze-tekst">Pauzeer</span>
+      </button>
+    </span>
+  </header>
+
+  <section class="leeg" id="leeg">
+    <h1>Eerst instellen</h1>
+    <p>Zet je API-sleutel en je script in de instellingen. Daarna leest het paneel mee met je gesprek.</p>
+    <button class="knop primair" id="opties" type="button">Open instellingen</button>
+  </section>
+
+  <section class="vraag" id="vraag" aria-live="polite">
+    <div class="vraag-kop"><strong>Volgende vraag</strong><span id="leeftijd"></span></div>
+    <h1 id="vraag-tekst"></h1>
+    <div class="reden" id="reden-blok">
+      <p id="reden"></p>
+      <blockquote id="citaat"></blockquote>
+    </div>
+  </section>
+
+  <section id="script-blok" aria-labelledby="script-kop">
+    <h2 id="script-kop">Script</h2>
+    <ol class="stappen" id="stappen"></ol>
+  </section>
+
+  <section id="woorden-blok" aria-labelledby="woorden-kop">
+    <h2 id="woorden-kop">Laatste woorden</h2>
+    <div class="regels" id="regels"></div>
+  </section>
+
+</main>
+
+<script src="panel.js"></script>
+</body>
+</html>
