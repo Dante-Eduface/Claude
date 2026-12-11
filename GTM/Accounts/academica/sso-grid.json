@@ -1,0 +1,25 @@
+{
+  "klant": "Academica",
+  "type": "Hogeschool (particulier)",
+  "deal_value": "€12.600 / jaar",
+  "datum": "2026-12-11",
+  "status": "voorstel, nog niet met Dante doorgelopen",
+  "fase": "Negotiate en close",
+  "boekfase": "Late",
+  "elementen": {
+    "metrics": {"score": 4, "bewijs": "Business case gemaakt, 400 studenten direct. Geen door de klant bevestigde M2-cijfers; testdag zonder harde criteria.", "bron": "Note Jeroen 23-11, meeting 07-12", "actie": "Twee cijfers uit de business case laten bevestigen door Marjolein en Mirte, als succesmaat voor de evaluatie na go-live."},
+    "economic_buyer": {"score": 7, "bewijs": "Mirte (bestuurder) gesproken op 23-11, positief maar kritisch. Licentie ligt bij haar.", "bron": "Note Jeroen 23-11", "actie": "Bevestigen dat Mirte getekend heeft; haar laten aansluiten bij de evaluatie."},
+    "decision_criteria": {"score": 7, "bewijs": "Koppeling NEO naar Progress 100% sluitend, toetsdossier 1-op-1, 9 randvoorwaarden, 4 systematieken. Bevestigd door Marjolein en Laura.", "bron": "Meeting 07-12", "actie": "Criteria schriftelijk vastleggen in het go-live plan en laten aftekenen door Marjolein."},
+    "decision_process": {"score": 6, "bewijs": "Testdag afgerond, licentie bij Mirte. Wie de verwerkersovereenkomst tekent en wanneer de Progress-test is, is nog open.", "bron": "Meeting 07-12, mail 07-12", "actie": "Tekenaar DPA en datum Progress-test vastleggen in het go-live plan."},
+    "paper_process": {"score": 5, "bewijs": "Licentie bij Mirte, DPA na redlines bij de AVG-partij. Geen deadline aan klantzijde behalve go-live 18 jan.", "bron": "Mail Marjolein 08-12", "actie": "Deadline voor DPA koppelen aan go-live 18 jan en bij Marjolein checken."},
+    "implicate_pain": {"score": 4, "bewijs": "In Close geen gekwantificeerde pijn gevonden (kosten nakijken, werkdruk).", "bron": "Close notes en mails", "actie": "Pijn uit de business case halen en in geld of uren laten bevestigen."},
+    "champion": {"score": 7, "bewijs": "Marjolein regelde EB-meeting en testdag, meldt slecht nieuws direct (harde eis, 'abort mission'). Voelt zelf al het risico.", "bron": "Note 23-11, meeting 07-12, lead-omschrijving", "actie": "Vragen wat succes voor haar persoonlijk oplevert; risico zichtbaar delen."},
+    "competition": {"score": 3, "bewijs": "Niets vastgelegd. Alternatief is waarschijnlijk niets doen: handmatig nakijken zoals nu.", "bron": "geen", "actie": "Bij Marjolein checken of er alternatieven bekeken zijn."}
+  },
+  "risks": [
+    {"risico": "Koppeling NEO naar Progress niet 100% sluitend = 'abort mission'. Progress-test met Evelien nog niet gepland.", "categorie": "technical", "kleur": "red", "eigenaar": "Dante + Laura", "mitigatie": "Datum Progress-test afdwingen vóór de kerst."},
+    {"risico": "Verwerkersovereenkomst ligt bij IT en de AVG-partij; tekenaar onduidelijk.", "categorie": "commercial", "kleur": "amber", "eigenaar": "Jeroen", "mitigatie": "Tekenaar en datum bevestigen op 15 dec."},
+    {"risico": "API-werk via CYPHER Learning; Joey bouwt niet voor ons.", "categorie": "technical", "kleur": "amber", "eigenaar": "Samuel", "mitigatie": "Contact CYPHER, planning naast go-live leggen."},
+    {"risico": "Weerstand bij docenten en vijf feedbackpunten uit de testdag.", "categorie": "political", "kleur": "amber", "eigenaar": "Dante", "mitigatie": "Modelinstructies met key users afstellen in januari."}
+  ]
+}
