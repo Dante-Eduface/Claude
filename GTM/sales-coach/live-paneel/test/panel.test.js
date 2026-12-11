@@ -9,13 +9,33 @@ const path = require('path');
 const PANEL = 'file://' + path.join(__dirname, '..', 'extensie', 'panel.html');
 const OUT = path.join(__dirname, 'renders');
 
+// Een script in de stijl van Dante's echte scripts: delen, gesproken regels, vertakkingen, aanwijzingen.
 const SCRIPT = [
-  '## Opening', 'Hi, met Dante van Eduface.',
-  '## Knelpunt', 'Hoe pakken ze beoordelen nu aan?',
-  '## Impact', 'Wat kost dat hen?',
-  '## Systemen', 'Welk LMS gebruiken ze?',
-  '## Beslissers', 'Wie beslist hierover meestal?',
-  '## Vervolg', 'Plan een volgende afspraak.',
+  'Northfield University',
+  '11 Dec 2026 · @Eduface',
+  'Hannah de Vries, Head of Assessment bij Northfield University.',
+  '',
+  'Deel 1: Kennismaking',
+  'Dante: "Hi Hannah, good morning... thank you so much for making time for us today. How are you doing?"',
+  'Dante: "You reached out to us in November... and you already shared a lot of detail. Does it sound okay if we ask a few questions first?"',
+  'Hannah (als ze dit zegt): "Can you just send us the quote?"',
+  'Dante: "We will definitely work on a proposal for you... but honestly, it is a bit too early for a price right now."',
+  '',
+  'Deel 2: Discovery',
+  'Waarom nu (Jeroen)',
+  'Jeroen, vraag 1 (kies er één)',
+  'A: "You reached out to us yourself... what made you reach out to us in November?"',
+  'B: "Could you tell me what made automated grading a priority at this moment?"',
+  'Follow-up 1.1: "And why is it important to do this now... and not, for example, next year?"',
+  'Andere oplossingen (Dante)',
+  'Dante, vraag 2: "Before you found us... did you also look at other tools? I am curious what you have seen so far."',
+  'Follow-up 2.1: "What did you like about it... and what was missing?"',
+  'Jeroen: [Speel terug] "So if I understand you correctly... [samenvatting]. Have I understood that correctly?"',
+  '',
+  'Deel 3: Afsluiten',
+  'Dante of Jeroen: "It seems like you might have some next steps in mind?"',
+  '[Stil zijn]',
+  'Dante of Jeroen: "Thank you so much, Hannah... this was really helpful."',
 ].join('\n');
 
 const SNAPSHOT = {
@@ -29,24 +49,45 @@ const SNAPSHOT = {
   ],
 };
 
+const PULL = (...rows) => rows.map(([status, noot]) => ({ status, noot: noot || '' }));
+
 const SUGGESTION = {
-  vraag: 'When moderation slips, what does that do to the date students get their feedback?',
-  reden: 'Hannah noemde moderatie als knelpunt, maar nog niet wat het kost.',
+  vraag: 'And why is it important to do this now, and not next year?',
+  reden: 'Hannah noemde het knelpunt, maar nog niet waarom het nu moet.',
   citaat: 'Forty markers, three thousand scripts, and moderation takes weeks.',
-  stappen: [
-    { status: 'klaar' }, { status: 'klaar' }, { status: 'nu' },
-    { status: 'overgeslagen', noot: 'Canvas al genoemd' }, { status: 'nog' }, { status: 'nog' },
-  ],
+  playback: 'You are trying to get feedback to students on time. It has to happen … You looked at …, but that is not good enough because moderation takes weeks.',
+  pull: PULL(['genoeg', 'feedback on time'], ['nu'], ['nog'], ['genoeg', 'moderation takes weeks']),
+  uitkomst: 'onbekend',
+  positie: 'Follow-up 1.1: "And why is it important to do this now',
 };
 
-function stub({ cfg, snapshot, response }) {
+const GENERIC_SUGGESTION = {
+  vraag: 'What have you looked into so far to fix that?',
+  reden: 'Hannah noemde het knelpunt, de opties zijn nog onbekend.',
+  citaat: 'Forty markers, three thousand scripts, and moderation takes weeks.',
+  playback: 'You are trying to get feedback to students on time. It has to happen … You looked at …, but …',
+  pull: PULL(['genoeg', 'feedback on time'], ['nog'], ['nu'], ['nog']),
+  uitkomst: 'onbekend',
+  positie: '',
+};
+
+const ok = (input) => ({ ok: true, json: { content: [{ type: 'tool_use', name: 'suggest', input }] } });
+
+function stub({ cfg, session, clipboard, snapshot, response }) {
   return `
     window.__calls = [];
     window.__tabMsgs = [];
     window.__handlers = [];
+    window.__session = ${JSON.stringify(session || {})};
+    window.__clipboard = ${JSON.stringify(clipboard || '')};
     window.chrome = {
       storage: {
         local: { get: () => Promise.resolve(${JSON.stringify(cfg)}) },
+        session: {
+          get: () => Promise.resolve({ ...window.__session }),
+          set: (o) => { Object.assign(window.__session, o); return Promise.resolve(); },
+          remove: (k) => { delete window.__session[k]; return Promise.resolve(); },
+        },
         onChanged: { addListener: () => {} },
       },
       tabs: {
@@ -58,6 +99,7 @@ function stub({ cfg, snapshot, response }) {
         openOptionsPage: () => { window.__optionsOpened = true; },
       },
     };
+    Object.defineProperty(navigator, 'clipboard', { value: { readText: () => Promise.resolve(window.__clipboard) } });
     window.__response = ${JSON.stringify(response)};
     window.fetch = async (url, opts) => {
       window.__calls.push({ url, headers: opts.headers, body: JSON.parse(opts.body) });
@@ -71,7 +113,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function open(browser, opts, dark) {
   const ctx = await browser.newContext({
-    viewport: { width: 380, height: 760 },
+    viewport: { width: 380, height: 900 },
     deviceScaleFactor: 2,
     colorScheme: dark ? 'dark' : 'light',
   });
@@ -81,15 +123,92 @@ async function open(browser, opts, dark) {
   return page;
 }
 
+const classes = (page) => page.$$eval('#pull li', (els) => els.map((e) => e.className));
+
 async function run() {
   const browser = await chromium.launch();
-  const cfg = { apiKey: 'sk-test', model: '', script: SCRIPT, extra: '' };
-  const okResponse = { ok: true, json: { content: [{ type: 'tool_use', name: 'suggest', input: SUGGESTION }] } };
+  const cfg = { apiKey: 'sk-test', model: '' };
 
-  // ---- Live ----
-  const page = await open(browser, { cfg, snapshot: SNAPSHOT, response: okResponse });
+  // ---- Zonder script: PULL-coach ----
+  const gen = await open(browser, { cfg, snapshot: SNAPSHOT, response: ok(GENERIC_SUGGESTION) });
+  await wait(2200);
+  let calls = await gen.evaluate(() => window.__calls);
+  assert.strictEqual(calls.length, 1, 'zonder script wordt er toch meegelezen');
+  const sys = calls[0].body.system[0].text;
+  assert.ok(sys.includes('geen script geplakt') && sys.includes('Limitations') && sys.includes('webinar'), 'PULL-prompt zonder script');
+  assert.ok(!sys.includes('SCRIPT:'));
+  assert.deepStrictEqual(calls[0].body.tools[0].input_schema.properties.pull.items.properties.status.enum, ['genoeg', 'nu', 'nog']);
+  assert.deepStrictEqual(await classes(gen), ['stap genoeg', 'stap nog', 'stap nu', 'stap nog']);
+  assert.strictEqual(await gen.textContent('#pull li:first-child .noot'), 'feedback on time');
+  assert.strictEqual(await gen.textContent('#pull li:nth-child(3) .noot'), 'hier vragen');
+  assert.strictEqual(await gen.isHidden('#wis'), true, 'Wis alleen bij een geplakt script');
+  assert.strictEqual(await gen.isHidden('#script-leeg'), false);
+  assert.strictEqual(await gen.isHidden('#script-tekst'), true);
+  assert.strictEqual(await gen.isHidden('#uitkomst'), true, 'geen uitkomst zolang het onbekend is');
+  assert.strictEqual(await gen.$$eval('#playback .slot', (e) => e.length), 3, 'lege plekken in de playback als slot');
+  assert.strictEqual(await gen.isHidden('#klembord'), true, 'geen melding zonder script op het klembord');
+  await gen.screenshot({ path: path.join(OUT, 'extensie-pull-light.png') });
+  await gen.close();
+
+  // ---- Script op het klembord: melding, dan gebruiken ----
+  const clip = await open(browser, { cfg, clipboard: SCRIPT, snapshot: SNAPSHOT, response: ok(SUGGESTION) });
+  await wait(2400);
+  assert.strictEqual(await clip.isHidden('#klembord'), false, 'melding bij script op het klembord');
+  assert.ok((await clip.textContent('#klembord-tekst')).includes('Northfield University'));
+  await clip.screenshot({ path: path.join(OUT, 'extensie-klembord-light.png') });
+  const before = (await clip.evaluate(() => window.__calls)).length;
+  await clip.click('#klembord-gebruik');
+  await wait(600);
+  assert.strictEqual(await clip.textContent('#script-kop'), 'Northfield University');
+  assert.strictEqual(await clip.isHidden('#wis'), false);
+  assert.strictEqual(await clip.isHidden('#script-tekst'), false);
+  assert.strictEqual(await clip.isHidden('#klembord'), true, 'melding weg na gebruiken');
+  assert.ok((await clip.evaluate(() => window.__session.sessionScript)).includes('Deel 3: Afsluiten'), 'script in sessieopslag');
+  calls = await clip.evaluate(() => window.__calls);
+  assert.strictEqual(calls.length, before + 1, 'direct een nieuwe suggestie op het nieuwe script');
+  const sys2 = calls[calls.length - 1].body.system[0].text;
+  assert.ok(sys2.includes('Follow-up 1.1') && sys2.includes('EINDE SCRIPT') && sys2.includes('(als hij/zij dit zegt)'), 'script en leesregels zitten in de prompt');
+  assert.ok(sys2.includes('Volg dat.'), 'met script bepaalt het script de volgende stap');
+
+  // Wis: terug naar PULL zonder script
+  await clip.evaluate(() => { window.__response = { ok: true, json: { content: [{ type: 'tool_use', input: { vraag: 'x?', reden: 'y', citaat: '', playback: '', pull: [], uitkomst: 'onbekend', positie: '' } }] } }; });
+  await clip.click('#wis');
+  await wait(600);
+  assert.strictEqual(await clip.textContent('#script-kop'), 'Script');
+  assert.strictEqual(await clip.isHidden('#script-tekst'), true);
+  assert.strictEqual(await clip.evaluate(() => window.__session.sessionScript), undefined, 'sessiescript gewist');
+  await clip.close();
+
+  // ---- Negeren: de melding komt niet terug; gewone tekst op het klembord geeft geen melding ----
+  const neg = await open(browser, { cfg, clipboard: SCRIPT, snapshot: SNAPSHOT, response: ok(GENERIC_SUGGESTION) });
+  await wait(500);
+  await neg.click('#klembord-negeer');
+  assert.strictEqual(await neg.isHidden('#klembord'), true);
+  await neg.evaluate(() => window.dispatchEvent(new Event('focus')));
+  await wait(300);
+  assert.strictEqual(await neg.isHidden('#klembord'), true, 'genegeerd script komt niet terug');
+  await neg.close();
+  const plain = await open(browser, { cfg, clipboard: 'Even een mailtje dat ik ergens heb gekopieerd. '.repeat(30), snapshot: SNAPSHOT, response: ok(GENERIC_SUGGESTION) });
+  await wait(500);
+  assert.strictEqual(await plain.isHidden('#klembord'), true, 'gewone tekst is geen script');
+  await plain.close();
+
+  // ---- Plak script met een leeg klembord: veld ----
+  const veld = await open(browser, { cfg, clipboard: '', snapshot: SNAPSHOT, response: ok(SUGGESTION) });
+  await wait(2000);
+  await veld.click('#plak');
+  assert.strictEqual(await veld.isHidden('#plak-veld'), false, 'plakveld opent als het klembord leeg is');
+  await veld.fill('#plak-tekst', SCRIPT);
+  await veld.click('#plak-gebruik');
+  await wait(600);
+  assert.strictEqual(await veld.textContent('#script-kop'), 'Northfield University');
+  assert.strictEqual(await veld.isHidden('#plak-veld'), true);
+  await veld.close();
+
+  // ---- Live met script: aanvraag, PULL, playback, positie in het script, fout, pauze ----
+  const page = await open(browser, { cfg, session: { sessionScript: SCRIPT }, snapshot: SNAPSHOT, response: ok(SUGGESTION) });
   await wait(2200); // stilte van 1,2 s, dan de aanvraag
-  const calls = await page.evaluate(() => window.__calls);
+  calls = await page.evaluate(() => window.__calls);
   assert.strictEqual(calls.length, 1, 'precies één aanvraag na de stilte');
   const c = calls[0];
   assert.strictEqual(c.url, 'https://api.anthropic.com/v1/messages');
@@ -97,70 +216,77 @@ async function run() {
   assert.strictEqual(c.body.model, 'claude-haiku-5-5', 'standaardmodel');
   assert.deepStrictEqual(c.body.tool_choice, { type: 'tool', name: 'suggest' });
   assert.ok(!('temperature' in c.body), 'geen temperature meesturen');
-  assert.ok(c.body.system[0].text.includes('## ') === false && c.body.system[0].text.includes('3. Impact'), 'script zit in de systeemprompt');
   const user = c.body.messages[0].content;
   assert.ok(user.includes('Hannah de Vries: Honestly it is the bottleneck'), 'transcript zit in het bericht');
   assert.ok(user.includes('Dante: And how does that play out'), 'eigen woorden als Dante gelabeld');
+  assert.ok(user.includes('Project: nog'), 'vorige PULL-stand gaat mee');
 
   assert.strictEqual(await page.textContent('#vraag-tekst'), SUGGESTION.vraag);
-  assert.strictEqual(await page.textContent('#status-tekst'), 'Ondertitels lezen');
   assert.strictEqual(await page.getAttribute('#status', 'data-kind'), 'ok');
-  const classes = await page.$$eval('#stappen li', (els) => els.map((e) => e.className));
-  assert.deepStrictEqual(classes, ['stap klaar', 'stap klaar', 'stap nu', 'stap overgeslagen', 'stap nog', 'stap nog']);
-  assert.strictEqual(await page.textContent('.stap.overgeslagen .noot'), 'Canvas al genoemd');
+  assert.deepStrictEqual(await classes(page), ['stap genoeg', 'stap nu', 'stap nog', 'stap genoeg']);
   const citaat = await page.textContent('#citaat');
   assert.ok(citaat.includes('Forty markers') && citaat.includes('1:21'), 'citaat met tijdstip uit het transcript: ' + citaat);
-  const wie = await page.$$eval('.regel .wie', (els) => els.map((e) => e.textContent));
-  assert.deepStrictEqual(wie, ['Jij', 'Hannah', 'Hannah']);
+  assert.ok((await page.textContent('#playback')).startsWith('You are trying to get feedback'));
+  assert.strictEqual(await page.$$eval('#playback .slot', (e) => e.length), 2);
+  // het script staat in het paneel en de regel waar je zit is gemarkeerd
+  assert.strictEqual(await page.$$eval('#script-tekst .nu', (e) => e.length), 1, 'precies één gemarkeerde regel');
+  assert.ok((await page.textContent('#script-tekst .nu')).startsWith('Follow-up 1.1'), 'de juiste regel is gemarkeerd');
+  assert.strictEqual(await page.$$eval('#script-tekst .sk', (e) => e.length), 3, 'delen als kop');
+  assert.deepStrictEqual(await page.$$eval('.regel .wie', (els) => els.map((e) => e.textContent)), ['Jij', 'Hannah', 'Hannah']);
   await page.screenshot({ path: path.join(OUT, 'extensie-live-light.png') });
 
-  // Doorlopende stappen: klaar blijft klaar, ook als het model terugvalt
+  // een letter die genoeg was blijft genoeg, de uitkomst verschijnt, de markering schuift mee
   await page.evaluate(() => {
     window.__response = { ok: true, json: { content: [{ type: 'tool_use', input: {
-      vraag: 'Who decides on this, usually?', reden: 'Volgende stap.', citaat: '',
-      stappen: [{ status: 'nog' }, { status: 'nog' }, { status: 'klaar' }, { status: 'nog' }, { status: 'nu' }, { status: 'nog' }] } }] } };
+      vraag: 'What did I get wrong?', reden: 'Alles is gevuld.', citaat: '',
+      playback: 'You are trying to get feedback out on time.', uitkomst: 'pull',
+      pull: [{ status: 'nog' }, { status: 'genoeg', noot: 'results date' }, { status: 'genoeg', noot: 'ChatGPT' }, { status: 'nog' }],
+      positie: 'Jeroen: [Speel terug]' } }] } };
     window.__handlers.forEach((fn) => fn({ type: 'update', start: 3, t0: Date.now() - 900000,
       entries: [{ i: 3, speaker: 'Hannah de Vries', self: false, t: 120000, text: 'It takes weeks every time.' }] }, { tab: { id: 7 } }));
   });
   await wait(2200);
-  const classes2 = await page.$$eval('#stappen li', (els) => els.map((e) => e.className));
-  assert.deepStrictEqual(classes2, ['stap klaar', 'stap klaar', 'stap klaar', 'stap overgeslagen', 'stap nu', 'stap nog']);
-  assert.strictEqual((await page.evaluate(() => window.__calls)).length, 2);
+  assert.deepStrictEqual(await classes(page), ['stap genoeg', 'stap genoeg', 'stap genoeg', 'stap genoeg'], 'genoeg blijft genoeg');
+  assert.strictEqual(await page.textContent('#pull li:first-child .noot'), 'feedback on time', 'oude noot blijft bij een teruggevallen letter');
+  assert.strictEqual(await page.textContent('#uitkomst'), 'Er is PULL');
+  assert.ok((await page.textContent('#script-tekst .nu')).includes('[Speel terug]'), 'markering schuift mee');
 
-  // Fout: 401. De vorige suggestie blijft staan, de status zegt wat er mis is.
-  await page.evaluate(() => {
-    window.__response = { ok: false, status: 401, json: { error: { message: 'invalid x-api-key' } } };
-  });
+  // Fout 401: de vorige suggestie blijft, de status zegt wat er mis is
+  await page.evaluate(() => { window.__response = { ok: false, status: 401, json: { error: { message: 'invalid x-api-key' } } }; });
   await page.keyboard.press('n');
   await wait(500);
   assert.strictEqual(await page.getAttribute('#status', 'data-kind'), 'fout');
   assert.strictEqual(await page.textContent('#status-tekst'), 'API-sleutel afgewezen');
-  assert.strictEqual(await page.textContent('#vraag-tekst'), 'Who decides on this, usually?');
-  await page.screenshot({ path: path.join(OUT, 'extensie-fout-light.png') });
+  assert.strictEqual(await page.textContent('#vraag-tekst'), 'What did I get wrong?');
 
-  // Pauze: geen aanvragen meer, tab krijgt bericht
+  // Pauze
   await page.click('#pauze');
   assert.strictEqual(await page.textContent('#status-tekst'), 'Gepauzeerd');
-  assert.strictEqual(await page.textContent('#pauze-tekst'), 'Hervat');
-  const msgs = await page.evaluate(() => window.__tabMsgs);
-  assert.ok(msgs.some((m) => m.type === 'pause' && m.paused === true));
-  const before = (await page.evaluate(() => window.__calls)).length;
+  assert.ok((await page.evaluate(() => window.__tabMsgs)).some((m) => m.type === 'pause' && m.paused === true));
+  const n = (await page.evaluate(() => window.__calls)).length;
   await page.keyboard.press('n');
   await wait(300);
-  assert.strictEqual((await page.evaluate(() => window.__calls)).length, before, 'tijdens pauze geen aanvraag');
+  assert.strictEqual((await page.evaluate(() => window.__calls)).length, n, 'tijdens pauze geen aanvraag');
   await page.close();
 
+  // ---- Geen PULL ----
+  const geen = await open(browser, { cfg, session: { sessionScript: SCRIPT }, snapshot: SNAPSHOT,
+    response: ok({ ...SUGGESTION, uitkomst: 'geen_pull', pull: PULL(['nog'], ['nog'], ['nog'], ['nog']) }) });
+  await wait(2200);
+  assert.strictEqual(await geen.textContent('#uitkomst'), 'Geen PULL');
+  await geen.close();
+
   // ---- Donker ----
-  const dark = await open(browser, { cfg, snapshot: SNAPSHOT, response: okResponse }, true);
+  const dark = await open(browser, { cfg, session: { sessionScript: SCRIPT }, snapshot: SNAPSHOT, response: ok(SUGGESTION) }, true);
   await wait(2200);
   await dark.screenshot({ path: path.join(OUT, 'extensie-live-dark.png') });
   await dark.close();
 
-  // ---- Eerst instellen ----
-  const setup = await open(browser, { cfg: {}, snapshot: SNAPSHOT, response: okResponse });
+  // ---- Zonder sleutel ----
+  const setup = await open(browser, { cfg: {}, snapshot: SNAPSHOT, response: ok(SUGGESTION) });
   await wait(500);
   assert.strictEqual(await setup.getAttribute('body', 'data-state'), 'setup');
-  assert.strictEqual(await setup.textContent('#status-tekst'), 'Instellingen nodig');
+  assert.strictEqual(await setup.textContent('#status-tekst'), 'API-sleutel nodig');
   assert.strictEqual((await setup.evaluate(() => window.__calls)).length, 0, 'zonder sleutel geen aanvragen');
   await setup.click('#opties');
   assert.ok(await setup.evaluate(() => window.__optionsOpened));
@@ -168,7 +294,7 @@ async function run() {
   await setup.close();
 
   // ---- Ondertitels uit ----
-  const off = await open(browser, { cfg, snapshot: { entries: [], t0: 0, captions: false, paused: false }, response: okResponse });
+  const off = await open(browser, { cfg, snapshot: { entries: [], t0: 0, captions: false, paused: false }, response: ok(SUGGESTION) });
   await wait(500);
   assert.ok((await off.textContent('#vraag-tekst')).includes('Zet ondertitels aan'));
   assert.ok((await off.textContent('#status-tekst')).includes('Ondertitels lijken uit te staan'));

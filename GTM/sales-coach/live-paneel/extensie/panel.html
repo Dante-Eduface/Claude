@@ -25,7 +25,7 @@
 
   <section class="leeg" id="leeg">
     <h1>Eerst instellen</h1>
-    <p>Zet je API-sleutel en je script in de instellingen. Daarna leest het paneel mee met je gesprek.</p>
+    <p>Zet je API-sleutel in de instellingen. Een script is niet nodig, je kunt er per gesprek een plakken.</p>
     <button class="knop primair" id="opties" type="button">Open instellingen</button>
   </section>
 
@@ -38,9 +38,44 @@
     </div>
   </section>
 
+  <section class="playback" id="playback-blok" aria-labelledby="playback-kop" hidden>
+    <h2 id="playback-kop">Playback</h2>
+    <p id="playback"></p>
+  </section>
+
+  <section id="pull-blok" aria-labelledby="pull-kop">
+    <div class="kop-rij">
+      <h2 id="pull-kop">PULL</h2>
+      <span class="uitkomst" id="uitkomst" hidden></span>
+    </div>
+    <ol class="stappen" id="pull"></ol>
+  </section>
+
   <section id="script-blok" aria-labelledby="script-kop">
-    <h2 id="script-kop">Script</h2>
-    <ol class="stappen" id="stappen"></ol>
+    <div class="kop-rij">
+      <h2 id="script-kop">Script</h2>
+      <span class="acties">
+        <button class="knop klein" id="plak" type="button">Plak script</button>
+        <button class="knop klein" id="wis" type="button" hidden>Wis</button>
+      </span>
+    </div>
+    <div class="plakveld" id="plak-veld" hidden>
+      <label for="plak-tekst">Plak je script, in elke vorm.</label>
+      <textarea id="plak-tekst" rows="8" spellcheck="false"></textarea>
+      <span class="acties">
+        <button class="knop primair klein" id="plak-gebruik" type="button">Gebruik script</button>
+        <button class="knop klein" id="plak-annuleer" type="button">Annuleer</button>
+      </span>
+    </div>
+    <div class="klembord" id="klembord" hidden>
+      <span id="klembord-tekst"></span>
+      <span class="acties">
+        <button class="knop primair klein" id="klembord-gebruik" type="button">Gebruik</button>
+        <button class="knop klein" id="klembord-negeer" type="button">Negeer</button>
+      </span>
+    </div>
+    <p class="script-leeg" id="script-leeg">Geen script, dan coacht het paneel alleen op PULL. Kopieer je script en klik hier op Gebruik.</p>
+    <div class="script-tekst" id="script-tekst" tabindex="0" aria-label="Script" hidden></div>
   </section>
 
   <section id="woorden-blok" aria-labelledby="woorden-kop">

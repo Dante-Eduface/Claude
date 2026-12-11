@@ -31,6 +31,7 @@
   --radius-md: 8px;
   --row-h: 36px;
   --control-h: 32px;
+  --control-h-sm: 26px;
   --pane-pad: 16px;
 }
 
@@ -61,3 +62,5 @@ h1, h2 { font-family: var(--font-display); font-weight: 700; }
 }
 .knop svg { width: 14px; height: 14px; }
 .knop.primair { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+
+.knop.klein { height: var(--control-h-sm); padding: 0 10px; }

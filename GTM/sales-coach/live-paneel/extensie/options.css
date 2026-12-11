@@ -13,3 +13,7 @@ textarea { padding: 8px 12px; line-height: 1.5; resize: vertical; }
 .acties { display: flex; align-items: center; gap: 8px; }
 #melding { font-size: 0.8125rem; color: var(--text-soft); margin-left: 8px; }
 #melding.fout { color: var(--danger); }
+
+.geavanceerd { display: flex; flex-direction: column; gap: 16px; }
+.geavanceerd summary { cursor: pointer; font-size: 0.8125rem; font-weight: 600; margin-bottom: 16px; }
+.geavanceerd[open] .veld + .veld { margin-top: 16px; }
