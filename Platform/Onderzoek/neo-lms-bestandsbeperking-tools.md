@@ -6,7 +6,7 @@ _Opgesteld 2026-12-11. Stand: standaard, 6 agents (5 Sonnet, 1 Opus op tegenspra
 Academica draait op NEO LMS. De NEO API 3.0 geeft cijfers en feedback (teacher comment field), maar geen bestanden. Welke tools uit de lijst `LIT_3.1 tools NEO LMS` lopen tegen hetzelfde aan, en hoe lossen zij het op? Gebruik: gesprek met Marjolein Looij en productkeuzes voor go-live 18 januari.
 
 ## Antwoord
-- **Het model "student werkt en levert in de tool in, het LMS krijgt een score terug" is de norm.** Peerceptiv, Buddycheck, CodeGrade, Vocareum, Codio, MATLAB Grader, SOWISO, DigiExam, EduBase, Mettl Examine, GoReact, Watermark. Niemand haalt in dat model bestanden uit het LMS. Er is dus geen truc die wij missen.
+- **Het model "student werkt en levert in de tool in, het LMS krijgt een score terug" komt veel voor.** Gedocumenteerd bij Peerceptiv, Buddycheck, CodeGrade, Vocareum, Codio, MATLAB Grader, DigiExam, EduBase, Mettl Examine, GoReact en Watermark. Dat zijn ongeveer 25 bekeken tools van 338, door ons gekozen op vergelijkbaarheid, dus geen telling van de hele lijst. Die tools kiezen het model door ontwerp, ze lossen er geen API-beperking mee op. In dit model haalt niemand bestanden uit het LMS, en we vonden geen truc die wij missen.
 - **Tools die wel bestanden uit het LMS nodig hebben (Copyleaks, Turnitin, vroeger Ouriginal/Unicheck) leunen op een LMS-kant-koppeling**: Canvas Plagiarism Framework, een Moodle-plugin, de LTI Asset Processor, of bij NEO een ingebouwde Turnitin-koppeling. Dat is werk van de LMS-leverancier, niet van de tool.
 - **De rest van het patroon rond de beperking is ook gedocumenteerd.** Cijfers pas naar het LMS na vrijgeven door de docent, deadlines instellen in de tool in plaats van synchroniseren, eigen e-mail naar de student bij vrijgeven, identificatie via de LTI-launch zonder apart account.
 - **Alleen Mettl Examine heeft een NEO-handleiding.** Daar start de kandidaat via een externe LTI-tool in NEO en toetst in Mettl. Terugkoppeling naar NEO staat er niet in, scores haal je handmatig op.
@@ -55,8 +55,14 @@ Academica draait op NEO LMS. De NEO API 3.0 geeft cijfers en feedback (teacher c
 - Eduface staat zelf in de lijst als "Test" (nr. 123). Waarschijnlijk komt het bestand dus uit jullie eigen NEO-omgeving, waar NEO de EduAppCenter-catalogus laat zien (inferentie). Een tool in de lijst betekent daarom niet dat hij in NEO werkt.
 - Gestopt of niet vergelijkbaar: Ouriginal/Urkund (gestopt 30-06-2026), Unicheck (01-01-2025), Peergrade (december 2023), Ecree (domein redirect, vermoedelijk niet meer actief), Learning.com Grader App (K-12), GradeOn (nog niet gelanceerd, identiteit onzeker).
 
+## Betrouwbaarheid
+- Steekproef van ongeveer 25 van 338 tools, geen systematische telling.
+- Veel bronnen zijn vendordocumentatie of marketing. Een deel kwam alleen uit zoekresultaat-snippets omdat pagina's 403 gaven.
+- Geen enkele tool is op passback voor NEO gedocumenteerd.
+- Geen bewijs gevonden dat inleveren in de tool faalt. Dat is afwezigheid van bewijs, geen bewijs van afwezigheid.
+
 ## Wat dit betekent voor Eduface
-Het besluit van vandaag (inleveren in Eduface, cijfers en feedback terug) is het gangbare sectormodel. Dat is sterk voor het gesprek met Marjolein: dit is hoe vrijwel elke assessmenttool werkt waar het LMS geen bestanden geeft. De moeilijkste stukken zijn de vrijgavestap richting Progress en de melding aan de student, en daarvoor bestaan voorbeelden: cijfer pas na vrijgeven door de docent, en een eigen mail bij vrijgeven. Wat nog niet vaststaat is wat NEO zelf toestaat.
+Het besluit van vandaag (inleveren in Eduface, cijfers en feedback terug) is een bekend en gedocumenteerd model. Voor het gesprek met Marjolein: zeg "dit model gebruiken meerdere assessmenttools", niet "zo doet de sector het". Dat laatste is niet aangetoond. Het onderzoek laat niet zien hoe tools omgaan met een LMS-API zonder bestanden, en voor NEO is niets gedocumenteerd. De moeilijkste stukken zijn de vrijgavestap richting Progress en de melding aan de student, en daarvoor bestaan voorbeelden: cijfer pas na vrijgeven door de docent, en een eigen mail bij vrijgeven. Wat nog niet vaststaat is wat NEO zelf toestaat.
 
 ## Gaten, vragen voor Cypher (via Jan)
 1. Kan een cijfer via API 3.0 als concept of verborgen worden gezet, zodat het niet direct naar Progress gaat?
