@@ -77,3 +77,35 @@ Het besluit van vandaag (inleveren in Eduface, cijfers en feedback terug) is een
 - **Secundair:** Boston University IT (Gradescope), UW-Madison KB (2026-04-10), Universiteit Twente (Buddycheck), VCU (Peerceptiv, 2026), MIT Sloan EdTech.
 - **Tertiair (vendor):** cypherlearning.com (Integrations-pdf, marketplace, 2026), Mettl-supportpagina (NEO-handleiding), EduAppCenter-listings, digiexam.com, copyleaks.com.
 - **Niet geopend, via snippet:** Turnitin-NEO-partnerpagina (403), Turnitin developer-FAQ, SOWISO-supportpagina (403), Canvas-community over late cijfers. Het eerste rapport noemde NEO eerst Anthology. Aan de bron is het Cypher Learning.
+
+## Aanvulling 2026-12-11: NEO API 3.0 zelf gelezen
+Bron: "CYPHER Learning API Reference, API Version 3.0", 292 pagina's, door Dante aangeleverd (primair, Cypher, zonder datum in het document). Doorzocht op grades, assignments, results, users en webhooks. Dit vervangt voor deze punten wat hierboven "niet publiek vindbaar" was.
+
+### Bevestigd
+- **Geen enkel bestandsendpoint.** In de hele referentie komt geen upload, download of attachment voor. Dat bevestigt de beperking aan de bron.
+- **Grades kunnen wel.** `POST` en `PATCH` (ook in batch) op `/classes/{id}/assignments/{assignment_id}/grades`, met precies één van `score`, `percent` of `grade`, plus `teacher_comment`, `graded_at`, `grader_id`. Een grade kan ook worden gewijzigd (`PATCH`) of verwijderd (`DELETE`). Technisch kan een cijfer dus achteraf worden gecorrigeerd. Of Progress een eerder cijfer al heeft overgenomen staat niet in de documentatie.
+
+### Vraag 1, concept of verborgen cijfer: niet in de API
+- Een grade heeft geen veld voor concept, verborgen of vrijgegeven. Alleen `fully_graded` (read-only), `finished` en `finished_at` (schrijfbaar), `excused`, `incomplete`, `missing`, `absent`.
+- Of een cijfer zonder `finished_at` als niet-afgerond blijft en dus niet naar Progress gaat, staat er niet in. Dat is een vraag aan Cypher.
+- **Voor ons:** niet bouwen op een concept-status. Cijfer pas posten nadat de docent in Eduface vrijgeeft (zoals Peerceptiv, CodeGrade, Codio).
+
+### Vraag 3, studentnummer: ja
+- Gebruikers hebben `studentID`, `sis_id`, `sis_pid`, `userid` en `email`, filterbaar via `$filter` in `GET /users`.
+- Een studentnummer-match is dus mogelijk via de API, ook als de LTI-launch het niet meestuurt. Het vereist wel API-toegang met rechten om gebruikers te lezen. Of Academica die geeft is niet bekend.
+
+### Nieuw: deadlines zijn leesbaar
+- `GET /classes/{id}/assignments` en `.../{assignment_id}` geven `begin_at`, `end_at`, `given`, `points`, `grading` terug. Er zijn geen `POST`, `PATCH` of `DELETE` voor assignments, dus alleen lezen.
+- Een eenrichtingssync van NEO naar Eduface is dus mogelijk. **Het besluit van vandaag, "deadline-sync vervalt", is daarmee waarschijnlijk te herzien.** Eduface kan de NEO-deadline lezen en tonen of afdwingen.
+- **Niet geverifieerd:** hoe de LTI-resourcelink aan de NEO-assignment-ID gekoppeld wordt. Dat moeten Menno of Samuel nakijken.
+
+### Webhooks (vraag 5): nog open
+- `POST /webhooks` heeft alleen `event`, `target_url` en `recipe_id`. De eventnamen staan nergens in de documentatie. Of er een inlever- of cijfer-event bestaat is dus niet vast te stellen.
+
+### Nieuw: `results` geeft antwoorden per vraag terug
+- `GET .../assignments/{assignment_id}/results` geeft per vraag het `response` van de lerende als tekst, met `question_id`, `position`, `score`, `points` en `user_id`.
+- Dat lijkt te gelden voor NEO-assessments met vragen. **Niet geverifieerd:** of open antwoorden daarbij zitten, en of het bruikbaar is voor de Exam Grader, waarbij een instelling in NEO toetst en Eduface de open antwoorden zou kunnen nakijken. Als dat werkt, is dat een route voor tentamens die geen bestandsuploads nodig heeft.
+
+### Niet in dit document
+- LTI-versie, Deep Linking, AGS, NRPS en een Asset Processor. De API-referentie dekt LTI niet. Vragen 4 en 6 aan Cypher blijven dus open.
+- Of `teacher_comment` een lengtelimiet heeft of links toelaat.
