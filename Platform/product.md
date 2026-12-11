@@ -175,3 +175,7 @@ Verder:
 - "purpose-built model"
 - "Institutions choose how much human oversight they want"
 - **"Accurate", niet "correct"** (Dante, 11-09-2026).
+
+## Waarom instellingen bij ons komen (Dante, 11-12-2026)
+
+Het patroon dat Dante wil dat mails openen: onderwijsinstellingen komen naar ons toe om hun nakijkcapaciteit te verhogen. Hun studentaantallen groeien en ze willen hoge kwaliteit beoordeling en feedback blijven leveren met minder nakijkers. Dit is de situatie van de instelling (PULL: project, onvermijdelijk, opties die tekortschieten), geen belofte over wat Eduface oplevert en geen verhaal over een benoemde klant. Een prospect legt je deze situatie niet in de mond: je noemt het als patroon, het gesprek laat zien of het bij hen past. Een echt klantverhaal erbij mag pas als Dante zegt welke instelling dit was.
