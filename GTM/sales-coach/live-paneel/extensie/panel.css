@@ -63,7 +63,7 @@ h2 { font-size: 0.9375rem; line-height: 1.3; }
 /* ---- Toestanden ---- */
 body[data-state="setup"] .vraag,
 body[data-state="setup"] #playback-blok,
-body[data-state="setup"] #pull-blok,
+body[data-state="setup"] #kompas-blok,
 body[data-state="setup"] #script-blok,
 body[data-state="setup"] #woorden-blok { display: none; }
 body[data-state="setup"] .leeg { display: flex; }

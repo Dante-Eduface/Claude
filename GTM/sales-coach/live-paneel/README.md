@@ -1,16 +1,16 @@
 # Live paneel
 
-_Aangelegd 2026-12-11, herbouwd naar PULL 2026-12-11._
+_Aangelegd 2026-12-11, kompas per gesprek 2026-12-11._
 
-Chrome-extensie met een zijpaneel tijdens een PULL-gesprek op Google Meet. Eén scherm naast Meet: de volgende vraag, een live playback met lege plekken die zich vullen, de PULL-stand (Project, Urgent, List of options, Limitations) en jouw script met de regel waar je nu zit gemarkeerd.
+Chrome-extensie met een zijpaneel tijdens een gesprek op Google Meet, welk gesprek dan ook. Eén scherm naast Meet: de volgende vraag, een kompas met wat er in dit gesprek nog moet gebeuren, eventueel een playback, en jouw script of context met de regel waar je nu zit gemarkeerd.
 
-**Fase:** versie 0.2 (PULL, script in het paneel), gebouwd en getest met nagebootste Meet en een nagebootste API. Nog niet op een echt gesprek geprobeerd.
+**Fase:** versie 0.3 (kompas per gesprek, script in het paneel), gebouwd en getest met nagebootste Meet en een nagebootste API. Nog niet op een echt gesprek geprobeerd.
 
 ## Hoe het werkt
 
 1. `content.js` leest de live ondertitels van Meet en stuurt ze naar het paneel. Meet heeft hier geen API voor, dus het leest de pagina.
 2. `panel.js` stuurt het transcript tot nu toe plus jouw script naar Claude (Haiku 5.5), zodra de ander even stil is of na 10 seconden praten.
-3. Claude geeft terug: de volgende vraag, de reden, het citaat, de playback, de stand per PULL-letter, de uitkomst (onbekend, PULL, geen PULL) en de regel in je script waar je zit. Het paneel toont dat.
+3. Claude geeft terug: de volgende vraag, de reden, het citaat, het kompas (de punten van dit gesprek met hun stand), eventueel een playback en de regel in je script waar je zit. Het paneel toont dat.
 4. Jouw eigen woorden triggeren geen aanvraag. Het paneel wacht tot de ander iets zegt.
 
 Het transcript blijft in het geheugen van je browser en gaat alleen naar `api.anthropic.com`. Er wordt niets opgeslagen of naar Close geschreven.
@@ -23,20 +23,24 @@ Het transcript blijft in het geheugen van je browser en gaat alleen naar `api.an
 4. **Herlaad je Meet-tabblad.** Tabbladen die al open stonden bij de installatie hebben de lezer nog niet.
 5. Zet in Meet de ondertitels aan (toets `C`), open het paneel via het icoon en begin.
 
-## PULL en playback
+## Het kompas
 
-Het vaste deel van het paneel is PULL (Rob Snyder, *The Power of Pull*). Per letter zie je of je genoeg weet, waar je nu naar moet vragen, en wat de ander al zei. Daaronder bouwt de playback zich op in de woorden van de ander: "You are trying to ... It has to happen ... You looked at ..., but that is not good enough because ...". Wat nog niet bekend is staat als `…`. Zijn alle letters gevuld, dan wordt de volgende zin de controle: "What did I get wrong?".
+Het paneel heeft geen vaste rijen. Claude bepaalt per gesprek wat er te volgen valt, uit je script of context en uit wat er gezegd wordt:
 
-- **Er is PULL:** het paneel zegt dat in de kop van de PULL-rijen. Heb je een script, dan volgt de volgende stap het script. Zonder script is de standaard een webinar voorstellen als de ander laag in de organisatie zit (zonder datum of inhoud te verzinnen), en anders vragen naar besluitproces en champion. MEDDICC komt pas daarna, indirect.
-- **Geen PULL:** een nette afsluiting, niet pushen.
+- Staat er in je script een kompas of agenda, dan zijn dat de rijen.
+- Is het een PULL-gesprek (Rob Snyder, *The Power of Pull*), dan zijn het Project, Urgent, List of options en Limitations.
+- Is het een vervolg- of dealgesprek, dan zijn het de punten die in dit gesprek moeten gebeuren, bijvoorbeeld uit MEDDICC of je agenda.
+- Valt er niets te volgen, dan is er geen kompas en toont het paneel niets.
+
+Elke rij is genoeg, nu (hier vraag je nu naar) of nog, met in de woorden van de ander wat je al weet. In de kop van het kompas kan een korte conclusie staan ("Er is PULL", "Budget onbekend"). De playback ("You are trying to ... It has to happen ... You looked at ...", met `…` voor wat je nog niet weet) verschijnt alleen als het gesprek of script erom vraagt, en eindigt met "What did I get wrong?". PULL, MEDDICC en playback staan in de prompt als gereedschap, niet als standaard.
 
 ## Je script
 
-Een script is optioneel en mag er elke vorm uit hebben: delen, vragen met varianten (kies er één), vertakkingen ("als hij dit zegt"), aanwijzingen ([Stil zijn], [Speel terug]), een PULL-kompas, achtergrond over de ander bovenaan. Claude leest het zoals een mens, het paneel leest niets zelf uit.
+Een script of context is optioneel en mag elke vorm hebben, ook alleen een korte briefing zonder script. Een script kan zo zijn: delen, vragen met varianten (kies er één), vertakkingen ("als hij dit zegt"), aanwijzingen ([Stil zijn], [Speel terug]), een PULL-kompas, achtergrond over de ander bovenaan. Claude leest het zoals een mens, het paneel leest niets zelf uit. Een briefing die ik voor je schrijf begint met het woord "Briefing", dan herkent het paneel hem ook zonder script.
 
 - Kopieer het script (uit Claude, Drive of waar het staat). Het paneel biedt het zelf aan zodra het op je klembord staat ("Script op je klembord: ... Gebruik"). Anders: **Plak script**.
 - Het script staat in het paneel, met de regel waar het gesprek nu zit gemarkeerd. Zo heb je twee vensters nodig, Meet en het paneel.
-- Het script geldt voor dit gesprek en blijft in de sessie van de browser. Zonder script coacht het paneel alleen op PULL.
+- Het script geldt voor dit gesprek en blijft in de sessie van de browser. Zonder script of context leidt het paneel uit het gesprek af wat er speelt.
 - Prijs, pilotvoorwaarden en toezeggingen noemt het alleen als ze zo in je script staan.
 
 ## Toetsen
@@ -60,10 +64,17 @@ Een script is optioneel en mag er elke vorm uit hebben: delen, vragen met varian
 - Een suggestie komt 2 tot 5 seconden na het einde van de zin van de ander.
 - Of Claude de juiste regel in een lang of rommelig script markeert, is alleen getest met een nagebouwd script en een nagebootste API. Eerste controle in een testgesprek: staat de markering waar je zit?
 - Praat een collega van Eduface (bijvoorbeeld Jeroen) mee, dan ziet het paneel hem als een andere spreker en kan hij een suggestie triggeren.
-- Wat PULL is, volgt Rob Snyder. Of Haiku 5.5 'geen PULL' goed herkent is niet getest.
+- Of Haiku 5.5 uit een gesprek zelf het juiste kompas kiest (PULL of iets anders) en 'geen PULL' goed herkent, is niet getest. Met een goede briefing is dat minder nodig.
 - Meet-ondertitels kunnen namen en vaktermen verkeerd horen. De ondertitels in je gesprekstaal moeten aanstaan.
 - De Inter-lettertypen in de merkmap bevatten alleen Regular. De vetgedrukte regels komen van Inter op je systeem, anders maakt Chrome ze zelf vetter.
 - Geen icoon: Chrome toont een standaardicoon met de eerste letter.
+
+## Updaten
+
+De extensie hoeft niet bij elk gesprek te veranderen. Wat per gesprek anders is (script, context, kompas) komt uit je briefing. Pas bij een codewijziging komt er een nieuwe versie.
+
+- Pak de zip altijd uit in dezelfde vaste map (bijvoorbeeld `Eduface paneel`), overschrijf de bestanden en klik in `chrome://extensions` op het vernieuwicoon van de extensie. Niets opnieuw installeren. Het versienummer staat in de instellingen.
+- Automatisch bijwerken kan alleen via de Chrome Web Store (als niet-vermelde extensie, eenmalig een ontwikkelaarsaccount). Nog niet gedaan.
 
 ## Bestanden
 

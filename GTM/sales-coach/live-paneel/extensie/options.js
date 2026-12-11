@@ -10,6 +10,8 @@ function say(text, bad) {
   m.className = bad ? 'fout' : '';
 }
 
+if (chrome.runtime.getManifest) $('versie').textContent = 'Versie ' + chrome.runtime.getManifest().version;
+
 chrome.storage.local.get(FIELDS).then((v) => {
   for (const f of FIELDS) $(f).value = v[f] || '';
   if (!$('model').value) $('model').value = DEFAULT_MODEL;

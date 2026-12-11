@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Eduface live paneel",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Live suggesties voor de volgende vraag tijdens een sales call op Google Meet.",
   "permissions": [
     "sidePanel",

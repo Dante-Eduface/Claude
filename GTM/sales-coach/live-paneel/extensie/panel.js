@@ -7,8 +7,9 @@ const DEFAULT_MODEL = 'claude-haiku-5-5';
 const SILENCE_MS = 1200;   // zo lang stil na de ander, dan vragen we om een suggestie
 const MAX_WAIT_MS = 10000; // praat de ander door, dan vragen we toch minstens zo vaak
 
-// De vaste kern van het paneel: de vier letters van PULL (Rob Snyder). Een script is optioneel en vrije tekst.
-const PULL_ROWS = ['Project', 'Urgent', 'List of options', 'Limitations'];
+// Het paneel kent geen vaste rijen. Claude bepaalt per gesprek wat er te volgen valt (het kompas),
+// op basis van je script of context en van wat er in het gesprek gebeurt. Het script is optioneel en vrije tekst.
+const MAX_ROWS = 6;
 const MAX_SCRIPT = 20000; // tekens die we naar Claude sturen
 
 const ICON = {
@@ -30,9 +31,8 @@ const S = {
   pasteOpen: false,
   clip: '',          // script dat op het klembord staat en nog niet gebruikt of genegeerd is
   clipDismissed: '',
-  pull: [],          // vier rijen: { status: genoeg | nu | nog, note }
+  kompas: { titel: '', stand: '', rijen: [] }, // door Claude bepaald: rijen { naam, status: genoeg | nu | nog, note }
   playback: '',
-  uitkomst: 'onbekend', // onbekend | pull | geen_pull
   positie: '',       // waar we in het script zitten
   suggestion: null,
   suggestedAt: 0,
@@ -48,10 +48,9 @@ const S = {
 // Elk script ziet er anders uit (delen, vragen, vertakkingen). We lezen het dus niet zelf uit,
 // Claude krijgt de tekst zoals je hem plakt.
 
-function resetPull() {
-  S.pull = PULL_ROWS.map(() => ({ status: 'nog', note: '' }));
+function resetKompas() {
+  S.kompas = { titel: '', stand: '', rijen: [] };
   S.playback = '';
-  S.uitkomst = 'onbekend';
   S.positie = '';
 }
 
@@ -92,6 +91,7 @@ async function setScript(text) {
 // Lijkt de tekst op een gespreksscript? Delen of stappen, regels als `Dante: "..."`, of koppen met ##.
 function looksLikeScript(text) {
   const t = String(text || '');
+  if (t.length >= 150 && /^\s*briefing\b/i.test(t)) return true; // een briefing die ik voor je schrijf begint zo
   if (t.length < 800) return false;
   const lines = t.split(/\r?\n/);
   const parts = lines.filter((l) => /^\s*(deel|part|stap|step)\s*\d/i.test(l)).length;
@@ -152,30 +152,39 @@ function quoteTime(quote) {
 
 const TOOL = {
   name: 'suggest',
-  description: 'Geef de volgende vraag voor Dante, de playback en de PULL-stand.',
+  description: 'Geef de volgende vraag voor Dante, het kompas van dit gesprek en eventueel een playback.',
   input_schema: {
     type: 'object',
     properties: {
       vraag: { type: 'string', description: 'Wat Dante nu kan vragen of zeggen, in de taal van het gesprek.' },
       reden: { type: 'string', description: 'Nederlands, één zin, waarom nu.' },
       citaat: { type: 'string', description: 'Letterlijk stuk uit het transcript van de ander dat aanleiding was, of leeg.' },
-      playback: { type: 'string', description: 'De playback in de taal van het gesprek, in de woorden van de ander, met … op elke plek die nog onbekend is. Leeg zolang er nog niets bekend is.' },
-      pull: {
-        type: 'array',
-        description: 'Vier items, in deze volgorde: Project, Urgent, List of options, Limitations.',
-        items: {
-          type: 'object',
-          properties: {
-            status: { type: 'string', enum: ['genoeg', 'nu', 'nog'] },
-            noot: { type: 'string', description: 'Wat we al weten, maximaal 8 woorden in de woorden van de ander, of leeg.' },
+      kompas: {
+        type: 'object',
+        description: 'Wat er in dit gesprek te volgen valt. Zijn er geen zinvolle punten, geef dan een lege rijen-lijst.',
+        properties: {
+          titel: { type: 'string', description: 'Kort, bijvoorbeeld "PULL", "Besluitvorming" of "Agenda". Maximaal 3 woorden.' },
+          stand: { type: 'string', description: 'Eén korte conclusie als die er al is ("Er is PULL", "Budget onbekend"), anders leeg. Maximaal 5 woorden.' },
+          rijen: {
+            type: 'array',
+            description: 'Maximaal 6 punten, in vaste volgorde. Blijf dezelfde namen gebruiken zolang het gesprek niet van aard verandert.',
+            items: {
+              type: 'object',
+              properties: {
+                naam: { type: 'string', description: 'Maximaal 3 woorden.' },
+                status: { type: 'string', enum: ['genoeg', 'nu', 'nog'] },
+                noot: { type: 'string', description: 'Wat we al weten, maximaal 8 woorden in de woorden van de ander, of leeg.' },
+              },
+              required: ['naam', 'status'],
+            },
           },
-          required: ['status'],
         },
+        required: ['titel', 'stand', 'rijen'],
       },
-      uitkomst: { type: 'string', enum: ['onbekend', 'pull', 'geen_pull'] },
+      playback: { type: 'string', description: 'Alleen als dit gesprek om een playback vraagt: in de taal van het gesprek, in de woorden van de ander, met … op elke plek die nog onbekend is. Anders leeg.' },
       positie: { type: 'string', description: 'Alleen met script: de eerste 4 tot 10 woorden, letterlijk uit het script, van de regel waar het gesprek nu zit of die Dante nu kan zeggen. Anders leeg.' },
     },
-    required: ['vraag', 'reden', 'citaat', 'playback', 'pull', 'uitkomst', 'positie'],
+    required: ['vraag', 'reden', 'citaat', 'kompas', 'playback', 'positie'],
   },
 };
 
@@ -189,70 +198,65 @@ const RULES = [
   '- "citaat": een kort letterlijk stuk (maximaal 20 woorden) uit de woorden van de ander dat deze vraag aanleiding gaf. Leeg als dat er niet is.',
 ];
 
-const PULL_UITLEG = [
-  'PULL (Rob Snyder, The Power of Pull). Iemand heeft PULL als een onvermijdelijk project botst op opties die niet werken. Vier letters:',
+const METHODES = [
+  'Methodes die je kunt gebruiken als het gesprek of het script erom vraagt. Het zijn gereedschap, geen standaard.',
+  '',
+  'PULL (Rob Snyder, The Power of Pull), voor gesprekken waarin Dante uitzoekt of de ander een onvermijdelijk project heeft dat botst op opties die niet werken. Vier letters:',
   '- Project: wat probeert de ander te bereiken, los van enig product ("beoordelingstijd omlaag", niet "een tool kopen").',
   '- Urgent: waarom staat het nu bovenaan en wanneer moet het af zijn. Een trigger of deadline, geen "belangrijk".',
   '- List of options: wat hebben ze al bekeken of gedaan (ChatGPT, zelf doen, een andere tool, niets).',
   '- Limitations: waarom die opties niet genoeg zijn.',
-  'Dit is GEEN PULL: pijn of klagen, enthousiasme, complimenten, hypothetische vragen ("kan het ook...?"), "interessant, stuur maar een offerte". Klagen is niet overstappen.',
-  'Mooie vragen: "What are you trying to accomplish right now?", "What moved this to the top of your list?", "When must it be done?", "What have you looked into so far?", "Are your existing options good enough?", "What did I get wrong?".',
+  'Geen PULL: pijn of klagen, enthousiasme, complimenten, hypothetische vragen, "stuur maar een offerte". Klagen is niet overstappen. Goede vragen: "What are you trying to accomplish right now?", "What moved this to the top of your list?", "When must it be done?", "What have you looked into so far?", "Are your existing options good enough?", "What did I get wrong?".',
+  'Zonder script bij PULL: de ander zit laag in de organisatie en tekent niet, dan is een webinar de volgende stap (in hun woorden, zonder datum, duur of inhoud te verzinnen, daarna vragen wie erbij moet). Beslist de ander zelf, vraag dan naar besluitproces en volgende stap. Is er geen PULL, sluit dan vriendelijk af zonder te pushen.',
+  '',
+  'MEDDICC, voor gesprekken met een lopende deal: Metrics, Economic Buyer, Decision Criteria, Decision Process, Identify/Implicate the Pain, Champion, Competition. Vraag indirect naar budget en beslissers. Bij een eerste PULL-gesprek komt MEDDICC pas na PULL.',
+  '',
+  'Playback: de ander laten horen wat je begrepen hebt, in hun woorden, en dan vragen wat je fout had ("What did I get wrong?"). Alleen invullen als het gesprek of script daar om vraagt.',
 ].join('\n');
 
-const MEDDICC_UITLEG = [
-  'MEDDICC is kennis voor het vervolg, niet voor het begin. Pas als er PULL is vraag je er indirect naar: Metrics (wat moet veranderen, in cijfers), Economic Buyer (wie tekent), Decision Criteria en Decision Process (hoe gaat de beslissing, wat moet hij zien), Champion (wie draagt dit intern; de persoon met PULL), Competition (wat is het alternatief).',
+const KOMPAS_UITLEG = [
+  'Het kompas is het lijstje dat Dante naast het gesprek ziet. Jij bepaalt wat erin staat:',
+  '- Staat er in het script of de context een kompas, agenda of lijst met punten (bijvoorbeeld "pak de letter die nog niet groen is"), gebruik die punten.',
+  '- Is het een gesprek waarin Dante PULL zoekt, gebruik dan de vier PULL-letters.',
+  '- Is het een vervolg- of dealgesprek, kies dan de punten die in dit gesprek moeten gebeuren of duidelijk worden (uit het script, de context, of MEDDICC).',
+  '- Valt er niets zinnigs te volgen (begin van het gesprek, losse praat, een intern overleg), geef dan een lege rijen-lijst. Verzin geen punten om iets te tonen.',
+  '- Is er nog geen briefing, bepaal dan na een paar zinnen wat voor gesprek dit lijkt. Zie je dat verkeerd, pas het dan aan.',
+  '- Houd namen en volgorde stabiel van beurt tot beurt, zodat Dante niet verspringt. Verander het kompas alleen als het gesprek van aard verandert.',
+  '- "status": "genoeg" als uit het transcript blijkt wat het punt is, "nu" voor het punt waar Dante nu naar moet vragen (precies één, tenzij alles genoeg is), anders "nog". Een punt dat genoeg was blijft genoeg, tenzij de ander het corrigeert.',
+  '- "stand": één korte conclusie als die er is, zoals "Er is PULL" of "Geen PULL" als het gesprek dat laat zien. Bij twijfel leeg.',
 ].join('\n');
-
-const OUTPUT_UITLEG = [
-  '"pull": voor elke letter de stand. "genoeg" als uit het transcript blijkt wat het is, "nu" voor de letter waar Dante nu naar moet vragen (precies één, tenzij alles genoeg is), anders "nog". Het "noot"-veld zegt in maximaal 8 woorden wat we al weten. Een letter die genoeg was blijft genoeg, tenzij de ander het corrigeert.',
-  '"playback": één tot drie zinnen in de woorden van de ander, in de taal van het gesprek, in dit patroon: "You are trying to [project]. It has to happen [urgent, wanneer en waarom]. You looked at [opties], but that is not good enough because [limitations]." Zet "…" op elke plek die nog niet bekend is. Verzin niets. Is er nog niets bekend, laat het veld dan leeg. Zijn alle vier de letters genoeg, laat de volgende zin dan de controle zijn: "Have I understood that correctly? What did I get wrong?"',
-  '"uitkomst": "pull" als de ander zelf iets onvermijdelijks beschrijft waar opties niet werken en er een eigen tijdlijn is. "geen_pull" als het gesprek duidelijk laat zien dat er niets PULL-achtigs is (alles in de verre toekomst, geen opties bekeken, "nice to have"). Anders "onbekend". Bij twijfel "onbekend".',
-].join('\n');
-
-function volgendeStap() {
-  return hasScript()
-    ? 'Wat de volgende stap is bij PULL en bij geen PULL staat in het script. Volg dat.'
-    : [
-      'Geen script, dus gebruik Dante\'s standaard:',
-      '- Er is PULL, maar de ander zit laag in de organisatie en tekent niet: stel een webinar voor als volgende stap, in hun woorden ("you said X has to happen by Y, what if we ran a session for your team on it"). Verzin geen datum, duur of inhoud. Vraag daarna wie er nog bij zou moeten zijn.',
-      '- Er is PULL en de ander beslist zelf of is de champion: vraag naar het besluitproces en de volgende stap.',
-      '- Geen PULL: geef een nette afsluiting, vriendelijk, zonder te pushen, en laat de deur open.',
-    ].join('\n');
-}
 
 function systemPrompt() {
-  const intro = 'Je bent een live salescoach voor Dante van Eduface (een AI-platform voor beoordelen en feedback in het hoger onderwijs). Je leest mee met een lopend gesprek op Google Meet. Dante voert een PULL-gesprek: hij zoekt uit of de ander PULL heeft, in plaats van te overtuigen. Je geeft hem steeds één ding: wat hij nu kan vragen of zeggen.';
-  const parts = [intro, '', PULL_UITLEG, '', MEDDICC_UITLEG, ''];
+  const intro = 'Je bent een live adviseur voor Dante van Eduface (een AI-platform voor beoordelen en feedback in het hoger onderwijs). Je leest mee met een lopend gesprek op Google Meet. Dat kan een eerste gesprek zijn, een vervolg, een demo, een onderhandeling of iets anders. Je geeft hem steeds één ding: wat hij nu kan vragen of zeggen, plus een kompas dat laat zien wat er in dit gesprek nog moet gebeuren.';
+  const parts = [intro, '', METHODES, '', KOMPAS_UITLEG, ''];
   if (hasScript()) {
     const text = S.sessionScript.length > MAX_SCRIPT ? S.sessionScript.slice(0, MAX_SCRIPT) : S.sessionScript;
     parts.push(
-      'Dante heeft een script geplakt voor dit gesprek. Elk script ziet er anders uit: delen, vragen, vertakkingen. Lees het zoals een mens het leest:',
+      'Dante heeft een script of briefing geplakt voor dit gesprek. Het kan een script zijn, context, of allebei, in elke vorm. Bepaal eerst wat voor gesprek dit is en wat er van jou als adviseur verwacht wordt. Lees het zoals een mens:',
       '- Regels als Naam: "..." zijn zinnen om te zeggen. Zeg die zin zo veel mogelijk letterlijk, met de plekken tussen [ ] of … ingevuld vanuit het gesprek.',
       '- "kies er één" of A/B/C: kies de variant die nu het best past. Vervolgvragen (1.1, 2.1) horen bij hun vraag.',
       '- "(als hij/zij dit zegt)" is een vertakking: staat de ander net in dat geval, geef dan het antwoord uit het script.',
       '- [Stil zijn] en [Speel terug] zijn aanwijzingen, geen zinnen. [Speel terug] is een playback-moment.',
-      '- Een PULL-kompas of "niet in volgorde" betekent: pak de letter die nog niet genoeg is en de vraag die daarbij hoort.',
-      '- Regels bovenaan (naam, functie, eerdere mail) zijn achtergrond over de ander, geen zinnen. Namen van collega\'s in het script (zoals Jeroen) zijn Eduface, niet de ander. Moet iemand anders dan Dante de zin zeggen, zeg dat dan in "reden".',
-      '- Het script is een hulpmiddel, PULL leidt. Zegt de ander iets PULL-achtigs, ga daar dan op door, ook als het script elders zit.',
+      '- Regels bovenaan (naam, functie, eerdere mail, achtergrond) zijn context over de ander, geen zinnen. Namen van collega\'s in het script (zoals Jeroen) zijn Eduface, niet de ander. Moet iemand anders dan Dante de zin zeggen, zeg dat dan in "reden".',
+      '- Het script is een hulpmiddel. Gebeurt er in het gesprek iets dat het script niet voorziet, help Dante dan zelf verder, binnen wat de briefing zegt over het doel.',
       '- Een prijs, voorwaarde of toezegging noem je alleen als hij zo in het script staat.',
       '',
-      '"positie": de eerste 4 tot 10 woorden, letterlijk overgenomen, van de scriptregel waar het gesprek nu zit of die Dante nu kan zeggen. Zo markeert het paneel die regel.',
+      '"positie": de eerste 4 tot 10 woorden, letterlijk overgenomen, van de scriptregel waar het gesprek nu zit of die Dante nu kan zeggen. Zo markeert het paneel die regel. Bevat de briefing geen script maar alleen context, laat "positie" dan leeg.',
       '',
-      'SCRIPT:',
+      'BRIEFING:',
       text,
       '',
-      'EINDE SCRIPT',
-      '',
-      volgendeStap(),
+      'EINDE BRIEFING',
     );
   } else {
-    parts.push(
-      'Dante heeft geen script geplakt. Je coacht op PULL zonder script. Laat "positie" leeg.',
-      '',
-      volgendeStap(),
-    );
+    parts.push('Dante heeft geen script of context geplakt. Leid uit het gesprek af wat er speelt. Laat "positie" leeg.');
   }
-  parts.push('', 'Regels:', ...RULES, OUTPUT_UITLEG);
+  parts.push(
+    '',
+    'Regels:',
+    ...RULES,
+    '- "playback": alleen als het gesprek of script erom vraagt (een PULL-gesprek, of [Speel terug]). Een tot drie zinnen in de woorden van de ander, in de taal van het gesprek, met "…" op elke plek die nog niet bekend is. Verzin niets. Anders leeg.',
+  );
   return parts.join('\n');
 }
 
@@ -270,8 +274,10 @@ function transcriptText() {
 }
 
 function previousState() {
-  const rows = PULL_ROWS.map((n, i) => `${n}: ${S.pull[i].status}${S.pull[i].note ? ` (${S.pull[i].note})` : ''}`).join('; ');
-  return `${rows}. Uitkomst: ${S.uitkomst}.${S.playback ? ` Vorige playback: ${S.playback}` : ''}`;
+  const k = S.kompas;
+  if (!k.rijen.length) return 'Nog geen kompas.' + (S.playback ? ` Vorige playback: ${S.playback}` : '');
+  const rows = k.rijen.map((r) => `${r.naam}: ${r.status}${r.note ? ` (${r.note})` : ''}`).join('; ');
+  return `Kompas "${k.titel}": ${rows}.${k.stand ? ` Stand: ${k.stand}.` : ''}${S.playback ? ` Vorige playback: ${S.playback}` : ''}`;
 }
 
 class ApiError extends Error {
@@ -304,7 +310,7 @@ async function callClaude(signal) {
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new ApiError(res.status, (json.error && json.error.message) || `HTTP ${res.status}`);
   const block = (json.content || []).find((b) => b.type === 'tool_use');
-  if (!block || !block.input || typeof block.input.vraag !== 'string' || !Array.isArray(block.input.pull)) throw new ApiError(0, 'Onverwacht antwoord');
+  if (!block || !block.input || typeof block.input.vraag !== 'string' || !block.input.kompas || !Array.isArray(block.input.kompas.rijen)) throw new ApiError(0, 'Onverwacht antwoord');
   return block.input;
 }
 
@@ -321,22 +327,26 @@ function explain(e) {
 }
 
 function applySuggestion(out) {
-  const prev = S.pull.slice();
-  const next = PULL_ROWS.map((_, i) => {
-    const item = out.pull[i] || {};
-    const status = ['genoeg', 'nu', 'nog'].includes(item.status) ? item.status : 'nog';
-    return { status, note: String(item.noot || '').trim() };
-  });
+  const prev = S.kompas;
+  const k = out.kompas || {};
+  const rijen = (Array.isArray(k.rijen) ? k.rijen : []).slice(0, MAX_ROWS)
+    .map((r) => ({
+      naam: String((r && r.naam) || '').trim().slice(0, 40),
+      status: r && ['genoeg', 'nu', 'nog'].includes(r.status) ? r.status : 'nog',
+      note: String((r && r.noot) || '').trim(),
+    }))
+    .filter((r) => r.naam);
   // precies één "nu": de eerste, de rest wordt "nog"
   let seen = false;
-  next.forEach((r) => { if (r.status === 'nu') { if (seen) r.status = 'nog'; seen = true; } });
-  // een letter die genoeg was blijft genoeg, tenzij het model hem bewust terugzet met een nieuwe noot
-  next.forEach((r, i) => {
-    if (prev[i].status === 'genoeg' && r.status !== 'genoeg' && !r.note) { r.status = 'genoeg'; r.note = prev[i].note; }
+  rijen.forEach((r) => { if (r.status === 'nu') { if (seen) r.status = 'nog'; seen = true; } });
+  // een punt dat genoeg was blijft genoeg (zelfde naam), tenzij het model het bewust corrigeert met een nieuwe noot
+  const key = (n) => n.toLowerCase();
+  rijen.forEach((r) => {
+    const old = prev.rijen.find((o) => key(o.naam) === key(r.naam));
+    if (old && old.status === 'genoeg' && r.status !== 'genoeg' && !r.note) { r.status = 'genoeg'; r.note = old.note; }
   });
-  S.pull = next;
+  S.kompas = { titel: String(k.titel || '').trim().slice(0, 30), stand: String(k.stand || '').trim().slice(0, 40), rijen };
   S.playback = String(out.playback || '').trim();
-  S.uitkomst = ['pull', 'geen_pull'].includes(out.uitkomst) ? out.uitkomst : 'onbekend';
   S.positie = hasScript() ? String(out.positie || '').trim() : '';
   S.suggestion = {
     vraag: out.vraag.trim(),
@@ -397,13 +407,13 @@ function status() {
   return ['ok', 'Ondertitels lezen'];
 }
 
-const UITKOMST = { pull: 'Er is PULL', geen_pull: 'Geen PULL' };
-
-function renderPull() {
-  const list = $('pull');
+function renderKompas() {
+  const k = S.kompas;
+  $('kompas-blok').hidden = !k.rijen.length;
+  $('kompas-kop').textContent = k.titel || 'Kompas';
+  const list = $('kompas');
   list.textContent = '';
-  PULL_ROWS.forEach((name, i) => {
-    const r = S.pull[i] || { status: 'nog', note: '' };
+  k.rijen.forEach((r) => {
     const li = document.createElement('li');
     li.className = `stap ${r.status}`;
     if (r.status === 'nu') li.setAttribute('aria-current', 'step');
@@ -411,16 +421,16 @@ function renderPull() {
     icon.innerHTML = ICON[r.status]; // vaste constante, geen invoer
     const naam = document.createElement('span');
     naam.className = 'naam';
-    naam.textContent = name;
+    naam.textContent = r.naam;
     const noot = document.createElement('span');
     noot.className = 'noot';
     noot.textContent = r.note || (r.status === 'nu' ? 'hier vragen' : r.status === 'genoeg' ? 'genoeg' : 'nog niet');
     li.append(icon.firstChild, naam, noot);
     list.append(li);
   });
-  const u = $('uitkomst');
-  u.textContent = UITKOMST[S.uitkomst] || '';
-  u.hidden = !UITKOMST[S.uitkomst];
+  const u = $('stand');
+  u.textContent = k.stand;
+  u.hidden = !k.stand;
 }
 
 function renderPlayback() {
@@ -455,9 +465,9 @@ let scriptMark = -2;
 
 function renderScript() {
   const has = hasScript();
-  $('script-kop').textContent = has ? scriptTitle(S.sessionScript) : 'Script';
+  $('script-kop').textContent = has ? scriptTitle(S.sessionScript) : 'Script of context';
   $('wis').hidden = !has;
-  $('plak').textContent = has ? 'Ander script' : 'Plak script';
+  $('plak').textContent = has ? 'Andere' : 'Plak';
   $('script-leeg').hidden = has;
   const view = $('script-tekst');
   view.hidden = !has;
@@ -553,7 +563,7 @@ function render() {
   $('klembord').hidden = !S.clip;
   if (S.clip) $('klembord-tekst').textContent = `Script op je klembord: ${scriptTitle(S.clip)}`;
   renderPlayback();
-  renderPull();
+  renderKompas();
   renderScript();
   renderWords();
   renderClock();
@@ -631,6 +641,6 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { hello(); checkClipboard(); } });
 window.addEventListener('focus', checkClipboard);
 
-resetPull();
+resetKompas();
 setInterval(renderClock, 1000);
 loadConfig().then(hello).then(checkClipboard);

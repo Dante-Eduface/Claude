@@ -25,7 +25,7 @@
 
   <section class="leeg" id="leeg">
     <h1>Eerst instellen</h1>
-    <p>Zet je API-sleutel in de instellingen. Een script is niet nodig, je kunt er per gesprek een plakken.</p>
+    <p>Zet je API-sleutel in de instellingen. Een script of context is niet nodig, je kunt per gesprek wat plakken.</p>
     <button class="knop primair" id="opties" type="button">Open instellingen</button>
   </section>
 
@@ -43,12 +43,12 @@
     <p id="playback"></p>
   </section>
 
-  <section id="pull-blok" aria-labelledby="pull-kop">
+  <section id="kompas-blok" aria-labelledby="kompas-kop" hidden>
     <div class="kop-rij">
-      <h2 id="pull-kop">PULL</h2>
-      <span class="uitkomst" id="uitkomst" hidden></span>
+      <h2 id="kompas-kop">Kompas</h2>
+      <span class="uitkomst" id="stand" hidden></span>
     </div>
-    <ol class="stappen" id="pull"></ol>
+    <ol class="stappen" id="kompas"></ol>
   </section>
 
   <section id="script-blok" aria-labelledby="script-kop">
@@ -60,7 +60,7 @@
       </span>
     </div>
     <div class="plakveld" id="plak-veld" hidden>
-      <label for="plak-tekst">Plak je script, in elke vorm.</label>
+      <label for="plak-tekst">Plak je script, context, of allebei. Elke vorm kan.</label>
       <textarea id="plak-tekst" rows="8" spellcheck="false"></textarea>
       <span class="acties">
         <button class="knop primair klein" id="plak-gebruik" type="button">Gebruik script</button>
@@ -74,8 +74,8 @@
         <button class="knop klein" id="klembord-negeer" type="button">Negeer</button>
       </span>
     </div>
-    <p class="script-leeg" id="script-leeg">Geen script, dan coacht het paneel alleen op PULL. Kopieer je script en klik hier op Gebruik.</p>
-    <div class="script-tekst" id="script-tekst" tabindex="0" aria-label="Script" hidden></div>
+    <p class="script-leeg" id="script-leeg">Zonder script of context leidt het paneel uit het gesprek af wat er speelt. Kopieer je script of briefing, dan verschijnt hier een knop Gebruik.</p>
+    <div class="script-tekst" id="script-tekst" tabindex="0" aria-label="Script of context" hidden></div>
   </section>
 
   <section id="woorden-blok" aria-labelledby="woorden-kop">
