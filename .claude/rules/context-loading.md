@@ -31,6 +31,7 @@ Niet elke sessie laden, wel naartoe verwijzen in plaats van uit het hoofd bewere
 - Prijs: `GTM/Pricing/prijsmodel-psu-26-27.md`
 - Deep work en de agenda-indeling: `Context/deep-work.md`
 - Trainingsschema's en de caloriebepaling: `Personal/fitness/schema/`
+- MEDDICC-boek, per hoofdstuk: `GTM/Knowledge/meddicc-boek/README.md`
 - Focus en prioriteit: `Platform/Onderzoek/focus-these-hormozi.md`
 
 ## Onderhoud
