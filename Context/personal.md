@@ -29,7 +29,7 @@ Zijn twee prioriteiten voor gezondheid, letterlijk: **goede intensiteit tijdens 
 
 **Geen app bouwen.** De trainingsapp met login en database uit de oude handoff is van de baan.
 
-**Fysiekdoel (12-12-2026):** hij wil richting een **lean, esthetisch fysiek**: zichtbare buikspieren, volle borst en schouders, brede rug, gespierde armen, zonder bodybuilder-massa. Referentie was een foto die hij in de chat deelde (niet bewaard). Dat is een richting, geen gewichtdoel: de regel "geen gewichtdoel in kilo's" blijft staan. **Bijgesteld 12-12-2026 na zijn eigen foto's (niet bewaard):** goede borst, schouders en armen, maar de middenpartij is zachter dan de referentie en er zijn geen scherpe buikspieren. Een foto-inschatting is grofweg 14 tot 17% vet (onzeker, het licht was donker). Dat past niet bij de 10,2% van de InBody in augustus. Mijn eerste advies ("niet cutten") ging uit van die InBody en is daarmee ingehaald. **Doel gekozen 12-12-2026: zo lean mogelijk op Curaçao (26-01-2027, 45 dagen), zonder spier te verliezen.** Mijn voorstel is de middelste optie van 2.200 kcal, 190 g eiwit, 65 g vet, 215 g koolhydraten, ongeveer 0,5 kg per week eraf. De exacte calorieën wachten nog op zijn bevestiging (F11). Daarna weer aankomen. **Gewicht 12-12-2026:** weekgemiddelde 92,0 kg over zes ochtendmetingen (06 t/m 12-12, range 91,2 tot 92,3, op zijn eigen thuisweegschaal; de InBody van 89,4 kg in augustus was een andere schaal en telt niet mee). Eén week zonder trend, dus nog geen onderhoud af te leiden. De metingen staan in `Personal/fitness/data/metingen/metingen.csv`. Tot hij akkoord geeft blijft 2.800 staan.
+**Fysiekdoel (12-12-2026):** hij wil richting een **lean, esthetisch fysiek**: zichtbare buikspieren, volle borst en schouders, brede rug, gespierde armen, zonder bodybuilder-massa. Referentie was een foto die hij in de chat deelde (niet bewaard). Dat is een richting, geen gewichtdoel: de regel "geen gewichtdoel in kilo's" blijft staan. **Bijgesteld 12-12-2026 na zijn eigen foto's (niet bewaard):** goede borst, schouders en armen, maar de middenpartij is zachter dan de referentie en er zijn geen scherpe buikspieren. Een foto-inschatting is grofweg 14 tot 17% vet (onzeker, het licht was donker). Dat past niet bij de 10,2% van de InBody in augustus. Mijn eerste advies ("niet cutten") ging uit van die InBody en is daarmee ingehaald. **Doel gekozen 12-12-2026: zo lean mogelijk op Curaçao (26-01-2027, 45 dagen), zonder spier te verliezen.** Mijn voorstel is de middelste optie van 2.200 kcal, 190 g eiwit, 65 g vet, 215 g koolhydraten, ongeveer 0,5 kg per week eraf. **Gekozen: de middelste optie, 2.200 kcal (12-12-2026).** Daarna weer aankomen. **Gewicht 12-12-2026:** weekgemiddelde 92,0 kg over zes ochtendmetingen (06 t/m 12-12, range 91,2 tot 92,3, op zijn eigen thuisweegschaal; de InBody van 89,4 kg in augustus was een andere schaal en telt niet mee). Eén week zonder trend, dus nog geen onderhoud af te leiden. De metingen staan in `Personal/fitness/data/metingen/metingen.csv`. 
 
 ### De split
 
@@ -46,18 +46,18 @@ Consistent en wat hem betreft niet onderhandelbaar. Dat di en do om 17:00 begint
 
 ### Eten
 
-**2.800 kcal per dag**, herzien op 19-09-2026 omdat de oude 3.100 berekend was toen hij nog football speelde. De onderbouwing staat in `Personal/fitness/calorieen.md`.
+**Cut sinds 12-12-2026: 2.200 kcal per dag** (190 g eiwit, 65 g vet, 215 g koolhydraten), tot Curaçao op 26-01-2027, daarna weer terug naar aankomen. Vóór de cut was het 2.800 kcal, herzien op 19-09-2026 omdat de oude 3.100 berekend was toen hij nog football speelde. De onderbouwing van de 2.800 staat in `Personal/fitness/calorieen.md`.
 
 | | |
 |---|---|
-| Calorieën | 2.800 |
-| Eiwit | 180 gram |
-| Vet | 80 gram |
-| Koolhydraten | 340 gram |
+| Calorieën | 2.200 (cut) |
+| Eiwit | 190 gram |
+| Vet | 65 gram |
+| Koolhydraten | 215 gram |
 
 **Lust hij niet:** feta, walnoten, chiliflakes, chipotle, sambal, gember.
 
-**Zo wil hij eten (12-12-2026):** elke week komt er een nieuw weekmenu met **nieuwe avondeten-recepten die hij lekker vindt** en waarmee hij zijn macro's haalt. Dan houdt hij zich eraan. Dat is zijn manier om goed te eten, het menu is het systeem en het bijhouden is bijzaak. **Wat wisselt:** vooral het avondeten, elke week nieuw. De lunch mag ook wisselen, maar over een klein aantal gerechten. Over ontbijt en tussendoortjes zei hij niets, dus daar niets aan veranderen. **Feedback:** na de week zegt hij per avondeten "herhalen" of "schrappen", en dat leg ik vast in het receptenboek (afgesproken 12-12-2026). **Wens 12-12-2026: twee gerechten maken en die een hele week eten** (meal prep), in plaats van elke dag een ander gerecht. Welke maaltijden en hoe vaak ze wisselen staat open (F12). Het eerste menu op 2.800 kcal is week 51 (14 tot 20 december 2026), gemaakt op 12-12-2026 met de herschreven skill `fitness-coach`. De macro's worden nagerekend met `Personal/fitness/macros.py`.
+**Zo wil hij eten (12-12-2026):** elke week komt er een nieuw weekmenu met **nieuwe avondeten-recepten die hij lekker vindt** en waarmee hij zijn macro's haalt. Dan houdt hij zich eraan. Dat is zijn manier om goed te eten, het menu is het systeem en het bijhouden is bijzaak. **Wat wisselt:** vooral het avondeten, elke week nieuw. De lunch mag ook wisselen, maar over een klein aantal gerechten. Over ontbijt en tussendoortjes zei hij niets, dus daar niets aan veranderen. **Feedback:** na de week zegt hij per avondeten "herhalen" of "schrappen", en dat leg ik vast in het receptenboek (afgesproken 12-12-2026). **Wens 12-12-2026: twee gerechten maken en die een hele week eten** (meal prep), in plaats van elke dag een ander gerecht. Gekozen: één voor de lunch en één voor het avondeten, ontbijt (overnight oats) en twee tussendoortjes vast. Of de gerechten per week wisselen staat open (F12). Het eerste menu is week 51 (14 tot 20 december 2026), op 12-12-2026 herbouwd als cut-menu op 2.200 kcal met twee gerechten (het 2.800-menu staat in `Archive/weekmenu-w51-2800-2026-12/`). Oorspronkelijk gemaakt op 12-12-2026 met de herschreven skill `fitness-coach`. De macro's worden nagerekend met `Personal/fitness/macros.py`.
 
 **Laatste InBody, augustus 2026, en de laatste die er komt:** 89,4 kg, 10,2% vet, 46,8 kg spiermassa, BMR 2.104 kcal.
 

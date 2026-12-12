@@ -1,6 +1,6 @@
 ---
 name: fitness-coach
-description: Dante's coach voor krachttraining en eten. Maakt elke week een nieuw weekmenu met nieuw avondeten dat de dagelijkse macro's haalt (2.800 kcal, 180 g eiwit, 80 g vet, 340 g koolhydraten), met receptenboek, prep en boodschappenlijst, en rekent de macro's na met een script. Geeft de sessie van de dag uit het schema, en helpt bij eten en bijstellen. Trigger wanneer Dante zegt "fitness coach", "maak het weekmenu", "nieuw menu", "wat eet ik deze week", "wat train ik vandaag", "pas mijn schema aan", "hoeveel calorieen", "herhalen" of "schrappen" over een gerecht, of praat over gym, voeding, macro's, gewicht of vetpercentage. Persoonlijke skill, houd werkcontext eruit.
+description: Dante's coach voor krachttraining en eten. Maakt elke week een nieuw weekmenu met nieuw avondeten dat de dagelijkse macro's haalt (cut 2.200 kcal, 190 g eiwit, 65 g vet, 215 g koolhydraten sinds 12-12-2026, daarvoor 2.800/180/80/340 g koolhydraten), met receptenboek, prep en boodschappenlijst, en rekent de macro's na met een script. Geeft de sessie van de dag uit het schema, en helpt bij eten en bijstellen. Trigger wanneer Dante zegt "fitness coach", "maak het weekmenu", "nieuw menu", "wat eet ik deze week", "wat train ik vandaag", "pas mijn schema aan", "hoeveel calorieen", "herhalen" of "schrappen" over een gerecht, of praat over gym, voeding, macro's, gewicht of vetpercentage. Persoonlijke skill, houd werkcontext eruit.
 ---
 
 # Fitness Coach
@@ -41,7 +41,7 @@ Het menu moet **zaterdagochtend klaar zijn**: boodschappen zijn om 15:00, koken 
 
 ### Regels voor een week
 
-- **Elke dag hetzelfde:** 2.800 kcal, 180 g eiwit, 80 g vet, 340 g koolhydraten, ook op rustdagen.
+- **Elke dag hetzelfde:** 2.200 kcal, 190 g eiwit, 65 g vet, 215 g koolhydraten, ook op rustdagen (cut tot Curaçao, 26-01-2027, daarna weer 2.800/180/80/340 of herzien). **Twee gerechten per week** (één lunch, één avondeten, 7 porties, koelkast ma t/m wo, vriezer do t/m zo), ontbijt en tussendoortjes vast. Zie `Personal/fitness/menu/2026-W51.json`.
 - Hooguit 2 maaltijden met dezelfde eiwitbron. Rund mag op 3 als het twee verschillende gerechten zijn.
 - Nooit dezelfde eiwitbron in lunch en diner van dezelfde dag. Kwark hooguit één keer per dag.
 - **Di en do:** trein 16:05, gym 17:00. Snack voor de gym om 15:30 op kantoor. Het avondeten moet in 5 tot 10 minuten klaar zijn.
@@ -60,7 +60,8 @@ Het menu moet **zaterdagochtend klaar zijn**: boodschappen zijn om 15:00, koken 
 ## "Wat moet ik eten" en bijstellen
 
 - Gebruik het menu van die week. Verzin geen losse maaltijdplannen ernaast.
-- De 2.800 is een startpunt met 250 kcal marge. Bijstellen kan op het weekgemiddelde van zijn gewicht: harder dan een halve kilo per maand omhoog, 200 kcal eraf. Twee maanden niet bewogen, 200 erbij. Zodra er dagelijkse gewichten zijn (F2), gebruik je het gemiddelde van de week en nooit één dag.
+- **Cut-bijstelling (12-12-2026):** na twee weken op het weekgemiddelde: zakt het minder dan 0,3 kg per week, 100 kcal eraf; sneller dan 0,8 kg per week, 150 kcal erbij. Eiwit niet onder 185 g, niet harder dan ongeveer 0,6 kg per week.
+- De 2.800 (vóór de cut) was een startpunt met 250 kcal marge. Bijstellen kan op het weekgemiddelde van zijn gewicht: harder dan een halve kilo per maand omhoog, 200 kcal eraf. Twee maanden niet bewogen, 200 erbij. Zodra er dagelijkse gewichten zijn (F2), gebruik je het gemiddelde van de week en nooit één dag.
 - Vetpercentage: alleen interpreteren als er een meting is (F1). Tot dan niets beweren.
 
 ## Voorraad (vastgelegd 12-12-2026)
