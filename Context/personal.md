@@ -59,7 +59,7 @@ Consistent en wat hem betreft niet onderhandelbaar. Dat di en do om 17:00 begint
 
 **Laatste InBody, augustus 2026, en de laatste die er komt:** 89,4 kg, 10,2% vet, 46,8 kg spiermassa, BMR 2.104 kcal.
 
-**Voorraad (12-12-2026):** hij wil dat het menu gekoppeld is aan een voorraadlijst, als een magazijnsysteem: ik weet wat er in huis is, welke gerechten dan kunnen, en wat er op de boodschappenlijst moet. Maakt hij iets, dan gaat de voorraad omlaag. Hij doet eerst een nulmeting van wat er nu is. Vorm en bijhouden staan open (F7 tot F9 in `Context/open-vragen.md`).
+**Voorraad (12-12-2026):** hij wil dat het menu gekoppeld is aan een voorraadlijst, als een magazijnsysteem: ik weet wat er in huis is, welke gerechten dan kunnen, en wat er op de boodschappenlijst moet. Het leeft in een **Claude Sheet** (zijn keuze, omdat boodschappen daar het makkelijkst in komen): https://claude.ai/artifact/MXtQMXzELyQN64ucQYLzE2. Alles in huis staat erin, ook kast, kruiden en blikken, in grammen of "ongeveer een halve zak". Hij doet eerst een nulmeting. **Hij geeft alleen afwijkingen door**: ik ga ervan uit dat hij het menu volgt en boek zelf af.
 
 **Wegen:** tot 12-12-2026 één keer per week, zaterdagochtend nuchter. Nu wil hij **dagelijks** uploaden (F2: hoe, en wanneer weegt hij). De bijstelregel van de 2.800 kcal bleef: harder dan een halve kilo per maand omhoog, dan 200 kcal eraf; beweegt het in twee maanden niet, dan 200 erbij. Bij dagelijkse data hoort daar een weekgemiddelde bij, niet een losse dag.
 

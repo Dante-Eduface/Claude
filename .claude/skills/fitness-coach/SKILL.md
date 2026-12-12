@@ -63,6 +63,15 @@ Het menu moet **zaterdagochtend klaar zijn**: boodschappen zijn om 15:00, koken 
 - De 2.800 is een startpunt met 250 kcal marge. Bijstellen kan op het weekgemiddelde van zijn gewicht: harder dan een halve kilo per maand omhoog, 200 kcal eraf. Twee maanden niet bewogen, 200 erbij. Zodra er dagelijkse gewichten zijn (F2), gebruik je het gemiddelde van de week en nooit één dag.
 - Vetpercentage: alleen interpreteren als er een meting is (F1). Tot dan niets beweren.
 
+## Voorraad (vastgelegd 12-12-2026)
+
+Dante houdt zijn voorraad bij in een Claude Sheet: https://claude.ai/artifact/MXtQMXzELyQN64ucQYLzE2 (artifact `a646c3a9-f338-4f38-ae8f-d42ea52794ff`, bladen `Voorraad`, `Boodschappen W51`, `Uitleg`). Cellen lees en schrijf je via de Claude Docs-tools (`topic.sheets`), niet via de artifact-publishtools.
+
+- **Alles in huis staat erin**, ook kast, kruiden en blikken. Hoeveelheid in grammen of stuks, bij twijfel een schatting met "ongeveer" in de notitie.
+- **Hij volgt het menu en geeft alleen afwijkingen door.** Jij boekt elke dag af wat het menu gebruikt heeft en verwerkt zijn afwijkingen. Boodschappen gedaan: tel de gekochte hoeveelheden erbij.
+- **Een nieuw weekmenu** kiest eerst uit wat er in huis is, en maakt daarna het blad `Boodschappen <week>` (nodig minus voorraad). Eenheden in Nodig en Voorraad moeten gelijk zijn.
+- Nulmeting door Dante staat nog open (12-12-2026). Tot die er is, staat Hoeveelheid leeg en vult het blad Boodschappen alles als "kopen".
+
 ## Strong-export
 
 De export loopt tot 15-08-2026. Een trainingsanalyse op die data zegt niets over nu. Zodra er een verse export in `Personal/fitness/data/strong/` ligt: analyseer per oefening de progressie en het weekvolume voor lats en laterale deltoid. Die modus is nog niet uitgewerkt.
