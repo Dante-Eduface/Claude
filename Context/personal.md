@@ -4,7 +4,7 @@
 >
 > **Niets invullen wat je kunt navragen.** Alles wat open is staat in `Context/open-vragen.md`.
 
-_Laatst bijgewerkt: 12-12-2026 (tracking van eten, gewicht en vetpercentage weer gewenst; voorraadsysteem gewenst). Daarvoor 20-09-2026, na twee rondes antwoorden van Dante zelf._
+_Laatst bijgewerkt: 12-12-2026 (tracking van eten, gewicht en vetpercentage weer gewenst; voorraadsysteem gewenst; fysiekdoel lean esthetisch). Daarvoor 20-09-2026, na twee rondes antwoorden van Dante zelf._
 
 ## Basis
 
@@ -28,6 +28,8 @@ Zijn twee prioriteiten voor gezondheid, letterlijk: **goede intensiteit tijdens 
 **Schema:** hij maakt zijn schema één keer en houdt het 3 tot 6 maanden. Een oefeningenzoeker is dus geen kernonderdeel. De Strong-export is op elke coach-skill te bouwen, dat is geen reden om een skill te kiezen of af te wijzen.
 
 **Geen app bouwen.** De trainingsapp met login en database uit de oude handoff is van de baan.
+
+**Fysiekdoel (12-12-2026):** hij wil richting een **lean, esthetisch fysiek**: zichtbare buikspieren, volle borst en schouders, brede rug, gespierde armen, zonder bodybuilder-massa. Referentie was een foto die hij in de chat deelde (niet bewaard). Dat is een richting, geen gewichtdoel: de regel "geen gewichtdoel in kilo's" blijft staan. Zijn laatste InBody (augustus 2026, 10,2% vet) zat al op die leanheid, dus het verschil zit in spiermassa, niet in vet. Advies: doorgaan met rustig aankomen op 2.800 kcal en niet cutten. Het precieze huidige gewicht en vetpercentage staan open (F10).
 
 ### De split
 

@@ -1,6 +1,6 @@
 # Open vragen
 
-_Aangelegd 19-09-2026, bijgewerkt 12-12-2026 (F7 tot F9 beantwoord)._
+_Aangelegd 19-09-2026, bijgewerkt 12-12-2026 (F10, F11 erbij)._
 
 De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat is een vraag die ik **niet zelf mag invullen**.
 
@@ -30,6 +30,8 @@ De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat 
 | F3 | **Eten bijhouden: nog nodig als je het weekmenu volgt?** Het menu haalt de macro's al op papier. Houd je dan alleen bij waar je ervan afwijkt, of niets? | Hoe meer je bijhoudt, hoe meer werk op een werkdag. Een dag gaat bij jou mis bij het eten. | 12-12-2026 |
 | F5 | **Welke Lower-sessie is dinsdag en welke zaterdag, en bestaat de field day op zondag nog?** `personal.md` zegt di Lower A en za Lower B, het oude schema zegt andersom. De calorieberekening ging uit van vier sessies per week. | De coach moet weten welke sessie hij geeft. Staat de field day er nog, dan klopt de 2.800 niet. | 12-12-2026 |
 | F6 | **Eet je op di en do na de gym liefst vóór een vaste tijd klaar?** In het menu van week 51 staat 20:00 (je sluit de dag om 20:00 af), dat is mijn aanname. En is 15:30 op kantoor een goed moment voor de snack voor de gym? | Het oude "klaar om 19:30" kwam uit WHOOP en slaap. Dat is vervallen. | 12-12-2026 |
+| F10 | **Wat is je gewicht nu, en hoe lang train je serieus?** De laatste meting is de InBody van augustus 2026 (89,4 kg, 10,2% vet). Een taille- en borstmaat in cm mag ook als schatting van het vetpercentage. | Bepaalt of 2.800 kcal nog klopt en hoe snel je realistisch aankomt. Zonder dit reken ik op augustus. | 12-12-2026 |
+| F11 | **Curaçao op 26-01-2027: iets strakker of gewoon doorgaan?** Je koos "lean esthetisch", dat is dicht bij je huidige vetpercentage. | Een korte, milde bijsnijding vóór de reis is mogelijk, maar kost aankomtijd. Jij bepaalt. | 12-12-2026 |
 | V1 | **Welke Azure-regio('s)?** De DPA zegt "Nederland + EU" en elders "gehost in Nederland". | Een instelling vraagt dit als eerste. Tot het bevestigd is zeggen we alleen "EU". | 02-10-2026 |
 | V3 | **`Platform/product.md` zegt "Studentdata gaat nooit naar externe AI-aanbieders".** Google Cloud OCR verwerkt wel studentdocumenten (in de EU, bevestigd). Blijft die zin staan, en telt OCR als "AI-aanbieder"? | Een instelling leest beide en ziet het verschil. | 02-10-2026 |
 | V7 | Wie is plaatsvervanger voor Jeroen bij een datalek, met 48 uur als termijn? | Eén contactpersoon is een risico op een gemiste termijn. | 02-10-2026 |
