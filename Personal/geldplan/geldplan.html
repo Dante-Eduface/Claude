@@ -287,23 +287,11 @@ gap:5px;margin-top:1px}
 <script>
 const KEY='eduface.geldplan.v1';
 const BOODSCHAPPEN=150;
-// Uit de ABN-export van 20-09-2026, herberekend over de betaalrekening.
-// 'in' is alles wat extern binnenkwam (salaris, zorgtoeslag en geld dat mensen
-// terugbetaalden), niet alleen salaris, anders klopt 'over' niet. Overboekingen
-// tussen eigen rekeningen en Trade Republic tellen niet mee.
-// 'leven' is de restpost: alles wat geen vaste last, reis of boodschap is. Daar
-// zit ook het geld in dat hij voor anderen voorschiet.
-// September staat er bewust niet in, die maand is nog niet af en het salaris
-// was op 18-09 nog niet binnen.
-const MAANDEN={
- '2026-03':{in:2350,vast:384,reizen:237,bood:128,leven:1637,zorgtoeslag:129,salaris:1062},
- '2026-04':{in:1622,vast:265,reizen:459,bood:173,leven:393,zorgtoeslag:129,salaris:1062},
- '2026-05':{in:2190,vast:437,reizen:470,bood:87,leven:1530,zorgtoeslag:343,salaris:1062},
- '2026-06':{in:2652,vast:363,reizen:886,bood:288,leven:980,zorgtoeslag:129,salaris:2118},
- '2026-07':{in:2367,vast:588,reizen:898,bood:310,leven:624,zorgtoeslag:129,salaris:2118},
- '2026-08':{in:2596,vast:278,reizen:665,bood:265,leven:837,zorgtoeslag:129,salaris:2147},
- '2026-10':{in:2277,vast:309,reizen:186,bood:393,leven:182,zorgtoeslag:130,salaris:2147}
-};// Potje in de app -> ABN-rekening. 147953219 staat op expired en doet niet mee.
+// Op 12-12-2026 is de met de hand gevulde MAANDEN-lijst hier weggehaald. Die
+// liep tot oktober, miste september, en gebruikte andere categorieen dan de
+// agenda. Daardoor stond november niet in "wat je per maand overhoudt" terwijl
+// hij wel in de kalender stond. Alles komt nu uit aDAG en aIN, die bouw.py uit
+// de bankexports vult. Een tweede bron voor hetzelfde feit was precies de fout.// Potje in de app -> ABN-rekening. 147953219 staat op expired en doet niet mee.
 // Trade Republic heeft geen ABN-nummer en vul je met de hand in.
 const POTREK={'884479609':'saldoUH','118499882':'saldoCur','142509299':'saldoZorg'};
 const REKNAAM={'882235753':'Betaalrekening','884479609':'Savings','118499882':'Curacao','142509299':'Zorgverzekering'};
@@ -396,16 +384,34 @@ function leefgeld(P){
     perDag:rest/Math.max(1,over),verwacht:P.leven*(dag/tot)};
 }
 
-function analyse(){
-  const m={}; for(const k in MAANDEN) m[k]=Object.assign({},MAANDEN[k]);
-  return {m,onb:[]};
+// Maandtotalen komen uit dezelfde dagdata als de agenda, zodat de grafiek en
+// de kalender nooit uit elkaar kunnen lopen. Alleen wat binnenkwam staat apart
+// in aIN, want dat zit niet in de dagdata.
+function maandTotalen(){
+  const m={};
+  for(const d in aDAG){
+    const k=d.slice(0,4)+'-'+d.slice(4,6);
+    if(!m[k]) m[k]={in:+(aIN[k]||0),vast:0,bood:0,rest:0,een:0};
+    for(const p of aDAG[d]) m[k][p.c]+=p.b;
+  }
+  for(const k in aIN) if(!m[k]) m[k]={in:+aIN[k],vast:0,bood:0,rest:0,een:0};
+  const nu=new Date(), loopt=nu.getFullYear()+'-'+String(nu.getMonth()+1).padStart(2,'0');
+  for(const k in m){
+    m[k].uit=m[k].vast+m[k].bood+m[k].rest+m[k].een;
+    m[k].over=m[k].in-m[k].uit;
+    m[k].loopt=(k===loopt);           // nog niet af, dus niet vergelijkbaar
+  }
+  return m;
 }
+function analyse(){ return {m:maandTotalen(),onb:[]}; }
 function gemiddelde(n){
-  const ks=Object.keys(MAANDEN).sort().slice(-n);
-  const a={in:0,vast:0,reizen:0,bood:0,leven:0,zorgtoeslag:0};
-  for(const k of ks) for(const x in a) a[x]+=MAANDEN[k][x];
+  const m=maandTotalen();
+  const ks=Object.keys(m).filter(k=>!m[k].loopt&&m[k].in>0).sort().slice(-n);
+  const a={in:0,vast:0,bood:0,rest:0,een:0};
+  if(!ks.length) return Object.assign(a,{uit:0});
+  for(const k of ks) for(const x in a) a[x]+=m[k][x];
   for(const x in a) a[x]=a[x]/ks.length;
-  a.uit=a.vast+a.reizen+a.bood+a.leven;
+  a.uit=a.vast+a.bood+a.rest+a.een;
   return a;
 }
 /* render */
@@ -484,8 +490,8 @@ function render(){
   // tegels
   const mk=Object.keys(m).sort(), c=mk[mk.length-1], pr=mk[mk.length-2];
   const te=document.getElementById('tiles');te.innerHTML='';
-  const defs=[['Binnengekomen','in','\u{1F4B0}'],['Vaste lasten','vast','\u{1F4C5}'],['Reizen','reizen','\u{1F686}'],['Boodschappen','bood','\u{1F6D2}'],['Leefgeld','leven','\u{1F4B3}']];
-  if(!c){ document.getElementById('tilesHint').textContent='Nog geen maandcijfers. Die staan als MAANDEN-constante in de code.'; }
+  const defs=[['Binnengekomen','in','\u{1F4B0}'],['Vaste lasten','vast','\u{1F4C5}'],['Boodschappen','bood','\u{1F6D2}'],['Rest','rest','\u{1F4B3}'],['Eenmalig','een','\u{2708}']];
+  if(!c){ document.getElementById('tilesHint').textContent='Nog geen maandcijfers. Die komen uit de bankexports via bouw.py.'; }
   else{
     document.getElementById('tilesHint').textContent=new Date(c+'-01').toLocaleDateString('nl-NL',{month:'long',year:'numeric'})+(pr?', vergeleken met de maand ervoor':'');
     for(const [n,k,ic] of defs){
@@ -537,10 +543,17 @@ function render(){
 }
 
 function overzicht(){
-  const ks=Object.keys(MAANDEN).sort();
-  const rows=ks.map(k=>{const x=MAANDEN[k];
-    const uit=x.vast+x.reizen+x.bood+x.leven;
-    return {k,in:x.in,uit,over:x.in-uit};});
+  const mt=maandTotalen();
+  // Zonder inkomen is "wat je overhoudt" geen getal maar een verzinsel, dus
+  // een maand waarvan alleen de uitgaven bekend zijn blijft uit de grafiek.
+  const ks=Object.keys(mt).filter(k=>mt[k].in>0).sort().slice(-12);
+  const rows=ks.map(k=>({k,in:mt[k].in,uit:mt[k].uit,over:mt[k].over,loopt:mt[k].loopt}));
+  if(!rows.length){
+    document.getElementById('over').innerHTML='';
+    document.getElementById('overTxt').textContent=
+      'Nog geen maand waarvan ik zowel de inkomsten als de uitgaven ken.';
+    document.getElementById('overTab').innerHTML=''; return;
+  }
   const svg=document.getElementById('over');
   const pad={l:50,r:12,t:14,b:30},W=620,H=210;
   const mx=Math.max(...rows.map(r=>Math.abs(r.over)),100)*1.25;
@@ -557,14 +570,19 @@ function overzicht(){
     h+='<text x="'+(x+w/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="#9C948C">'+new Date(r.k+'-01').toLocaleDateString('nl-NL',{month:'short'})+'</text>';
   });
   svg.innerHTML=h;
-  const l3=rows.slice(-3), gem=l3.reduce((a,r)=>a+r.over,0)/l3.length;
-  const laatste=rows[rows.length-1], vorige=rows[rows.length-2];
+  const af=rows.filter(r=>!r.loopt);
+  if(!af.length){ document.getElementById('overTxt').textContent=
+    'Deze maand loopt nog, dus er is nog niets om mee te vergelijken.'; return; }
+  const l3=af.slice(-3), gem=l3.reduce((a,r)=>a+r.over,0)/l3.length;
+  const laatste=af[af.length-1], vorige=af[af.length-2];
   const trend=vorige?laatste.over-vorige.over:0;
   document.getElementById('overTxt').innerHTML=
     '<b>Laatste maand hield je '+E(laatste.over)+' over</b>'+(vorige?', dat is <span class="'+(trend>=0?'pos':'neg')+'">'+(trend>=0?'+':'')+E(trend)+'</span> tegenover de maand ervoor':'')+'. '+
-    'Over de laatste drie maanden gemiddeld <b>'+E(gem)+'</b> per maand.';
+    (l3.length>1?'Over de laatste '+l3.length+' maanden gemiddeld <b>'+E(gem)+'</b> per maand.':
+     '<br><span class="hint">Dit is voorlopig de enige afgesloten maand waarvan ik ook de inkomsten ken. Stuur een export over een langere periode, dan vullen de oudere maanden zich vanzelf.</span>');
   document.getElementById('overTab').innerHTML=rows.slice().reverse().map(r=>
-    '<tr><td>'+new Date(r.k+'-01').toLocaleDateString('nl-NL',{month:'long',year:'numeric'})+'</td>'+
+    '<tr><td>'+new Date(r.k+'-01').toLocaleDateString('nl-NL',{month:'long',year:'numeric'})+
+    (r.loopt?' <span style="color:var(--mut);font-size:12px">loopt nog</span>':'')+'</td>'+
     '<td class="n">'+E(r.in)+'</td><td class="n">'+E(r.uit)+'</td>'+
     '<td class="n '+(r.over>=0?'pos':'neg')+'"><b>'+(r.over>=0?'+':'')+E(r.over)+'</b></td></tr>').join('');
 }
@@ -673,6 +691,7 @@ function buildSettings(){const el=document.getElementById('settings');el.innerHT
 /* ---- Agenda: waar je geld heen ging. Eigen namen, want dit deelt scope
    met de rest van de pagina. aDAG wordt bij publiceren gevuld door bouw.py. ---- */
 const aDAG={};
+const aIN={};
 const aMAANDTOT={'2026-03':1062,'2026-04':1290,'2026-05':2524,'2026-06':2517,
                  '2026-07':2420,'2026-08':2045};
 const aMN=['januari','februari','maart','april','mei','juni','juli','augustus',

@@ -89,3 +89,31 @@ export, terwijl het geld allang verplaatst was.
 
 **Praktisch: vraag een export pas een paar dagen na de laatste transactie die
 je erin wilt zien, en gebruik de app voor alles wat verser moet.**
+
+
+## Een feit, een bron
+
+Tot 12-12-2026 had de pagina twee bronnen voor hetzelfde. De agenda las de
+dagdata uit de bankexports, maar "wat je per maand overhoudt", de categorie-
+tegels en de projectie naar 10.000 lazen `MAANDEN`: een met de hand gevulde
+lijst die in september was ingetypt, tot oktober liep, september zelf miste en
+andere categorieen gebruikte dan de agenda.
+
+Gevolg: november stond wel in de kalender en niet in de maandgrafiek. Dante
+merkte dat zelf op.
+
+`MAANDEN` is weg. De maandtotalen worden nu in de pagina uitgerekend uit
+`aDAG`, dezelfde dagdata als de agenda, dus ze kunnen niet meer uit elkaar
+lopen. Wat binnenkwam past niet in de dagdata (die bevat alleen uitgaven) en
+staat apart in `aIN`, dat `bouw.py` uit dezelfde exports vult.
+
+**Een maand zonder bekend inkomen komt niet in de grafiek.** Zonder inkomen is
+"wat hield je over" geen getal maar een verzinsel. Oudere maanden vullen zich
+vanzelf zodra er een export over die periode langskomt.
+
+De lopende maand telt niet mee in het gemiddelde en staat in de tabel als
+"loopt nog", want een halve maand vergelijken met hele maanden is misleidend.
+
+**Les voor de toekomst: zet nooit een tweede, met de hand bijgehouden kopie van
+iets naast de data die het script al berekent.** Die kopie veroudert zonder dat
+iemand het ziet.

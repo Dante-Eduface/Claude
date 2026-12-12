@@ -112,6 +112,23 @@ def naam(oms):
     return m.group(1).strip().title() if m else 'Overig'
 
 
+def inkomsten(map_):
+    """Per maand wat er van buiten binnenkwam op de betaalrekening.
+
+    Overboekingen tussen eigen rekeningen tellen niet mee. De uitgaven per
+    maand rekent de pagina zelf uit de dagdata, zodat de grafiek en de agenda
+    nooit uit elkaar kunnen lopen.
+    """
+    mnd = collections.Counter()
+    for acc, datum, bedrag, oms in lees(map_):
+        if acc != BETAAL or bedrag <= 0:
+            continue
+        if any(e in oms.lower().replace(' ', '') for e in EIGEN):
+            continue
+        mnd[datum[:4] + '-' + datum[4:6]] += bedrag
+    return {k: round(v, 2) for k, v in sorted(mnd.items())}
+
+
 def bouw(map_):
     dagen = collections.defaultdict(list)
     for acc, datum, bedrag, oms in lees(map_):
@@ -129,18 +146,23 @@ def bouw(map_):
 def lees_basis(pad):
     """Haalt de aDAG uit een eerder gevulde pagina."""
     tekst = pathlib.Path(pad).read_text()
-    m = re.search(r'const aDAG=(\{.*?\});', tekst, re.S)
-    if not m:
-        sys.exit(f'geen aDAG gevonden in {pad}')
-    return json.loads(m.group(1))
+    uit = {}
+    for naam_ in ('aDAG', 'aIN'):
+        m = re.search(r'const ' + naam_ + r'=(\{.*?\});', tekst, re.S)
+        if not m:
+            sys.exit(f'geen {naam_} gevonden in {pad}')
+        uit[naam_] = json.loads(m.group(1))
+    return uit
 
 
 if __name__ == '__main__':
     arg = sys.argv[1:]
     basis = {}
+    basis_in = {}
     if '--basis' in arg:
         i = arg.index('--basis')
-        basis = lees_basis(arg[i + 1])
+        b = lees_basis(arg[i + 1])
+        basis, basis_in = b['aDAG'], b['aIN']
         del arg[i:i + 2]
     if not arg:
         sys.exit(__doc__)
@@ -150,6 +172,13 @@ if __name__ == '__main__':
     data = dict(basis)
     data.update(nieuw)
     data = {d: data[d] for d in sorted(data)}
+    # Inkomsten per maand groeien alleen als er meer data bij komt, dus het
+    # hoogste getal is het meest complete. Zo kan een export die maar een deel
+    # van een maand dekt een volledige maand niet verlagen.
+    inko = dict(basis_in)
+    for k, v in inkomsten(arg[0]).items():
+        inko[k] = max(inko.get(k, 0), v)
+    inko = {k: inko[k] for k in sorted(inko)}
     if basis:
         erbij = len(set(data) - set(basis))
         print(f'basis {len(basis)} dagen, export {len(nieuw)} dagen, '
@@ -159,6 +188,10 @@ if __name__ == '__main__':
                     'const aDAG=' + json.dumps(data, ensure_ascii=False,
                                                separators=(',', ':')),
                     pagina, count=1)
+    gevuld = re.sub(r'const aIN=\{\}',
+                    'const aIN=' + json.dumps(inko, ensure_ascii=False,
+                                              separators=(',', ':')),
+                    gevuld, count=1)
     uit = pathlib.Path(arg[1] if len(arg) > 1 else '/tmp/geldplan-gevuld.html')
     uit.write_text(gevuld)
     posten = sum(len(v) for v in data.values())
