@@ -1,6 +1,6 @@
 # Open vragen
 
-_Aangelegd 19-09-2026, bijgewerkt 02-10-2026._
+_Aangelegd 19-09-2026, bijgewerkt 12-12-2026._
 
 De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat is een vraag die ik **niet zelf mag invullen**.
 
@@ -25,6 +25,9 @@ De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat 
 | W5 | Na twee weken deep work: welk weektarget zetten we vast? | Het schema staat op 28 uur. De eerste twee weken zijn een nulmeting. | Vanaf 03-10-2026 |
 | P11 | Wordt de vaardigheid van dit jaar "een bericht schrijven waar iemand op reageert"? | Dat volgt uit A5: als de maat geboekte gesprekken is, is dat de vaardigheid die hem bepaalt. | 19-09-2026 |
 | G15 | De actuele standen van je potjes. Je levert hier een nieuw bestand voor. | `Context/financien.md` noemt bewust geen bedragen tot dat er is. | 19-09-2026 |
+| F1 | **Hoe meet je je vetpercentage nu?** InBody was "de laatste die er komt". Komt er een InBody terug, of schat je het uit gewicht plus tape (taille, borst), of is een rond getal genoeg? | Bepaalt wat een coach-skill kan doen met vetpercentage. Zonder meting is er niets om op te sturen. | 12-12-2026 |
+| F2 | **Dagelijks gewicht uploaden: hoe?** Een bestand, een foto van de weegschaal, een bericht in de chat? En wegen: elke ochtend nuchter? | Een vast moment en formaat maakt het weekgemiddelde bruikbaar. | 12-12-2026 |
+| F3 | **Eten bijhouden: hoe precies?** Alles wegen, alleen calorieën en eiwit schatten, of een foto per maaltijd? | Hoe nauwkeuriger, hoe meer werk voor jou op een werkdag. Een dag gaat bij jou mis bij het eten. | 12-12-2026 |
 | V1 | **Welke Azure-regio('s)?** De DPA zegt "Nederland + EU" en elders "gehost in Nederland". | Een instelling vraagt dit als eerste. Tot het bevestigd is zeggen we alleen "EU". | 02-10-2026 |
 | V3 | **`Platform/product.md` zegt "Studentdata gaat nooit naar externe AI-aanbieders".** Google Cloud OCR verwerkt wel studentdocumenten (in de EU, bevestigd). Blijft die zin staan, en telt OCR als "AI-aanbieder"? | Een instelling leest beide en ziet het verschil. | 02-10-2026 |
 | V7 | Wie is plaatsvervanger voor Jeroen bij een datalek, met 48 uur als termijn? | Eén contactpersoon is een risico op een gemiste termijn. | 02-10-2026 |

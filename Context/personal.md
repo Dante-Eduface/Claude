@@ -4,7 +4,7 @@
 >
 > **Niets invullen wat je kunt navragen.** Alles wat open is staat in `Context/open-vragen.md`.
 
-_Laatst bijgewerkt: 20-09-2026, na twee rondes antwoorden van Dante zelf._
+_Laatst bijgewerkt: 12-12-2026 (tracking van eten, gewicht en vetpercentage weer gewenst). Daarvoor 20-09-2026, na twee rondes antwoorden van Dante zelf._
 
 ## Basis
 
@@ -23,7 +23,9 @@ Gestopt met American football (Düsseldorf Panthers, nickel). Daarmee vervallen 
 
 Zijn twee prioriteiten voor gezondheid, letterlijk: **goede intensiteit tijdens gymsessies** en **goed eten**. Verder niks.
 
-**Geen metingen meer.** Geen InBody, nu niet en later niet. Gewicht en lichaamsdata interesseren hem niet. Kom dus niet met tracking, grafieken of een dashboard om zijn lichaam te meten, en stel geen doel in kilo's voor: *"ik heb niet echt een gewichtdoel, ik wil gewoon groter worden."*
+**Bijgesteld 12-12-2026: tracking wil hij nu wel.** Dante wil een coach die zijn **eten bijhoudt**, wil **elke dag zijn gewicht kunnen uploaden** (de coach doet daar iets mee), en vindt **vetpercentage interessant**. Dat vervangt de oude regel "geen metingen meer, kom niet met tracking" (19-09-2026). Wat blijft: **geen gewichtdoel in kilo's** (*"ik wil gewoon groter worden"*) en geen app bouwen. Of hij grafieken of een dashboard wil is niet gezegd, dus niet bouwen tot hij erom vraagt. Hoe het vetpercentage gemeten wordt nu InBody er niet meer is: OPEN (F1).
+
+**Schema:** hij maakt zijn schema één keer en houdt het 3 tot 6 maanden. Een oefeningenzoeker is dus geen kernonderdeel. De Strong-export is op elke coach-skill te bouwen, dat is geen reden om een skill te kiezen of af te wijzen.
 
 **Geen app bouwen.** De trainingsapp met login en database uit de oude handoff is van de baan.
 
@@ -55,7 +57,7 @@ Consistent en wat hem betreft niet onderhandelbaar. Dat di en do om 17:00 begint
 
 **Laatste InBody, augustus 2026, en de laatste die er komt:** 89,4 kg, 10,2% vet, 46,8 kg spiermassa, BMR 2.104 kcal.
 
-**Wel: één keer per week op de weegschaal.** Zaterdagochtend, nuchter. Niet om het getal maar om de richting: gaat het harder dan een halve kilo per maand omhoog, dan 200 kcal eraf; beweegt het in twee maanden niet, dan 200 erbij. Dat is het enige signaal waarmee de 2.800 bijgesteld kan worden.
+**Wegen:** tot 12-12-2026 één keer per week, zaterdagochtend nuchter. Nu wil hij **dagelijks** uploaden (F2: hoe, en wanneer weegt hij). De bijstelregel van de 2.800 kcal bleef: harder dan een halve kilo per maand omhoog, dan 200 kcal eraf; beweegt het in twee maanden niet, dan 200 erbij. Bij dagelijkse data hoort daar een weekgemiddelde bij, niet een losse dag.
 
 **Let op:** eten is ook zijn eerste faalpunt op een werkdag. Zijn eigen woorden: *"een dag gaat vooral mis als ik ongezond begin te eten."* Dat maakt dit geen los gezondheidsonderwerp maar een werkonderwerp.
 
