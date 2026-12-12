@@ -4,7 +4,7 @@
 >
 > **Kijk vooruit, niet achteruit.** Dante op 19-09-2026: *"ik wil dat je niet zo bezig bent met het verleden, de situatie is heel anders."* De historische uitgavenanalyse uit de afschriften is daarom hier niet overgenomen. Gebruik dit bestand voor waar hij naartoe gaat, niet voor wat hij vorig jaar uitgaf.
 
-_Laatst bijgewerkt: 30-11-2026. Bron: Dante zelf, plus zijn ABN-afschriften._
+_Laatst bijgewerkt: 12-12-2026. Bron: Dante zelf, plus zijn ABN-afschriften._
 
 ## Wat er binnenkomt
 
@@ -77,7 +77,39 @@ Salaris oktober 2.146,82 binnen op 28-10. De zorgpremie voor november (129,45) i
 - **Zorgpotje: 129 eruit op 21-10 om de NS-rekening van 167,60 te betalen.** Dat was het plan, en het werkte. Maar hij is nooit teruggestort, en de novemberpremie ging op 30-10 alsnog goed omdat het salaris twee dagen eerder binnenkwam. Dat was timing, geen buffer. Het potje staat nu op 0,30.
 - **Curaçao: 160 eruit tussen 18 en 27 oktober**, in zes stukjes met omschrijvingen als boodschappen, ei, friet voor de fam, eerste Picnic-bestelling en broek laten maken. Dat is precies het patroon van augustus en september: het potje wordt de boodschappenpot zodra de rekening krap staat.
 
-### November definitief afgesloten: 524 euro over het leefgeld
+### 12-12-2026: november echt dicht, december loopt goed
+
+De export van 12-12 loopt tot en met 10 december en bevat eindelijk alles van eind november.
+
+**November sloot op 1.207 leefgeld, niet op 1.021.** Er kwamen nog vier online bestellingen bij die op de avond van 30 november zijn geplaatst, samen 186. Daarmee is het 710 euro over het budget van 497.
+
+| Peilmoment | Wat ik toen zei |
+|---|---|
+| 22 november | 470 |
+| 27 november | 746 |
+| 30 november | 1.021 |
+| Definitief | **1.207** |
+
+**Vier keer gemeten, vier keer te laag.** Twee oorzaken die elkaar versterken: het einde van zijn maand is duurder dan het begin, en de bankexport loopt juist op dat moment het verst achter. **Regel: geef geen eindoordeel over een maand voordat de export minstens een week over de maandgrens heen loopt.** Een tussenstand is altijd een ondergrens, nooit een schatting.
+
+Mijn conclusie van 30 november blijft wel staan, alleen groter: zijn normale maand is ongeveer 560 leefgeld, dus 60 over budget. November was dat plus een uitbarsting van ongeveer 650 in de dagen na de salarisdag.
+
+### December loopt wel zoals het hoort
+
+| | |
+|---|---|
+| Leefgeld t/m 10 december | 204 |
+| Stand 10 december | 372,02 |
+| Nog te komen | Trainmore ongeveer 35, zorgtoeslag plus 130 |
+| Beschikbaar | 467 voor 16 dagen, dus 29 per dag |
+
+Zijn normale tempo is ongeveer 18 euro per dag. **Er is dus ruimte, ook al zat er een reis naar Duitsland in.**
+
+**Van 1 tot en met 4 december was hij in Duitsland**, te zien aan betalingen in Hannover, Frankfurt, Berlijn en Munchen. Die vier dagen kostten ongeveer 154 euro, alleen eten en vervoer, dus het verblijf liep niet via de betaalrekening. Reden onbekend en niet nagevraagd; het is financieel geen post van betekenis.
+
+**Op 26 december: 381 naar Curacao en 325 naar de huurauto.** Met die 381 komt Curacao op 1.699,85 en is het potje vol.
+
+### November afgesloten: 524 euro over het leefgeld
 
 Compleet gemaakt met een beeld uit de app op 30-11-2026, want de export liep nog tot de 27e.
 
