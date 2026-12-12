@@ -55,7 +55,7 @@ Consistent en wat hem betreft niet onderhandelbaar. Dat di en do om 17:00 begint
 
 **Lust hij niet:** feta, walnoten, chiliflakes, chipotle, sambal, gember.
 
-**Zo wil hij eten (12-12-2026):** elke week komt er een nieuw weekmenu met **nieuwe avondeten-recepten die hij lekker vindt** en waarmee hij zijn macro's haalt. Dan houdt hij zich eraan. Dat is zijn manier om goed te eten, het menu is het systeem en het bijhouden is bijzaak. Of ontbijt, lunch en tussendoortjes ook wisselen of vast blijven: OPEN (F4). Het laatste menu in de repo is week 36 (31-08-2026) en is gebouwd op 3.100 kcal, dus achterhaald.
+**Zo wil hij eten (12-12-2026):** elke week komt er een nieuw weekmenu met **nieuwe avondeten-recepten die hij lekker vindt** en waarmee hij zijn macro's haalt. Dan houdt hij zich eraan. Dat is zijn manier om goed te eten, het menu is het systeem en het bijhouden is bijzaak. **Wat wisselt:** vooral het avondeten, elke week nieuw. De lunch mag ook wisselen, maar over een klein aantal gerechten. Over ontbijt en tussendoortjes zei hij niets, dus daar niets aan veranderen. **Feedback:** na de week zegt hij per avondeten "herhalen" of "schrappen", en dat leg ik vast in het receptenboek (afgesproken 12-12-2026). Het laatste menu in de repo is week 36 (31-08-2026) en is gebouwd op 3.100 kcal, dus achterhaald.
 
 **Laatste InBody, augustus 2026, en de laatste die er komt:** 89,4 kg, 10,2% vet, 46,8 kg spiermassa, BMR 2.104 kcal.
 
