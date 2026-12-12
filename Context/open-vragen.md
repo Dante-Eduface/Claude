@@ -1,6 +1,6 @@
 # Open vragen
 
-_Aangelegd 19-09-2026, bijgewerkt 12-12-2026._
+_Aangelegd 19-09-2026, bijgewerkt 12-12-2026 (F7 tot F9 erbij)._
 
 De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat is een vraag die ik **niet zelf mag invullen**.
 
@@ -30,6 +30,9 @@ De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat 
 | F3 | **Eten bijhouden: nog nodig als je het weekmenu volgt?** Het menu haalt de macro's al op papier. Houd je dan alleen bij waar je ervan afwijkt, of niets? | Hoe meer je bijhoudt, hoe meer werk op een werkdag. Een dag gaat bij jou mis bij het eten. | 12-12-2026 |
 | F5 | **Welke Lower-sessie is dinsdag en welke zaterdag, en bestaat de field day op zondag nog?** `personal.md` zegt di Lower A en za Lower B, het oude schema zegt andersom. De calorieberekening ging uit van vier sessies per week. | De coach moet weten welke sessie hij geeft. Staat de field day er nog, dan klopt de 2.800 niet. | 12-12-2026 |
 | F6 | **Eet je op di en do na de gym liefst vóór een vaste tijd klaar?** In het menu van week 51 staat 20:00 (je sluit de dag om 20:00 af), dat is mijn aanname. En is 15:30 op kantoor een goed moment voor de snack voor de gym? | Het oude "klaar om 19:30" kwam uit WHOOP en slaap. Dat is vervallen. | 12-12-2026 |
+| F7 | **Voorraadlijst: waar leeft die?** Een bestand in deze repo (ik lees en schrijf het, jij geeft per bericht door wat je gekocht of gemaakt hebt), of een foto van je koelkast en kast per keer? | In de repo kan ik de menu's er direct tegen controleren. Een foto is sneller voor jou, maar ik moet het dan telkens overtypen. | 12-12-2026 |
+| F8 | **Hoe nauwkeurig houden we de voorraad bij?** Alleen de dingen die het menu gebruikt (vlees, vis, groente, zuivel, basis), of ook alles in de kast (kruiden, sauzen, blikken)? En in grammen of "nog een halve zak"? | Hoe fijner, hoe meer werk voor jou. Voor een menu is "heb ik het of niet, ongeveer hoeveel" vaak genoeg. | 12-12-2026 |
+| F9 | **Hoe geef je door dat je iets gemaakt hebt?** Ga ik ervan uit dat je het menu volgt (dan boek ik elke avond af), of zeg je het alleen als je afwijkt? | Bepaalt of de voorraad vanzelf klopt of dat het elke dag een bericht kost. Hangt samen met F3. | 12-12-2026 |
 | V1 | **Welke Azure-regio('s)?** De DPA zegt "Nederland + EU" en elders "gehost in Nederland". | Een instelling vraagt dit als eerste. Tot het bevestigd is zeggen we alleen "EU". | 02-10-2026 |
 | V3 | **`Platform/product.md` zegt "Studentdata gaat nooit naar externe AI-aanbieders".** Google Cloud OCR verwerkt wel studentdocumenten (in de EU, bevestigd). Blijft die zin staan, en telt OCR als "AI-aanbieder"? | Een instelling leest beide en ziet het verschil. | 02-10-2026 |
 | V7 | Wie is plaatsvervanger voor Jeroen bij een datalek, met 48 uur als termijn? | Eén contactpersoon is een risico op een gemiste termijn. | 02-10-2026 |

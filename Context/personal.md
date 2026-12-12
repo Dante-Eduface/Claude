@@ -4,7 +4,7 @@
 >
 > **Niets invullen wat je kunt navragen.** Alles wat open is staat in `Context/open-vragen.md`.
 
-_Laatst bijgewerkt: 12-12-2026 (tracking van eten, gewicht en vetpercentage weer gewenst). Daarvoor 20-09-2026, na twee rondes antwoorden van Dante zelf._
+_Laatst bijgewerkt: 12-12-2026 (tracking van eten, gewicht en vetpercentage weer gewenst; voorraadsysteem gewenst). Daarvoor 20-09-2026, na twee rondes antwoorden van Dante zelf._
 
 ## Basis
 
@@ -58,6 +58,8 @@ Consistent en wat hem betreft niet onderhandelbaar. Dat di en do om 17:00 begint
 **Zo wil hij eten (12-12-2026):** elke week komt er een nieuw weekmenu met **nieuwe avondeten-recepten die hij lekker vindt** en waarmee hij zijn macro's haalt. Dan houdt hij zich eraan. Dat is zijn manier om goed te eten, het menu is het systeem en het bijhouden is bijzaak. **Wat wisselt:** vooral het avondeten, elke week nieuw. De lunch mag ook wisselen, maar over een klein aantal gerechten. Over ontbijt en tussendoortjes zei hij niets, dus daar niets aan veranderen. **Feedback:** na de week zegt hij per avondeten "herhalen" of "schrappen", en dat leg ik vast in het receptenboek (afgesproken 12-12-2026). Het eerste menu op 2.800 kcal is week 51 (14 tot 20 december 2026), gemaakt op 12-12-2026 met de herschreven skill `fitness-coach`. De macro's worden nagerekend met `Personal/fitness/macros.py`.
 
 **Laatste InBody, augustus 2026, en de laatste die er komt:** 89,4 kg, 10,2% vet, 46,8 kg spiermassa, BMR 2.104 kcal.
+
+**Voorraad (12-12-2026):** hij wil dat het menu gekoppeld is aan een voorraadlijst, als een magazijnsysteem: ik weet wat er in huis is, welke gerechten dan kunnen, en wat er op de boodschappenlijst moet. Maakt hij iets, dan gaat de voorraad omlaag. Hij doet eerst een nulmeting van wat er nu is. Vorm en bijhouden staan open (F7 tot F9 in `Context/open-vragen.md`).
 
 **Wegen:** tot 12-12-2026 één keer per week, zaterdagochtend nuchter. Nu wil hij **dagelijks** uploaden (F2: hoe, en wanneer weegt hij). De bijstelregel van de 2.800 kcal bleef: harder dan een halve kilo per maand omhoog, dan 200 kcal eraf; beweegt het in twee maanden niet, dan 200 erbij. Bij dagelijkse data hoort daar een weekgemiddelde bij, niet een losse dag.
 
