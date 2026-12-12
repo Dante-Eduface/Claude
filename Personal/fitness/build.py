@@ -24,13 +24,15 @@ def esc(x):
 def render(d):
     rows = ""
     for day in d["days"]:
-        pre = f'<div class="pre">17:00, voor de gym &middot; {esc(day["pre"])}</div>' if day.get("pre") else ""
+        pre = f'<div class="pre">{esc(d.get("pre_tijd", "17:00"))}, voor de gym &middot; {esc(day["pre"])}</div>' if day.get("pre") else ""
         rest = "rest" if day["training"].lower().startswith("rust") else ""
+        macros = f'<div class="tr rest">{esc(day["macros"])}</div>' if day.get("macros") else ""
         rows += f"""
       <tr>
         <th scope="row">
           <div class="dag">{esc(day['dag'])}</div>
           <div class="tr {rest}">{esc(day['training'])}</div>
+          {macros}
         </th>
         <td>{esc(day['ontbijt'])}</td>
         <td>{esc(day['lunch'])}</td>
@@ -49,6 +51,15 @@ def render(d):
         f'<div class="groep"><h3>{esc(g["groep"])}</h3><p>{esc(g["items"])}</p></div>'
         for g in d["boodschappen"]
     )
+    recepten = "".join(
+        f'<div class="groep"><h3>{esc(r["naam"])}</h3><p>{esc(r["tekst"])}</p>'
+        f'<p>{esc(r["bereiding"])}</p><p>{esc(r["macros"])}</p></div>'
+        for r in d.get("recepten", []) if r["soort"] != "snack"
+    )
+    recepten_sectie = (
+        f'<section><h2>Recepten en porties</h2><div class="cols">{recepten}</div></section>'
+        if recepten else ""
+    )
     t = d["targets"]
 
     return TEMPLATE.format(
@@ -56,7 +67,7 @@ def render(d):
         kcal=t["kcal"], eiwit=esc(t["eiwit"]), stop=esc(t["stop_eating"]),
         changes=changes, rows=rows, prep=prep, shop=shop,
         rot_eiwit=esc(d["rotatie"]["eiwit"]), rot_saus=esc(d["rotatie"]["saus"]),
-        rot_let=esc(d["rotatie"]["let_op"]),
+        rot_let=esc(d["rotatie"]["let_op"]), recepten=recepten_sectie,
     )
 
 
@@ -171,6 +182,8 @@ tbody tr:last-child th,tbody tr:last-child td{{border-bottom:none}}
       </table>
     </div>
   </section>
+
+  {recepten}
 
   <section>
     <h2>Zondag prep</h2>

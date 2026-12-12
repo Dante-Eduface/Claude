@@ -1,137 +1,54 @@
-# Receptenboek - Dante
+# Receptenboek, Dante
 
-Werkbestand voor de weekmenu-modus van `fitness-coach`. Het originele boek (football-versie, 3.800 kcal) staat als bron in `reference/recepten-origineel-football.docx`. **Gebruik dat origineel niet meer voor porties**, alleen voor de bereidingen.
+_Laatst bijgewerkt: 12-12-2026. Vervangt het boek van 29-08-2026 (porties op 3.100 kcal), dat in `Archive/fitness-coach-2026-12/` staat._
 
-**Laatst bijgewerkt: 2026-08-29.**
+De porties staan **niet meer in dit bestand**. Elk menu (`Personal/fitness/menu/<week>.json`) draagt zijn eigen recepten met ingrediënten in gram, en `macros.py` rekent ze door. Dit bestand houdt bij wat er is geweest en wat hij ervan vond.
 
-## Wat er is veranderd t.o.v. het oude boek
+## Regels
 
-Het oude boek mikte op **3.800 kcal / 180 g eiwit / 530 g koolhydraten** met een rustdagvariant van 3.400. Dat was de football-stand: 3 trainingen plus een wedstrijd per week.
+- Elke dag 2.800 kcal, 180 g eiwit, 80 g vet, 340 g koolhydraten. Het script bewaakt dat.
+- Het avondeten is elke week nieuw. Herhalen mag alleen wat hij "herhalen" noemde.
+- Lunch: hooguit vier gerechten per week. Ontbijt en snacks blijven zoals ze zijn.
+- Hooguit 2 maaltijden met dezelfde eiwitbron, rund 3 als het twee gerechten zijn. Nooit dezelfde eiwitbron in lunch en diner van dezelfde dag. Kwark hooguit één keer per dag.
+- Di en do 5 tot 10 minuten klaar na de gym. Snack voor de gym om 15:30.
+- **Lust niet:** feta, walnoten, chiliflakes, chipotle, sambal, gember. Pesto zonder walnoot.
+- Gekookt vlees dat langer dan 3 dagen wacht gaat in de vriezer.
 
-Nu: **3.100 kcal / 175-180 g eiwit / ~380 g koolhydraten.**
+## Status per gerecht
 
-- **Eiwit blijft gelijk.** Het oude boek haalde 180 g en dat is nog steeds het doel.
-- **Alles wat eraf moet, gaat van de koolhydraten.** ~150 g koolhydraten per dag eruit, dat is ~600 kcal.
-- Vet blijft rond 85-95 g. Niet verder verlagen, dat is de ondergrens voor hormonen.
+Statuskolom: **nieuw** (nog niet gegeten), **herhalen**, **schrappen**, **geen feedback**.
 
-Praktisch betekent dat: **pasta en rijst van 200 g droog naar 130-140 g, zoete aardappel van 400-500 g naar 300-350 g, havermout van 120 g naar 90 g.** De eiwitbron blijft in alle gevallen precies zoals hij was.
+### Week 51 (14 tot 20 december 2026)
 
-## Vaste beperkingen
-- **Geen feta, geen walnoten, geen chili, geen sambal.** Blijft staan uit het oude boek.
-- Meeneemlunch, want kantoor Utrecht. Moet koud of uit de magnetron werken.
-- Zondag is prepdag, 2 tot 2,5 uur.
-
-## Timing (dit is nieuw, en het is belangrijker dan de macro's)
-
-De 6:23-trein betekent ~05:15 op. Om 8 uur slaap te halen moet hij om **21:15 slapen**. Een groot laat diner werkt daar tegenin, en slaap is op dit moment de bottleneck van het hele plan (6,14 u gemiddeld).
-
-Dus: **verschuif het gewicht van de dag naar voren.**
-- Ontbijt en lunch zijn de grote maaltijden.
-- Diner is normaal, niet de grootste maaltijd van de dag.
-- **Klaar met eten om 19:30.** WHOOP logt "Ate food close to bedtime" al bijna altijd nee, dat is winst die hij niet mag weggeven.
-
-### Gymdagen zijn twee verschillende soorten dagen
-
-| Dag | Sessie | Wat dat voor eten betekent |
-|---|---|---|
-| Di | Lower B (avond, na werk) | Extra feed op kantoor rond 17:00, dan trainen, dan diner |
-| Do | Upper A (avond, na werk) | Zelfde als dinsdag |
-| Za | Lower A (overdag) | Normale maaltijd 2 u ervoor, geen aparte pre-feed nodig |
-| Zo | Upper B + field day (overdag) | Grootste dag van de week. Niet te weinig eten. |
-| Ma/wo/vr | Rust | Zelfde eiwit, iets minder koolhydraten. Niet minder eten dan 2.800. |
-
-De pre-gym feed op di/do is het enige echt nieuwe onderdeel. Zonder die feed traint hij om 19:00 op een lunch van 12:30.
-
-## Het herhalingsprobleem
-
-Uit het oude boek geteld: **kippendij komt in 3 van de 6 hoofdgerechten voor, passata in 4, zoete aardappel in 2, en kwark 800 g per dag over twee snacks.** Dat is waarom hij het zat is.
-
-De drie assen om aan te draaien, in volgorde van effect:
-1. **Eiwitbron.** Kip -> zalm, witvis, kalkoen, rund, garnalen, eieren, cottage cheese.
-2. **Sausbasis.** Tomaat -> yoghurt/tahin, soja/gember, milde curry, pesto, romige mosterd.
-3. **Koolhydraatbasis.** Rijst/pasta -> aardappel, couscous, bulgur, noedels, zuurdesem, tortilla.
-
-Vuistregels voor een week, in de hoofdmaaltijden (lunch + diner, 14 stuks):
-- **Maximaal 2x dezelfde eiwitbron.** Kip telt als één bron, ook als het drie verschillende gerechten zijn.
-- **Maximaal 2x dezelfde sausbasis.** Tomaat is de valkuil: in het oude boek zat passata in 4 van de 6 hoofdgerechten.
-- **Maximaal 2 batchherhalingen van hetzelfde gerecht.** Zondag prep betekent dat een lunch twee dagen achter elkaar terugkomt, dat is prima. Drie dagen is te veel.
-- **Nooit dezelfde eiwitbron in de lunch en het diner van dezelfde dag.**
-
-## Ontbijt (roulerend)
-
-| # | Gerecht | Aangepaste portie | Eiwit |
+| Id | Gerecht | Soort | Status |
 |---|---|---|---|
-| O1 | Overnight oats met diepvriesfruit + cashews | havermout **90 g**, melk 300 ml, fruit 100 g, cashews **20 g**, honing 1 el | ~24 g |
-| O2 | Proteïne pannenkoeken met kwark + frambozen | eieren 4, havermout **60 g**, banaan 1, kwark 200 g, frambozen 150 g | ~52 g |
-| O3 | Scrambled eieren op zuurdesem met avocado + spinazie | eieren 5, zuurdesem **1,5 snee**, avocado **halve**, spinazie 100 g | ~44 g |
-| O4 | **Nieuw** - Griesmeelpap met kaneel, banaan en amandelen | griesmeel 70 g, volle melk 400 ml, banaan 1, amandelen 20 g, kaneel | ~26 g |
-| O5 | **Nieuw** - Turkse eieren: eieren op Griekse yoghurt met gesmolten boter en paprikapoeder, zuurdesem ernaast | eieren 4, Griekse yoghurt 200 g, boter 10 g, zuurdesem 1 snee | ~40 g |
+| D1 | Kabeljauw met kruidenkorst, zoete aardappel en sperziebonen | diner | nieuw |
+| D2 | Pasta pesto met kip, cherrytomaten en spinazie | diner | nieuw |
+| D3 | Garnalen met bulgur, courgette en citroen-yoghurt | diner | nieuw |
+| D4 | Kalkoen-satay met eiernoedels en groente | diner | nieuw |
+| D5 | Kip-burrito bowl met zwarte bonen, mais en yoghurt-limoensaus | diner | nieuw |
+| D6 | Rundvlees-roerbak met rijst en paksoi | diner | nieuw |
+| D7 | Shakshuka met kikkererwten, Griekse yoghurt en zuurdesem | diner | nieuw |
+| L1 | Aardappelsalade met warmgerookte zalm, doperwten en mosterd-dille | lunch | geen feedback (week 36) |
+| L2 | Pasta bolognese met parmezaan | lunch | geen feedback (week 36) |
+| L3 | Couscous met kalkoen, geroosterde groente en tahinsaus | lunch | geen feedback (week 36) |
+| L4 | Tonijn-wraps met avocado en komkommer | lunch | nieuw |
 
-O1 en O4 zijn eiwitarm. Zet er op die dagen een portie kwark of cottage cheese naast, of plan ze op een dag met een eiwitrijke lunch.
+Ontbijt en snacks (O1 tot O5, S1 tot S6) staan met porties in het menu van week 51.
 
-## Lunch (zondag in batch)
+### Eerder gegeten, porties niet herschaald
 
-| # | Gerecht | Aangepaste portie | Eiwit |
-|---|---|---|---|
-| L1 | Pasta bolognese met parmezaan | pasta **140 g** droog, rundergehakt 250 g, passata 200 ml, parmezaan 30 g | ~58 g |
-| L2 | Zoete aardappel bowl met gekruide kip + tzatziki | zoete aardappel **300 g**, kippendij 300 g, Griekse yoghurt 150 g | ~58 g |
-| L3 | Pasta met Italiaanse worstjes + paprika | pasta **140 g** droog, worstjes 250 g, paprika, passata 200 ml | ~52 g |
-| L4 | **Nieuw** - Couscous met kalkoenreepjes, geroosterde groente en tahinsaus | couscous **120 g** droog, kalkoenfilet 250 g, tahin 20 g, citroen | ~62 g |
-| L5 | **Nieuw** - Aardappelsalade met zalm, doperwten en romige mosterd-dille | krieltjes 350 g, warmgerookte zalm 200 g, Griekse yoghurt 100 g, mosterd, dille | ~50 g |
-| L6 | **Nieuw** - Rundvlees-noedels met broccoli, soja en gember | eiernoedels **120 g** droog, biefreepjes 250 g, broccoli 200 g, soja, gember, knoflook | ~58 g |
+Week 36 (31 augustus 2026), porties op 3.100 kcal. Geen feedback gekregen. Wil hij er een herhalen, dan herschaal ik hem naar 2.800 en reken ik hem na.
 
-## Diner (altijd anders dan de lunch van diezelfde dag)
+Kabeljauw met aardappel en romige prei · garnalen-eierrijst met erwtjes · milde kip tikka met basmati · biefstuk met geroosterde aardappel en sperziebonen · zoete aardappelpuree met gehaktballen · kip shawarma rijstbowl · pasta met Italiaanse worstjes (veel vet) · rundvlees-noedels met broccoli (stond met gember, dus alleen zonder).
 
-| # | Gerecht | Aangepaste portie | Eiwit |
-|---|---|---|---|
-| D1 | Kip shawarma rijstbowl met yoghurtsaus | rijst **140 g** droog, kippendij 300 g, groenten 200 g, yoghurt 150 g | ~60 g |
-| D2 | Zoete aardappelpuree met gehaktballen + tomatensaus | zoete aardappel **350 g**, rundergehakt 300 g, passata 400 ml, kaas 30 g | ~58 g |
-| D3 | Gekruide rijst met kip + paprikasaus | rijst **140 g** droog, kippendij 300 g, paprika, passata 150 ml | ~60 g |
-| D4 | **Nieuw** - Kabeljauw uit de oven met aardappel en romige prei | kabeljauw 300 g, aardappel 350 g, prei, room 50 ml, mosterd | ~58 g |
-| D5 | **Nieuw** - Milde kip tikka met basmati en komkommer-yoghurt | kippendij 300 g, rijst 140 g, tomatenpuree, garam masala, kurkuma, room 50 ml | ~60 g |
-| D6 | **Nieuw** - Biefstuk met geroosterde aardappel en groene bonen, kruidenboter | biefstuk 250 g, aardappel 350 g, sperziebonen 200 g, boter 15 g | ~56 g |
-| D7 | **Nieuw** - Garnalen-eierrijst met erwtjes en lente-ui | rijst 140 g droog, garnalen 250 g, eieren 2, erwtjes, soja | ~52 g |
+## De drie assen om te wisselen
 
-Tikka en curry: **mild houden**, kruiden op garam masala, kurkuma, komijn en paprikapoeder. Geen chili.
+Als hij het zat is, draai dan aan:
+1. **Eiwitbron.** Kip, kalkoen, rund, zalm, kabeljauw, garnalen, tonijn, ei en kikkererwten.
+2. **Sausbasis.** Tomaat, yoghurt met citroen, soja of ketjap, pesto, tahin, mosterd.
+3. **Koolhydraatbasis.** Rijst, pasta, aardappel, couscous, bulgur, noedels, zuurdesem, wrap.
 
-## Snacks
+## Zondag prep
 
-| # | Snack | Portie | Eiwit |
-|---|---|---|---|
-| S1 | Kwark + banaan + honing | kwark **400 g**, banaan 1, honing 1 el | ~34 g |
-| S2 | **Nieuw** - Cottage cheese met ananas en pompoenpitten | cottage cheese 300 g, ananas 100 g, pitten 15 g | ~34 g |
-| S3 | **Nieuw** - Rijstwafels met pindakaas en banaan | 3 wafels, pindakaas 30 g, banaan 1 | ~12 g |
-| S4 | **Nieuw** - Skyr met granola en blauwe bessen | skyr 300 g, granola 40 g, bessen 100 g | ~35 g |
-| S5 | Handje amandelen of cashews | 25 g | ~6 g |
-
-**Kwark maar 1x per dag.** In het oude boek zat 800 g kwark per dag over twee snacks, en dat is de grootste bron van de "ik eet steeds hetzelfde"-klacht. Wissel de tweede snack tussen S2, S3 en S4.
-
-De tweede kwark-voor-bed uit het oude boek (recept 11) is **vervallen**: die bestond omdat hij om 00:30 thuiskwam van football. Nu is eten na 19:30 juist ongewenst.
-
-## Zondag prep - aangepaste volgorde (2 tot 2,5 uur)
-
-**Fase 1 (0-30 min)** - oven op 200, alles wat lang duurt eerst
-- Zoete aardappel of krieltjes in blokjes, kruiden, bakplaat in de oven (25 min)
-- Rijst koken, grote batch
-- Eiwit van de week marineren (kip, kalkoen of wat er die week in staat)
-- Sausbasis van de week starten en laten sudderen
-
-**Fase 2 (30-60 min)** - terwijl oven en saus draaien
-- Tweede eiwitcomponent bakken (gehaktballen, worst, biefreepjes)
-- Gemarineerd eiwit bakken, laten rusten, snijden
-- Groenten voorbereiden
-- Saus proeven en bijkruiden
-
-**Fase 3 (60-90 min)** - verdelen
-- Lunch: 3 bakjes koelkast (ma/di/wo) + 2 zakjes vriezer (do/vr)
-- Diner-componenten: koelkast waar het kan, vriezer waar het moet
-- Koolhydraatbasis: 1 grote bak
-- Saus of dressing van de week: 1 bak, houdt 5 dagen
-
-**Fase 4 (90-120 min)** - de weekreview
-Weeg + InBody, geef de uitkomst door, en zeg wat er van vorige week wel en niet gegeten is. Daar komt het menu van de nieuwe week uit.
-
-**Elke avond, 2 minuten**
-- Overnight oats of ontbijt van morgen klaarzetten
-- Vriezerbakje naar de koelkast voor overmorgen
-- Tas klaar voor Utrecht: lunch, snack, en op di/do de pre-gym feed
+Staat per week in het menu. Het patroon: eerst wat lang duurt (aardappel, rijst, pasta, saus), dan het eiwit, dan verdelen. Alles wat na dag 3 gegeten wordt gaat in de vriezer en komt de avond ervoor in de koelkast.
