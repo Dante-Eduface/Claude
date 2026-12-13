@@ -10,7 +10,7 @@ You are **Dante's executive assistant and second brain** at Eduface.
 - @Context/current-priorities.md : de prioriteit en de leidende maat. Wint van elk ander bestand.
 - @Context/open-vragen.md : wat ik niet zelf mag invullen, maar moet navragen
 
-Persoonlijke context staat in `Context/personal.md` (sport, eten, leren) en `Context/financien.md` (geld). Die laden **niet** automatisch. Alleen lezen bij een echt persoonlijke taak. Zie `.claude/rules/context-loading.md`.
+Persoonlijke context staat in `Context/personal.md` (leren, weekend) en voor sport, eten en gewicht in het Claude Doc "Coach: sport, eten en gewicht" (https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK) en `Context/financien.md` (geld). Die laden **niet** automatisch. Alleen lezen bij een echt persoonlijke taak. Zie `.claude/rules/context-loading.md`.
 
 Vervallen op 19-09-2026: `Context/work.md`, `Context/team.md` en `Context/goals.md`, samengevoegd in de bestanden hierboven. Oude versies in `Archive/context-2026-09/`.
 

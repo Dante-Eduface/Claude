@@ -14,6 +14,8 @@ De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat 
 
 ## Open
 
+**Vragen over sport, eten en gewicht (F-nummers) staan sinds 13-12-2026 in het coach-doc**, onder Open vragen: https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK. Dante beantwoordt ze daar. De persoonlijke A- en P-vragen staan daar ook, en blijven hieronder staan tot ze beantwoord zijn.
+
 | # | Vraag | Waarom het uitmaakt | Sinds |
 |---|---|---|---|
 | A5 | **Wordt de leidende maat "geboekte eerste gesprekken per week", vijf stuks?** Uren deep work blijven dan het scorebord, de gesprekken worden de knop waar je op stuurt. | Uren zijn beinvloedbaar maar matig voorspellend: je kunt 28 uur aan het verkeerde werk besteden. Zie `Context/deep-work.md`. | 19-09-2026 |
@@ -25,13 +27,6 @@ De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat 
 | W5 | Na twee weken deep work: welk weektarget zetten we vast? | Het schema staat op 28 uur. De eerste twee weken zijn een nulmeting. | Vanaf 03-10-2026 |
 | P11 | Wordt de vaardigheid van dit jaar "een bericht schrijven waar iemand op reageert"? | Dat volgt uit A5: als de maat geboekte gesprekken is, is dat de vaardigheid die hem bepaalt. | 19-09-2026 |
 | G15 | De actuele standen van je potjes. Je levert hier een nieuw bestand voor. | `Context/financien.md` noemt bewust geen bedragen tot dat er is. | 19-09-2026 |
-| F1 | **Hoe meet je je vetpercentage nu?** InBody was "de laatste die er komt". Komt er een InBody terug, of schat je het uit gewicht plus tape (taille, borst), of is een rond getal genoeg? | Bepaalt wat een coach-skill kan doen met vetpercentage. Zonder meting is er niets om op te sturen. | 12-12-2026 |
-| F2 | **Dagelijks gewicht uploaden: hoe?** Een bestand, een foto van de weegschaal, een bericht in de chat? En wegen: elke ochtend nuchter? | Een vast moment en formaat maakt het weekgemiddelde bruikbaar. | 12-12-2026 |
-| F3 | **Eten bijhouden: nog nodig als je het weekmenu volgt?** Het menu haalt de macro's al op papier. Houd je dan alleen bij waar je ervan afwijkt, of niets? | Hoe meer je bijhoudt, hoe meer werk op een werkdag. Een dag gaat bij jou mis bij het eten. | 12-12-2026 |
-| F5 | **Welke Lower-sessie is dinsdag en welke zaterdag, en bestaat de field day op zondag nog?** `personal.md` zegt di Lower A en za Lower B, het oude schema zegt andersom. De calorieberekening ging uit van vier sessies per week. | De coach moet weten welke sessie hij geeft. Staat de field day er nog, dan klopt de 2.800 niet. | 12-12-2026 |
-| F6 | **Eet je op di en do na de gym liefst vóór een vaste tijd klaar?** In het menu van week 51 staat 20:00 (je sluit de dag om 20:00 af), dat is mijn aanname. En is 15:30 op kantoor een goed moment voor de snack voor de gym? | Het oude "klaar om 19:30" kwam uit WHOOP en slaap. Dat is vervallen. | 12-12-2026 |
-| F10 | **Hoe lang train je serieus, en wat is je taille nu (in cm, ter hoogte van je navel)?** Je gewicht heb ik (92,0 kg weekgemiddelde). Je taille was 79 cm bij de laatste tapemeting (september 2026). | Taille is de beste schatting van vet zonder InBody: is hij nog ~79, dan is er weinig vet bij gekomen. Trainingsduur bepaalt hoe snel je realistisch groeit. | 12-12-2026 |
-| F12 | **Blijven de twee gerechten (bolognese en kip-burrito bowl) een of meer weken staan, of wisselen ze elke week?** Staan ze, dan wissel ik alleen sauzen en toppings voor afwisseling. Feedback daarop: herhalen of schrappen. | Bepaalt of week 52 hetzelfde is of nieuw. | 12-12-2026 |
 | V1 | **Welke Azure-regio('s)?** De DPA zegt "Nederland + EU" en elders "gehost in Nederland". | Een instelling vraagt dit als eerste. Tot het bevestigd is zeggen we alleen "EU". | 02-10-2026 |
 | V3 | **`Platform/product.md` zegt "Studentdata gaat nooit naar externe AI-aanbieders".** Google Cloud OCR verwerkt wel studentdocumenten (in de EU, bevestigd). Blijft die zin staan, en telt OCR als "AI-aanbieder"? | Een instelling leest beide en ziet het verschil. | 02-10-2026 |
 | V7 | Wie is plaatsvervanger voor Jeroen bij een datalek, met 48 uur als termijn? | Eén contactpersoon is een risico op een gemiste termijn. | 02-10-2026 |
