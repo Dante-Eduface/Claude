@@ -5,9 +5,9 @@ description: Dante's coach voor krachttraining en eten. Maakt elke week een nieu
 
 # Fitness Coach
 
-## Bron: het coach-doc (13-12-2026)
+## Bron: het doc "Non negotiables" (13-12-2026)
 
-**Het Claude Doc "Coach: sport, eten en gewicht"** (https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK, artifact `24bf98b1-c482-4660-b5a4-08ffd4b52738`) is kort en bevat alleen wat vastligt: Doelen (van Dante), de keuze cut of bulk, het dagdoel (2.200 kcal, 190 g eiwit, klaar met eten om 20:00), waar wat staat en de open vragen. Het wint van dit bestand en van `Context/personal.md`.
+**Het Claude Doc "Non negotiables"** (https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK, artifact `24bf98b1-c482-4660-b5a4-08ffd4b52738`) is kort en bevat alleen wat vastligt: Doelen (van Dante), de keuze cut of bulk, het dagdoel (2.200 kcal, 190 g eiwit, klaar met eten om 20:00), waar wat staat en de open vragen. Het wint van dit bestand en van `Context/personal.md`.
 
 **Weekwerk staat niet in het doc** maar in de eigen chats van het project: Wegen (logboek, weekgemiddelde), Sporten (Strong-feedback; welke sessie hij deed staat in Strong), Koken (recepten, voorkeuren, lust niet), Boodschappen (Picnic-lijst, In huis), Food tracking (foto's van wat hij echt eet).
 
