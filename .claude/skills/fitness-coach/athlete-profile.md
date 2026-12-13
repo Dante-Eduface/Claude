@@ -1,5 +1,7 @@
 # Athlete Profile - Dante
 
+> **Gedeeltelijk achterhaald op 12-12-2026.** Wat nog geldt: schema per sessie, werkgewichten (Strong-export tot 15-08-2026), lichaamsmaten, de ochtendstretch. **Vervallen:** WHOOP-baselines en herstelregels (gestopt met WHOOP), de InBody-tabel (laatste meting augustus 2026), de zondag-upload van WHOOP en InBody, slaap als bottleneck, de trein van 6:23 en alles over football en 3.100 kcal. Of de zondag-field-day nog bestaat is open (F5 in `Context/open-vragen.md`). **Let op:** de weekindeling hieronder zet Lower B op dinsdag, `Context/personal.md` zet Lower A op dinsdag. Tot F5 beantwoord is wint `personal.md`.
+
 Source of truth for the `fitness-coach` skill. Keep this current: when something changes (schema, maxes, InBody, WHOOP trends, goals), edit this file. Nutrition lives in `nutrition-profile.md`, the aesthetic layer in `physique-goal.md`, the full session detail in `reference/volledig_schema.html`.
 
 **Last updated: 2026-08-29.** Big change this update: **football is over.** The old nickel/football program is archived in `Archive/fitness-coach-football-2026-08/`. Don't coach off it anymore.

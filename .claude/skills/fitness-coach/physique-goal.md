@@ -1,5 +1,6 @@
 # Physique Goal - Greek God V-Taper
 
+> **Let op, 12-12-2026:** de dieetnotitie onderaan noemt 3.100 kcal en 175 tot 180 g eiwit. Dat is 2.800 kcal en 180 g eiwit (`nutrition-profile.md`). De V-taper-prioriteiten en maten hieronder gelden nog.
 Aesthetic layer on top of the training program in `athlete-profile.md`. Goal: as athletic as possible with a **V-taper** = wide shoulders + wide upper back, tight waist. The inverted triangle. It does NOT replace the schema, it just tells you where to push.
 
 ## The one number that matters
