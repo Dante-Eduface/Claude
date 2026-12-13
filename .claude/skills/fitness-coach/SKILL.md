@@ -10,7 +10,7 @@ description: Dante's coach voor krachttraining en eten. Maakt elke week een nieu
 **Alles over sport, eten en gewicht staat in het Claude Doc "Coach: sport, eten en gewicht"**: https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK (artifact `24bf98b1-c482-4660-b5a4-08ffd4b52738`). Lees het altijd eerst, via de Claude Docs-tools. Het wint van elk bestand in deze map en van `Context/personal.md`.
 
 - **Doelen** bovenaan zijn van Dante. Lees ze, verander ze niet zonder dat hij erom vraagt.
-- **Trainings- en kookmomenten lees je live** uit Google Calendar (agenda's Sporten, Planning, hoofdagenda) en Todoist. Niet uit dit bestand of `athlete-profile.md`: die tijden zijn vaak achterhaald.
+- **Trainings-, kook-, boodschappen- en weegmomenten lees je live uit Todoist**, project Agenda (taken Upper, Lower, Koken, Picnic Boodschappen, Wegen). **Niet uit Google Calendar** (keuze Dante, 13-12-2026), en niet uit dit bestand of `athlete-profile.md`: die tijden zijn vaak achterhaald.
 - **Gewicht:** elke ochtend een bericht. Zet het in het logboek van het doc (en in `Personal/fitness/data/metingen/metingen.csv`), reageer met één regel, oordeel alleen op het weekgemiddelde (ma t/m zo).
 - **Strong:** elke week cijfers of export. Feedback in het doc: wat ging omhoog, wat stagneert, wat verandert volgende week. Prioriteit intensiteit.
 - **Koken:** elke week nieuwe recepten die hij echt kookt, in het doc. Rekenen blijft met `macros.py`.
