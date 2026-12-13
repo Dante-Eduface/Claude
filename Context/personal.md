@@ -17,12 +17,12 @@ _Laatst bijgewerkt: 13-12-2026 (sport, eten en gewicht verhuisd naar het coach-d
 
 ## Sport, eten en gewicht
 
-**Staat niet meer hier.** Sinds 13-12-2026 is de enige bron het Claude Doc **"Coach: sport, eten en gewicht"**: https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK (artifact `24bf98b1-c482-4660-b5a4-08ffd4b52738`, lezen en schrijven via de Claude Docs-tools). Daar staan de Doelen (Dante past die zelf aan), de keuze cut of lean bulk, het gewichtslogboek met weekgemiddelden, trainingsfeedback, het menu en de boodschappen van de week, wat hij wel en niet lust, en de open vragen over dit onderwerp.
+**Staat niet meer hier.** Sinds 13-12-2026 is de bron het korte Claude Doc **"Coach: sport, eten en gewicht"**: https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK (artifact `24bf98b1-c482-4660-b5a4-08ffd4b52738`). Daar staan alleen de Doelen, de keuze cut of bulk, het dagdoel en de open vragen. Weekwerk zit in de chats Wegen, Sporten, Koken, Boodschappen en Food tracking.
 
 - **Wanneer hij sport, kookt, boodschappen doet en weegt staat nergens vast.** Lees dat elke keer live uit zijn to-do's in Todoist, project Agenda (taken Upper, Lower, Koken, Picnic Boodschappen, Wegen onder 🔋). **Niet uit Google Calendar** (zijn eigen keuze, 13-12-2026). Hij verandert dat vaak, dus een vastgelegd schema is snel fout.
 - Boodschappen doet hij via Picnic, per afdeling gegroepeerd, minus de voorraad (Claude Sheet https://claude.ai/artifact/MXtQMXzELyQN64ucQYLzE2).
 - Wat in de repo blijft is ruwe data en gereedschap: `Personal/fitness/` (schema's, Strong-export, `metingen.csv`, `macros.py`, menu-json).
-- Wat hier vroeger stond (split, macro's, eetregels, InBody) staat in de git-geschiedenis van dit bestand.
+- Wat hier vroeger stond (split, macro's, eetregels; de InBody van augustus geldt sinds 13-12-2026 als onnauwkeurig) staat in de git-geschiedenis van dit bestand.
 
 ## Geld
 
@@ -34,6 +34,7 @@ Staat apart in **`Context/financien.md`**. Laadt ook niet automatisch.
 
 - Geen HBO of MBA, bewust niet. Wil kennis die hij direct kan toepassen. Eduface is zijn business school.
 - Boeken die bij zijn fase passen: *The Mom Test*, *$100M Offers* (Hormozi), *Zero to One* (Thiel).
+- **Schrijven** doet hij in de trein heen (ma en wo, staat in Todoist) in zijn handgeschreven boekje (13-12-2026).
 - Leest nu *Deep Work* (Newport). Wat daaruit in zijn werkweek terechtkomt staat in `Context/deep-work.md`.
 - **Welke vaardigheid hij het komende jaar ontwikkelt, volgt uit de leidende maat**, niet uit een aparte keuze. Zijn redenering: de skill die bij de lead metric hoort, dat is waar hij hard in moet worden. Staat nog open als P11.
 

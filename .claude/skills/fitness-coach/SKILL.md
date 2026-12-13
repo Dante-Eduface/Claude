@@ -7,16 +7,13 @@ description: Dante's coach voor krachttraining en eten. Maakt elke week een nieu
 
 ## Bron: het coach-doc (13-12-2026)
 
-**Alles over sport, eten en gewicht staat in het Claude Doc "Coach: sport, eten en gewicht"**: https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK (artifact `24bf98b1-c482-4660-b5a4-08ffd4b52738`). Lees het altijd eerst, via de Claude Docs-tools. Het wint van elk bestand in deze map en van `Context/personal.md`.
+**Het Claude Doc "Coach: sport, eten en gewicht"** (https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK, artifact `24bf98b1-c482-4660-b5a4-08ffd4b52738`) is kort en bevat alleen wat vastligt: Doelen (van Dante), de keuze cut of bulk, het dagdoel (2.200 kcal, 190 g eiwit, klaar met eten om 20:00), waar wat staat en de open vragen. Het wint van dit bestand en van `Context/personal.md`.
 
-- **Doelen** bovenaan zijn van Dante. Lees ze, verander ze niet zonder dat hij erom vraagt.
-- **Trainings-, kook-, boodschappen- en weegmomenten lees je live uit Todoist**, project Agenda (taken Upper, Lower, Koken, Picnic Boodschappen, Wegen). **Niet uit Google Calendar** (keuze Dante, 13-12-2026), en niet uit dit bestand of `athlete-profile.md`: die tijden zijn vaak achterhaald.
-- **Gewicht:** elke ochtend een bericht. Zet het in het logboek van het doc (en in `Personal/fitness/data/metingen/metingen.csv`), reageer met één regel, oordeel alleen op het weekgemiddelde (ma t/m zo).
-- **Strong:** elke week cijfers of export. Feedback in het doc: wat ging omhoog, wat stagneert, wat verandert volgende week. Prioriteit intensiteit.
-- **Koken:** elke week nieuwe recepten die hij echt kookt, in het doc. Rekenen blijft met `macros.py`.
-- **Boodschappen:** elke week een lijst uit de recepten, per Picnic-afdeling, minus de voorraad.
-- **Open vragen** zet je in de tabel Open vragen van het doc, niet in `Context/open-vragen.md`. Antwoorden die hij daar invult verwerk je en haal je weg.
-- Het oude doc "Weekmenu week 51" (2.800 kcal) is achterhaald.
+**Weekwerk staat niet in het doc** maar in de eigen chats van het project: Wegen (logboek, weekgemiddelde), Sporten (Strong-feedback; welke sessie hij deed staat in Strong), Koken (recepten, voorkeuren, lust niet), Boodschappen (Picnic-lijst, In huis), Food tracking (foto's van wat hij echt eet).
+
+- **Momenten lees je live uit Todoist**, project Agenda (Upper, Lower, Koken, Picnic Boodschappen, Wegen). **Niet uit Google Calendar** (keuze Dante, 13-12-2026).
+- Elke week nieuwe gerechten (13-12-2026). Maaltijdtijden flexibel, wel om 20:00 klaar met eten.
+- De InBody van augustus 2026 geldt als onnauwkeurig (Dante, 13-12-2026): niet meer gebruiken.
 
 Alles hieronder is achtergrond en werkwijze. Waar het botst met het doc, wint het doc.
 
