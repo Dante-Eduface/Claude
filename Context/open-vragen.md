@@ -79,7 +79,7 @@ Blijft staan zodat zichtbaar is wat er al gevraagd is. Alles hieronder is op 19-
 | Is 10.000 euro vermogen nog het doel? | Ja. | `Context/financien.md` |
 | Doe je de 55/35/10-verdeling echt? | Ja, met de hand op salarisdag. | `Context/financien.md` |
 | Heb je Trade Republic al? | Ja. | `Context/financien.md` |
-| Komt er nog een InBody? | Nee, nu niet en later niet. Geen metingen, geen gewichtdoel. | `Context/personal.md` |
+| Komt er nog een InBody? | Nee. Achterhaald op 12-12-2026: tracking (wegen, eten, vetpercentage) is weer gewenst. Geen gewichtdoel blijft. | coach-doc |
 | Mogen de calorieën omlaag? | Ja. Herrekend naar 2.800. | `Personal/fitness/calorieen.md` |
 | Gym ma/wo/vr/zo of di/do/za/zo? | Di, do, za, zo. De agenda klopt, het oude schema niet. | `Context/personal.md` |
 | Klopt het dat je di en do eerder stopt met werken voor de gym? | Ja, bewust. | `Context/personal.md` |
@@ -98,7 +98,7 @@ Blijft staan zodat zichtbaar is wat er al gevraagd is. Alles hieronder is op 19-
 | Zijn de weekendblokken al bezet? | Opgelost. Gym dashboard is eruit, week plannen en LinkedIn staan nu in blok 1. | `Context/deep-work.md` |
 | LinkedIn-post elke zondag, terwijl content geen prioriteit is? | Die is wel prioriteit. Het is een Eduface-taak en hoort bij het SHIFT-project. | `Context/current-priorities.md` |
 | Waar staat de productpagina? | Gebruik `Platform/product.md` voor productclaims. Dat is de bron. | `Context/eduface.md` |
-| Ga je wekelijks wegen? | Ja, een keer per week. | `Context/personal.md` |
+| Ga je wekelijks wegen? | Achterhaald: sinds 12-12-2026 dagelijks. | coach-doc |
 | Draag je nog een WHOOP? | Gestopt. Geen herstel- of slaapdata meer. | `Context/personal.md` |
 | Wat doe je in het pauze-uur? | Gecorrigeerd op 20-09-2026: helemaal leeg. Eten en lopen, geen scherm. Shallow werk gaat naar de middag, want dat is werktijd en geen pauze. | `Context/deep-work.md` |
 | "Hulp voor het huis" en de oude uitgaven? | Geschrapt. Kijk vooruit, niet naar het verleden. De situatie is anders. | geschrapt |

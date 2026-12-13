@@ -17,7 +17,7 @@ _Laatst bijgewerkt: 13-12-2026 (sport, eten en gewicht verhuisd naar het coach-d
 
 ## Sport, eten en gewicht
 
-**Staat niet meer hier.** Sinds 13-12-2026 is de bron het korte Claude Doc **"Coach: sport, eten en gewicht"**: https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK (artifact `24bf98b1-c482-4660-b5a4-08ffd4b52738`). Daar staan alleen de Doelen, de keuze cut of bulk, het dagdoel en de open vragen. Weekwerk zit in de chats Wegen, Sporten, Koken, Boodschappen en Food tracking.
+**Staat niet meer hier.** Sinds 13-12-2026 is de bron het korte Claude Doc **"Coach: sport, eten en gewicht"**: https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK (artifact `24bf98b1-c482-4660-b5a4-08ffd4b52738`). Daar staan alleen de Doelen, de keuze cut of bulk, het dagdoel, **wat alle chats over hem aannemen** (hij toetst dat wekelijks) en de open vragen. Staat hier of elders in de repo iets over sport, eten, wegen of tracking dat het doc tegenspreekt, dan wint het doc. Weekwerk zit in de chats Wegen, Sporten, Koken, Boodschappen en Food tracking.
 
 - **Wanneer hij sport, kookt, boodschappen doet en weegt staat nergens vast.** Lees dat elke keer live uit zijn to-do's in Todoist, project Agenda (taken Upper, Lower, Koken, Picnic Boodschappen, Wegen onder 🔋). **Niet uit Google Calendar** (zijn eigen keuze, 13-12-2026). Hij verandert dat vaak, dus een vastgelegd schema is snel fout.
 - Boodschappen doet hij via Picnic, per afdeling gegroepeerd, minus de voorraad (Claude Sheet https://claude.ai/artifact/MXtQMXzELyQN64ucQYLzE2).
