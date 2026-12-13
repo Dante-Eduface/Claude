@@ -1,6 +1,6 @@
 # Open vragen
 
-_Aangelegd 19-09-2026, bijgewerkt 02-10-2026._
+_Aangelegd 19-09-2026, bijgewerkt 13-12-2026._
 
 De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat is een vraag die ik **niet zelf mag invullen**.
 
@@ -33,6 +33,8 @@ De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat 
 | V10 | **Risicoprofiel onder de AI Act, per gebruik.** Voorstel: formatieve feedback zonder scores = laag (onderbouwing onder art. 6 lid 3 vastleggen), summatief scoren = hoog (bijlage III, leerresultaten beoordelen). Bevestig je dat, en wat is de situatie bij de RBS? | Een instelling vraagt het letterlijk (RBS-vragenlijst). "Geen scores" alleen is geen vrijbrief, bijlage III noemt ook leerresultaten die het leerproces sturen. | 02-10-2026 |
 | V11 | Werkt alles in de browser zonder lokale installatie, kunnen functies per instelling aan en uit, wat moet een instelling technisch inrichten (LMS-koppeling, SSO, accountbeheer), en kunnen studenten zelf verwijderen? | Staat geel in `GTM/Knowledge/privacy-vragenlijsten/antwoorden-privacy-it-vragen-2026-10-02.docx`. | 02-10-2026 |
 | V12 | Continuïteit van het bedrijf zelf (financiering, team, exit- of escrowregeling) en het aantal getekende verwerkersovereenkomsten met Nederlandse instellingen. | Zelfde vragenlijst, vraag 9 en 12. | 02-10-2026 |
+| P12 | **Wat bedoel je met "lean worden"?** Vet kwijt met de kcal omlaag, of lean bulk (spier erbij, vet niet)? En is er nu wel een gewichtdoel? | Bepaalt of de 2.800 kcal blijft staan. In `Context/personal.md` staat nog "geen gewichtdoel, gewoon groter worden". | 13-12-2026 |
+| P13 | **Hoe komt je ochtendgewicht bij mij?** Elke ochtend in de chat, in Apple Notes dat ik wekelijks lees, of anders? En vervangt dit de weging op zaterdag? | Een dagweging schommelt een à twee kilo, ik kijk alleen naar het weekgemiddelde. De invoer moet zo licht zijn dat je het volhoudt. | 13-12-2026 |
 
 ## Later, geen vraag maar een richting
 
@@ -43,7 +45,7 @@ Dante wil op termijn **losse vensters** voor een paar onderdelen van zijn leven,
 - koken
 - gym, apart van fitness
 
-Zijn eigen woorden op 19-09-2026: *"ik wil wel langzaam tot dat punt komen, ik denk dat we nu heel erg aan het optimaliseren zijn."* Dus niet nu beginnen. Wel oppakken zodra hij erover begint, en dan één onderdeel tegelijk.
+Zijn eigen woorden op 19-09-2026: *"ik wil wel langzaam tot dat punt komen, ik denk dat we nu heel erg aan het optimaliseren zijn."* Dus niet nu beginnen. Wel oppakken zodra hij erover begint, en dan één onderdeel tegelijk. **Begonnen op 13-12-2026:** hij wil een persoonlijke plek met sporten (wekelijkse feedback op Strong), koken, boodschappen en dagelijks wegen.
 
 Onduidelijk is nog wat het verschil is tussen "fitness" en "gym" in zijn hoofd. Vragen zodra dit aan de beurt is, niet nu.
 

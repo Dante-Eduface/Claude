@@ -4,7 +4,7 @@
 >
 > **Niets invullen wat je kunt navragen.** Alles wat open is staat in `Context/open-vragen.md`.
 
-_Laatst bijgewerkt: 20-09-2026, na twee rondes antwoorden van Dante zelf._
+_Laatst bijgewerkt: 13-12-2026. Eerder: 20-09-2026, na twee rondes antwoorden van Dante zelf._
 
 ## Basis
 
@@ -56,6 +56,8 @@ Consistent en wat hem betreft niet onderhandelbaar. Dat di en do om 17:00 begint
 **Laatste InBody, augustus 2026, en de laatste die er komt:** 89,4 kg, 10,2% vet, 46,8 kg spiermassa, BMR 2.104 kcal.
 
 **Wel: één keer per week op de weegschaal.** Zaterdagochtend, nuchter. Niet om het getal maar om de richting: gaat het harder dan een halve kilo per maand omhoog, dan 200 kcal eraf; beweegt het in twee maanden niet, dan 200 erbij. Dat is het enige signaal waarmee de 2.800 bijgesteld kan worden.
+
+**OPEN (13-12-2026):** Dante wil elke ochtend wegen en noemt als doel "lean worden". Dat spreekt hierboven tegen (geen metingen, geen gewichtdoel, één weging per week). Nog niet doorgevoerd, want wat "lean" betekent (vet kwijt of lean bulk) en hoe het dagelijkse getal bij mij komt ligt niet vast. Zie P12 en P13 in `Context/open-vragen.md`.
 
 **Let op:** eten is ook zijn eerste faalpunt op een werkdag. Zijn eigen woorden: *"een dag gaat vooral mis als ik ongezond begin te eten."* Dat maakt dit geen los gezondheidsonderwerp maar een werkonderwerp.
 
