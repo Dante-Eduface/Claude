@@ -1,6 +1,6 @@
 # Open vragen
 
-_Aangelegd 19-09-2026, bijgewerkt 13-12-2026 (A6 t/m A9 en P11 beantwoord, F-vragen naar het coach-doc)._
+_Aangelegd 19-09-2026, bijgewerkt 13-12-2026 (A6 t/m A9 en P11 beantwoord, F-vragen naar het doc "Non negotiables")._
 
 De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat is een vraag die ik **niet zelf mag invullen**.
 
@@ -14,7 +14,7 @@ De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat 
 
 ## Open
 
-**Vragen over sport, eten en gewicht (F-nummers) staan sinds 13-12-2026 in het coach-doc**, onder Open vragen: https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK. Dante beantwoordt ze daar.
+**Vragen over sport, eten en gewicht (F-nummers) staan sinds 13-12-2026 in het doc "Non negotiables"**, onder Open vragen: https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK. Dante beantwoordt ze daar.
 
 | # | Vraag | Waarom het uitmaakt | Sinds |
 |---|---|---|---|
