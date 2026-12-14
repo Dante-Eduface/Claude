@@ -1,6 +1,6 @@
 # Open vragen
 
-_Aangelegd 19-09-2026, bijgewerkt 13-12-2026 (A6 t/m A9 en P11 beantwoord, F-vragen naar het coach-doc)._
+_Aangelegd 19-09-2026, bijgewerkt 14-12-2026 (W6 t/m W8 erbij voor de minimale dealwaarde)._
 
 De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat is een vraag die ik **niet zelf mag invullen**.
 
@@ -21,6 +21,9 @@ De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat 
 | A5 | **Wordt de leidende maat "geboekte eerste gesprekken per week", vijf stuks?** Uren deep work blijven dan het scorebord, de gesprekken worden de knop waar je op stuurt. | Uren zijn beinvloedbaar maar matig voorspellend: je kunt 28 uur aan het verkeerde werk besteden. Zie `Context/deep-work.md`. | 19-09-2026 |
 | W4 | Wanneer komt de NPS-meting op Enterprise er? | Tot die er is staat het doel in `current-priorities.md` als niet stuurbaar. Dante weet het nog niet. | 19-09-2026 |
 | W5 | Na twee weken deep work: welk weektarget zetten we vast? | Het schema staat op 28 uur. De eerste twee weken zijn een nulmeting. | Vanaf 03-10-2026 |
+| W6 | **Wat kost Eduface per nagekeken opdracht?** Azure-compute plus Google OCR, gedeeld door het aantal verwerkte opdrachten. Menno of Samuel kan dit uit de factuur en de logs halen. | Bepaalt de variabele marge per student en dus of 3 per student per maand genoeg overhoudt. Zie de berekening van 14-12-2026. | 14-12-2026 |
+| W7 | Hoeveel opdrachten levert een gemiddelde student per jaar in bij een klant? | Kosten per student = opdrachten per student x kosten per opdracht. Zonder dit getal is de marge niet uit te rekenen. | 14-12-2026 |
+| W8 | Hoeveel uur kost een enterprise-deal ons van eerste gesprek tot go-live (sales, privacy en DPA, LMS-koppeling, onboarding), en tegen welk uurtarief rekenen we dat? | Dit is de vaste kost per deal en bepaalt de ondergrens van de ARR. Het uurtarief is een keuze van Dante of Jeroen, geen feit dat ik kan opzoeken. | 14-12-2026 |
 | G15 | De actuele standen van je potjes. Je levert hier een nieuw bestand voor. | `Context/financien.md` noemt bewust geen bedragen tot dat er is. | 19-09-2026 |
 | V1 | **Welke Azure-regio('s)?** De DPA zegt "Nederland + EU" en elders "gehost in Nederland". | Een instelling vraagt dit als eerste. Tot het bevestigd is zeggen we alleen "EU". | 02-10-2026 |
 | V3 | **`Platform/product.md` zegt "Studentdata gaat nooit naar externe AI-aanbieders".** Google Cloud OCR verwerkt wel studentdocumenten (in de EU, bevestigd). Blijft die zin staan, en telt OCR als "AI-aanbieder"? | Een instelling leest beide en ziet het verschil. | 02-10-2026 |
