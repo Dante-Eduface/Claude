@@ -1,6 +1,6 @@
 # Eduface
 
-_Laatst bijgewerkt: 2026-10-02._
+_Laatst bijgewerkt: 2026-12-11._
 
 Het bedrijf waar Dante werkt. Juridisch heet het **Blockbook B.V.**, daar komt zijn salaris ook vandaan. Naar buiten is alles Eduface. Dit bestand is alleen het minimum dat elke sessie nodig heeft: wat we verkopen, aan wie, en wie er werkt. Alles wat dieper gaat staat in een eigen bestand, zie **Waar de details staan**.
 
@@ -56,5 +56,5 @@ Niet elke sessie lezen, wel altijd naar verwijzen in plaats van uit het hoofd be
 
 - **Privacy, IT-veiligheid, DPA/DPIA:** skill `privacy-it` (`.claude/skills/privacy-it/`). De kennis staat in `platform-privacykennis.md` in die map. Niet uit het hoofd beweren waar data staat of hoe lang die bewaard blijft.
 - **Prijs:** `GTM/Pricing/prijsmodel-psu-26-27.md`. 3 per student per maand in de valuta van de markt, drempel 300 lerenden. Nooit een prijs uit het hoofd noemen, altijd dit bestand lezen.
-- **Salesproces en gates:** `GTM/Knowledge/sales-handbook-v1.md`, `GTM/Knowledge/meddpicc-states-and-gates.md`.
+- **Salesproces en gates:** `GTM/Knowledge/sales-handbook-v1.md`, `GTM/Knowledge/meddpicc-states-and-gates.md`. De boekkennis zelf (MEDDICC, Andy Whyte): `GTM/Knowledge/meddicc-boek/README.md`.
 - **Pipeline en dealstand:** Close, niet een bestand hier.

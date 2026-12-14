@@ -62,6 +62,7 @@ De eerste laag bestaat uit mappen. Volledige kaart plus naamregels: `Context/kaa
 | `Archive/` | afgerond en vervangen |
 
 - Elke projectmap heeft een `README.md`: wat is dit, welke fase, volgende stap, wat leest hieruit.
+- **MEDDICC-boek (Andy Whyte):** samenvattingen per hoofdstuk in `GTM/Knowledge/meddicc-boek/`. Begin bij de `README.md` (snelzoeker met alle opsommingen en hun aantal). Vragen over MEDDICC, kwalificatie of het toepassen op een deal: eerst daar lezen, niet uit het hoofd.
 - `sales-coach` is het levende CRM plus coachingsapp. Alles rond gespreksvoorbereiding, debriefs en dealdiagnose loopt via de skill `/sales-coach`, niet ad hoc.
 
 ## Feedback
