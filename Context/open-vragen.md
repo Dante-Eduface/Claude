@@ -1,6 +1,6 @@
 # Open vragen
 
-_Aangelegd 19-09-2026, bijgewerkt 13-12-2026 (A6 t/m A9 en P11 beantwoord, F-vragen naar het coach-doc)._
+_Aangelegd 19-09-2026, bijgewerkt 14-12-2026 (L1 t/m L4 erbij, Spaans niet langer geparkeerd). Daarvoor 13-12-2026 (A6 t/m A9 en P11 beantwoord, F-vragen naar het coach-doc)._
 
 De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat is een vraag die ik **niet zelf mag invullen**.
 
@@ -30,6 +30,10 @@ De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat 
 | V10 | **Risicoprofiel onder de AI Act, per gebruik.** Voorstel: formatieve feedback zonder scores = laag (onderbouwing onder art. 6 lid 3 vastleggen), summatief scoren = hoog (bijlage III, leerresultaten beoordelen). Bevestig je dat, en wat is de situatie bij de RBS? | Een instelling vraagt het letterlijk (RBS-vragenlijst). "Geen scores" alleen is geen vrijbrief, bijlage III noemt ook leerresultaten die het leerproces sturen. | 02-10-2026 |
 | V11 | Werkt alles in de browser zonder lokale installatie, kunnen functies per instelling aan en uit, wat moet een instelling technisch inrichten (LMS-koppeling, SSO, accountbeheer), en kunnen studenten zelf verwijderen? | Staat geel in `GTM/Knowledge/privacy-vragenlijsten/antwoorden-privacy-it-vragen-2026-10-02.docx`. | 02-10-2026 |
 | V12 | Continuïteit van het bedrijf zelf (financiering, team, exit- of escrowregeling) en het aantal getekende verwerkersovereenkomsten met Nederlandse instellingen. | Zelfde vragenlijst, vraag 9 en 12. | 02-10-2026 |
+| L1 | **Spaans: wat is je niveau nu, wat wil je ermee kunnen, en welk platform of welke tutor is het?** | Bepaalt of de 30 minuten gesprek of structuur moeten zijn, en welk plan erbij past. | 14-12-2026 |
+| L2 | **Bachata: welke studio, welke dag, wat kost het?** | Weekdagavonden botsen met de warm call van 19:00 en het afsluitmoment van 20:00. | 14-12-2026 |
+| L3 | **Video editen: waarvoor (LinkedIn, Eduface, privé), en wat heb je al aan gereedschap?** | Bepaalt of de camera van 600 nodig is of dat je telefoon voor nu genoeg is. | 14-12-2026 |
+| L4 | **Fotoshoot: wat kost het, en wanneer wil je hem hebben?** | Zonder bedrag is het spaartempo niet te rekenen. | 14-12-2026 |
 
 ## Later, geen vraag maar een richting
 
@@ -67,7 +71,7 @@ Blijft staan zodat zichtbaar is wat er al gevraagd is. Alles hieronder is op 19-
 | Het salarismoment van september, pad naar CRO? | Weg. Wil er niet over nadenken of praten. Niet opnieuw opbrengen. | geschrapt |
 | Heb je een startup-idee? Route naar oprichter? | Nee en niet relevant. Focus is Eduface. | `Context/personal.md` |
 | Content, wanneer en in welke vorm? | Geen prioriteit. | `Context/personal.md` |
-| Spaans? | Geen prioriteit. | `Context/personal.md` |
+| Spaans? | Geen prioriteit. Achterhaald 14-12-2026: hij pakt het zelf op, zie L1. | `Context/personal.md` |
 | Blijft het bij 4x gym? | Ja, di, do, za, zo. Geen competitieve sport erbij. | `Context/personal.md` |
 | Is Blockbook B.V. de loonentiteit van Eduface? | Ja, dat is de juridische naam. | `Context/eduface.md` |
 | Is 2.118 netto, en wat is bruto? | Wat op de rekening komt is netto. Nu ongeveer 2.000 per maand. | `Context/financien.md` |

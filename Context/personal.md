@@ -4,7 +4,7 @@
 >
 > **Niets invullen wat je kunt navragen.** Alles wat open is staat in `Context/open-vragen.md`.
 
-_Laatst bijgewerkt: 13-12-2026 (sport, eten en gewicht verhuisd naar het coach-doc). Daarvoor 12-12-2026 (tracking van eten, gewicht en vetpercentage weer gewenst; voorraadsysteem gewenst; fysiekdoel lean esthetisch). Daarvoor 20-09-2026, na twee rondes antwoorden van Dante zelf._
+_Laatst bijgewerkt: 14-12-2026 (Spaans, bachata, video editen en een fotoshoot erbij). Daarvoor 13-12-2026 (sport, eten en gewicht verhuisd naar het coach-doc). Daarvoor 12-12-2026 (tracking van eten, gewicht en vetpercentage weer gewenst; voorraadsysteem gewenst; fysiekdoel lean esthetisch). Daarvoor 20-09-2026, na twee rondes antwoorden van Dante zelf._
 
 ## Basis
 
@@ -38,6 +38,15 @@ Staat apart in **`Context/financien.md`**. Laadt ook niet automatisch.
 - Leest nu *Deep Work* (Newport). Wat daaruit in zijn werkweek terechtkomt staat in `Context/deep-work.md`.
 - **Welke vaardigheid hij het komende jaar ontwikkelt, volgt uit de leidende maat**, niet uit een aparte keuze. Zijn redenering: de skill die bij de lead metric hoort, dat is waar hij hard in moet worden. Staat nog open als P11.
 
+## Wat hij erbij oppakt (14-12-2026)
+
+Privé, geen werkprioriteit, en het mag de deep-work-blokken niet raken.
+
+- **Spaans.** 100 euro per maand, elke dag 30 minuten praten met een native speaker. Niveau, doel en platform zijn OPEN (L1).
+- **Bachata-les.** Studio, dag en prijs OPEN (L2).
+- **Video editen.** Doel en gereedschap OPEN (L3).
+- **Fotoshoot voor profielfoto's (dating)** en **een camera van 600 euro.** Prijs shoot OPEN (L4). Bedragen staan in `Context/financien.md`.
+
 ## Het weekend
 
 Twee thema's, allebei met dezelfde twee deep-work-blokken erin (06:00 tot 08:00 en 09:00 tot 11:00):
@@ -51,7 +60,7 @@ Boodschappen blijven bewust op zaterdag, een dag voor het koken. Zie `Context/de
 
 Op 19-09-2026 door hemzelf geparkeerd. Niet voorstellen, niet inplannen, niet naar vragen tot hij er zelf over begint:
 
-- **Spaans.**
+- ~~Spaans~~ is sinds 14-12-2026 weer actief, zie hierboven.
 - Een eigen startup, een route naar oprichter, en elk exitscenario voor Eduface.
 - Een salarisgesprek of een pad naar CRO. Hij wil er niet over nadenken of praten. Niet opnieuw opbrengen.
 

@@ -4,7 +4,7 @@
 >
 > **Kijk vooruit, niet achteruit.** Dante op 19-09-2026: *"ik wil dat je niet zo bezig bent met het verleden, de situatie is heel anders."* De historische uitgavenanalyse uit de afschriften is daarom hier niet overgenomen. Gebruik dit bestand voor waar hij naartoe gaat, niet voor wat hij vorig jaar uitgaf.
 
-_Laatst bijgewerkt: 20-09-2026. Bron: Dante zelf, plus zijn geldplan-app._
+_Laatst bijgewerkt: 14-12-2026 (Spaans, camera en fotoshoot erbij). Daarvoor 20-09-2026. Bron: Dante zelf, plus zijn geldplan-app._
 
 ## Wat er binnenkomt
 
@@ -46,6 +46,10 @@ Die verdeling voert hij echt uit, het is geen voornemen.
 | Schuld aan zijn vader | 950 | Terugbetalen zodra het salaris binnen is. Was voor het boeken van Curaçao. |
 | Uit huis | 7.500 | Streefdatum 01-08-2027, naar Utrecht of Rotterdam |
 | Vermogen | 10.000 | Binnen 12 maanden. Nog steeds het doel. |
+| Spaans | 100 per maand | Terugkerend, vanaf 14-12-2026. Startdatum OPEN. |
+| Camera | 600 | Nog te sparen, geen datum. Eigen potje OPEN. |
+| Fotoshoot (profielfoto's) | OPEN | Prijs en datum niet bekend (L4). |
+| Bachata-les | OPEN | Prijs niet bekend (L2). |
 
 ## Het ritme
 

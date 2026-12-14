@@ -1,6 +1,6 @@
 # Wat er nu eerst moet
 
-_Laatst bijgewerkt: 2026-09-20. Dit bestand wint van elk ander contextbestand. Verandert de focus, dan verandert dit bestand, niet een zin ergens anders._
+_Laatst bijgewerkt: 2026-12-14. Dit bestand wint van elk ander contextbestand. Verandert de focus, dan verandert dit bestand, niet een zin ergens anders._
 
 ## De prioriteit
 
@@ -60,6 +60,6 @@ Stond hier tot 19-09-2026. Niet omdat het slechte ideeën zijn, maar omdat alles
 - De Framer-site herbouwen.
 - De Jisc/CHEST-pilotdoelen uit Q2.
 - Het webinar met De Haagse Hogeschool, dat was 23 juni.
-- **Spaans.** Expliciet geen prioriteit (19-09-2026).
+- ~~Spaans.~~ Per 14-12-2026 uit deze lijst: Dante pakt het privé op. Geen werkprioriteit, het raakt de 20 processen per maand niet. Zie `Context/personal.md`.
 
 De oude versie staat in `Archive/context-2026-09/`. Komt er iets van terug, dan komt het hier terug met een datum erbij, niet als stille toevoeging.
