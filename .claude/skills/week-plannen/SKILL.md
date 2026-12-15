@@ -34,6 +34,14 @@ Wat ik wel doe: doorvragen, het naast zijn eigen prioriteit leggen, en wegschrij
 - *Welke hiervan vraagt echt denkwerk?* Die horen in een deep-work-blok, de rest in de middag.
 - *Wat laat je deze week bewust liggen?* Als daar niets op komt, is de lijst nog niet af.
 
+**3b. Deal review van vrijdag kiezen** (toegevoegd 15-12-2026 op verzoek van Dante). Vrijdag 15:00 staat de terugkerende taak "Deal review": één deal diep. Kies samen welke, met deze regel:
+1. Alleen deals vanaf Scoping (Discovery heeft nog te weinig om in te duiken).
+2. Eerst de deal die binnenkort een gate moet halen, zoals een EB-meeting of een handtekening.
+3. Dan de deal met de meeste rode vakken in de scoring/checklist.
+4. Gelijkspel: hoogste dealwaarde.
+
+Zet de dealnaam in de titel van die week, bijvoorbeeld "Deal review: UMCG". Fases en exit gates: `GTM/Knowledge/eduface-salesfases.md`.
+
 **4. Wegschrijven in Todoist.** Pas als hij akkoord is.
 
 **5. Eén zin als afsluiting:** wat is deze week het ene ding. Niet drie dingen.
