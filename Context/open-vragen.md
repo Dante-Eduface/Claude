@@ -1,6 +1,6 @@
 # Open vragen
 
-_Aangelegd 19-09-2026, bijgewerkt 13-12-2026 (A6 t/m A9 en P11 beantwoord, F-vragen naar het coach-doc)._
+_Aangelegd 19-09-2026, bijgewerkt 16-12-2026 (A10 erbij), daarvoor 13-12-2026 (A6 t/m A9 en P11 beantwoord, F-vragen naar het coach-doc)._
 
 De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat is een vraag die ik **niet zelf mag invullen**.
 
@@ -18,6 +18,7 @@ De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat 
 
 | # | Vraag | Waarom het uitmaakt | Sinds |
 |---|---|---|---|
+| A10 | **Wat is je nieuwe hoofddoel bij Eduface?** "Elke maand 20 salesprocessen starten" geldt sinds 16-12-2026 niet meer. | `current-priorities.md` en het doc "Eduface: de waarheid" staan tot dan op OPEN. | 16-12-2026 |
 | A5 | **Wordt de leidende maat "geboekte eerste gesprekken per week", vijf stuks?** Uren deep work blijven dan het scorebord, de gesprekken worden de knop waar je op stuurt. | Uren zijn beinvloedbaar maar matig voorspellend: je kunt 28 uur aan het verkeerde werk besteden. Zie `Context/deep-work.md`. | 19-09-2026 |
 | W4 | Wanneer komt de NPS-meting op Enterprise er? | Tot die er is staat het doel in `current-priorities.md` als niet stuurbaar. Dante weet het nog niet. | 19-09-2026 |
 | W5 | Na twee weken deep work: welk weektarget zetten we vast? | Het schema staat op 28 uur. De eerste twee weken zijn een nulmeting. | Vanaf 03-10-2026 |

@@ -2,6 +2,8 @@
 
 Aangeleverd door Dante op 2026-07-23. Dit is de bron voor elke claim over ons eigen product, in outreach, mails, content en decks. **Staat het hier niet, dan beweer je het niet.**
 
+**Sinds 16-12-2026 wint het Claude Doc "Eduface: de waarheid" (https://claude.ai/artifact/PFSqqCoGCi36XajVrYBWz3) van dit bestand.** Dante werkt dat doc wekelijks bij.
+
 ## De vier modules
 
 _Herzien door Dante op 2026-09-08. "AI Feedback" bestaat niet als losse module, dat is de Paper Grader. Academic Integrity is erbij gekomen. Paper Grader en Exam Grader zijn live, de twee mondelinge producten staan in beta._

@@ -1,6 +1,8 @@
 # Eduface
 
-_Laatst bijgewerkt: 2026-10-02._
+_Laatst bijgewerkt: 2026-12-16._
+
+**Bron van waarheid sinds 16-12-2026: het Claude Doc "Eduface: de waarheid" (https://claude.ai/artifact/PFSqqCoGCi36XajVrYBWz3).** Dit bestand is een samenvatting; bij verschil wint het doc.
 
 Het bedrijf waar Dante werkt. Juridisch heet het **Blockbook B.V.**, daar komt zijn salaris ook vandaan. Naar buiten is alles Eduface. Dit bestand is alleen het minimum dat elke sessie nodig heeft: wat we verkopen, aan wie, en wie er werkt. Alles wat dieper gaat staat in een eigen bestand, zie **Waar de details staan**.
 

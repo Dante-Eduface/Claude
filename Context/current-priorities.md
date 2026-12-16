@@ -1,14 +1,12 @@
 # Wat er nu eerst moet
 
-_Laatst bijgewerkt: 2026-09-20. Dit bestand wint van elk ander contextbestand. Verandert de focus, dan verandert dit bestand, niet een zin ergens anders._
+_Laatst bijgewerkt: 2026-12-16. Dit bestand wint van elk ander contextbestand. Verandert de focus, dan verandert dit bestand, niet een zin ergens anders._
 
 ## De prioriteit
 
-**Elke maand 20 salesprocessen starten.** Consistent, maand na maand. Gemiddelde dealwaarde 50.000 euro. Geen einddatum, dit is de staande prioriteit voor het hele jaar.
+**OPEN (16-12-2026).** Het doel "elke maand 20 salesprocessen starten" geldt niet meer, zei Dante op 16-12-2026. Wat ervoor in de plaats komt is nog niet vastgelegd, zie A10 in `Context/open-vragen.md`. Niet zelf invullen.
 
-Enkelvoud, en dat is het punt. Dante op 19-09-2026: *"bepaal gewoon één prioriteit, daar focus ik mij het hele jaar op, ik doe geen ander werk."* De redenering staat in `Platform/Onderzoek/focus-these-hormozi.md`. Komt er iets langs dat hier niet aan bijdraagt, dan is het antwoord nee, ook als het een goed idee is.
-
-**Hoe we de stand bijhouden:** vragen aan Dante. Hij telt zelf hoeveel processen er deze maand gestart zijn. Niet uit Close proberen af te leiden, dat heeft hij op 19-09-2026 expliciet zo gekozen.
+Het principe blijft: één prioriteit, het hele jaar (`Platform/Onderzoek/focus-these-hormozi.md`). De stand van Eduface-doelen staat in het Claude Doc "Eduface: de waarheid" (https://claude.ai/artifact/PFSqqCoGCi36XajVrYBWz3).
 
 ## Het tweede doel, nog niet stuurbaar
 
@@ -37,7 +35,7 @@ Hoe je de blokken intens maakt staat in `Context/deep-work.md`.
 
 **De eerste twee weken zijn een nulmeting**, geen target. Daarna wordt het één getal (W5).
 
-**Voorstel voor de echte stuurmaat: geboekte eerste gesprekken per week, vijf stuks.** Uren deep work zijn goed beinvloedbaar maar matig voorspellend, je kunt 28 uur aan het verkeerde werk besteden. Vijf gesprekken per week is twintig per maand, dus dezelfde taal als het doel. De uren blijven het scorebord, de gesprekken worden de knop. Nog te bevestigen door Dante.
+**Voorstel voor de echte stuurmaat: geboekte eerste gesprekken per week, vijf stuks.** Uren deep work zijn goed beinvloedbaar maar matig voorspellend, je kunt 28 uur aan het verkeerde werk besteden. Vijf gesprekken per week is twintig per maand (dit hing aan het vervallen doel van 20 processen per maand, opnieuw toetsen zodra het nieuwe doel er is). De uren blijven het scorebord, de gesprekken worden de knop. Nog te bevestigen door Dante.
 
 Scorebord: blokken in de agenda "Planning", bij het 20:00-blok een ✓ of ✗, zaterdag 06:00 bij "Week plannen" de week optellen.
 
