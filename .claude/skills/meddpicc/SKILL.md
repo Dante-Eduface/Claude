@@ -7,6 +7,14 @@ description: The SCORING and coaching skill (not the visual one). Coach the user
 
 ## Companion reference
 
+**`GTM/Knowledge/meddpicc-discovery-boek.md`** is de bron voor discovery en
+call-voorbereiding uit het boek (p.66-81 en Metrics verdiept p.114-122):
+onderzoek in vijf lagen, de Deal Sheet, open vragen en TED, de 7 Big Questions,
+tweezijdige discovery (rook en vuur), sterk afsluiten, Metrics per fase en richting
+inkoop, en de checklist voor elke call. Lees het als het bewijs voor een score nog
+opgehaald moet worden, of als Dante een gesprek voorbereidt. Vervangt sinds
+16-12-2026 het Claude Doc "MEDDICC-kennisbank".
+
 ## Bronnen: wat telt als bewijs
 
 **Close CRM is leidend.** Haal notities, gesprekstranscripties, e-mails en activiteit
