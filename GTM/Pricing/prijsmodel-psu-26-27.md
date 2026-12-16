@@ -1,5 +1,7 @@
 # Prijsmodel: per student per maand (vanaf 16-09-2026)
 
+**Kosten en minimumprijs per beoordeling (woordstaffel, Exam Grader) staan sinds 16-12-2026 in het Claude Doc "Eduface: de waarheid" (https://claude.ai/artifact/PFSqqCoGCi36XajVrYBWz3), sectie Prijs. Bij verschil wint het doc.**
+
 Besluit Dante, 16-09-2026. Vervangt `prijsmodel-nl-opleiding-26-27.md` (staffel A-E plus toolfee), dat is verplaatst naar `Archive/`.
 
 ## Het model
