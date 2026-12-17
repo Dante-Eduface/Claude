@@ -1,6 +1,6 @@
 # Prijsmodel: per student per maand (vanaf 16-09-2026)
 
-**Kosten en minimumprijs per beoordeling (woordstaffel, Exam Grader) staan sinds 16-12-2026 in het Claude Doc "Eduface: de waarheid" (https://claude.ai/artifact/PFSqqCoGCi36XajVrYBWz3), sectie Prijs. Bij verschil wint het doc.**
+**Sinds 17-12-2026 staat alles over prijs in het tabblad Prijs van het Claude Doc "Eduface: de waarheid" (https://claude.ai/artifact/PFSqqCoGCi36XajVrYBWz3): de begrippen (klantprijs, gebruikskosten, toolfee, AI-capaciteit, urenkosten, softwareurenkosten, implementatieprijs, trainingskosten, marge), alle bedragen in euro, dollar en pond zonder wisselkoers, implementatie per LMS en hoe we factureren. Bij verschil wint het doc.**
 
 Besluit Dante, 16-09-2026. Vervangt `prijsmodel-nl-opleiding-26-27.md` (staffel A-E plus toolfee), dat is verplaatst naar `Archive/`.
 
@@ -14,11 +14,7 @@ Gerekend over **12 maanden**, dus 36 per student per jaar.
 
 ## De drempel
 
-**Minimaal 300 lerenden per jaar.** Daaronder gaat een opleider niet de outreach in.
-
-Bij 300 studenten is dat 10.800 per jaar, ongeveer waar de oude staffel A op uitkwam. De drempel is dus niet strenger geworden, alleen uitgedrukt in iets dat je kunt opzoeken.
-
-Waarom in lerenden en niet in geld: 300 lerenden is in elke markt hetzelfde getal. De oude geldvloer moest per markt omgerekend worden (NL 10.000 euro, UK 8.500 pond), en dan zijn de markten niet meer naast elkaar te leggen.
+**Vervallen op 17-12-2026** (Dante): de drempel van minimaal 300 lerenden is niet meer relevant. Wat telt is de sweet spot van 15.000 tot 40.000 studenten, zie Kerngetallen in het Claude Doc "Eduface: de waarheid".
 
 ## Wat hiermee verdwenen is
 

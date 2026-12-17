@@ -1,6 +1,6 @@
 # Wat er nu eerst moet
 
-_Laatst bijgewerkt: 2026-12-16. Dit bestand wint van elk ander contextbestand. Verandert de focus, dan verandert dit bestand, niet een zin ergens anders._
+_Laatst bijgewerkt: 2026-12-17. Dit bestand wint van elk ander contextbestand. Verandert de focus, dan verandert dit bestand, niet een zin ergens anders._
 
 ## De prioriteit
 
@@ -43,11 +43,7 @@ Scorebord: blokken in de agenda "Planning", bij het 20:00-blok een ✓ of ✗, z
 
 Het bedrijfsdoel waar de prioriteit aan hangt. Niet Dantes persoonlijke target, wel waar zijn werk op uitkomt.
 
-- 1 deal van meer dan 40.000 euro
-- 2 deals van minimaal 10.000 euro
-- 1 deal in het buitenland
-
-Te halen vóór het einde van 2027.
+**350k ARR** vóór het einde van 2027 (Dante, 17-12-2026). Vervangt het oude doel van een deal boven 40.000, twee van minimaal 10.000 en een in het buitenland.
 
 ## Wat er bewust af is
 
