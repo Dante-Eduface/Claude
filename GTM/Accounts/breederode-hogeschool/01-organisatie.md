@@ -1,6 +1,6 @@
 # Breederode Hogeschool — de organisatie
 
-_Bijgewerkt 09-09-2026._
+_Bijgewerkt 17-12-2026._
 
 ## In het kort
 - Particuliere hogeschool voor **zorg en welzijn**, opleidt werkende professionals in deeltijd, naast hun baan.
@@ -40,6 +40,7 @@ Rotterdam (Posthumalaan 120, hoofd), Amersfoort (Softwareweg 5), Amstelveen (NTC
 
 ## Systemen
 - LMS: **Fronter / itslearning** (breederode-fronter.itslearning.com). Bevestigd in beide NVAO-rapporten en in onze discovery. Ze hebben **LTI**, dus onze integratie zou soepel moeten gaan.
+- **itslearning Nederland** (leverancier, kantoor Boreelplein 40, 7411 EH Deventer), algemeen nummer **085-0067840** (toegevoegd 17-12-2026 op verzoek van Dante, bron een privacypagina van een Deense school, niet bevestigd op itslearning.com). Mail: info.nl@itslearning.com.
 - Literatuur via **EBSCO**.
 - Toewijzing van wie welke toets nakijkt gebeurt **handmatig in Excel**, omdat een docent niet zijn eigen cursisten mag nakijken.
 - Website: WordPress, geen nieuws- of blogsectie. Ze publiceren niets inhoudelijks. Geen enkel publiek AI-signaal, in geen van beide NVAO-rapporten komt AI voor.
