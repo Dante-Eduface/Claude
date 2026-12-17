@@ -12,7 +12,7 @@ _Herzien door Dante op 2026-09-08. "AI Feedback" bestaat niet als losse module, 
 Draft-by-draft guidance en beoordelen in een. Eduface leest elke inzending, markeert specifieke passages, en stelt criterium-specifieke opmerkingen op die zijn gegrond in de rubric. Daarnaast volledige rubric-scoring met een uitlegbare cijferopbouw per criterium, plus annotaties in de tekst zelf. **Elke opmerking wordt door de docent bekeken en goedgekeurd voordat de student iets ziet.**
 
 ### AI Exam Grader
-Nakijken van open en gesloten antwoorden op schaal. De AI scoort elk antwoord per criterium tegen het correctiemodel, markeert waar hij onzeker is, en legt elke beslissing terug bij de docent. Inclusief teruggeven van het cijfer aan het gradebook van het LMS/VLE zodra het is goedgekeurd.
+Nakijken van open antwoorden op schaal, alleen open vragen (Dante, 17-12-2026). De AI scoort elk antwoord per criterium tegen het correctiemodel, markeert waar hij onzeker is, en legt elke beslissing terug bij de docent. Inclusief teruggeven van het cijfer aan het gradebook van het LMS/VLE zodra het is goedgekeurd.
 
 ### De zes vakmodellen
 _Toegevoegd door Dante op 2026-09-15._
@@ -69,10 +69,10 @@ Eduface voldoet aan de AI Act (Dante, 2026-09-08).
 
 ## Bewijs dat je mag noemen
 
-- **Betaalde klanten (gebruiken het model, mag je zo noemen):** Hogeschool Rotterdam, De Haagse Hogeschool, Tilburg University, Radboud Universiteit.
+- **Betaalde klanten (gebruiken het model, mag je zo noemen):** Hogeschool Rotterdam, Tilburg University, Radboud Universiteit.
 - **Waar het draait, wees precies:** bij Hogeschool Rotterdam draait Eduface bij de **lerarenopleiding**. Claim nooit dat het bij een andere opleiding van die klant draait dan waar het echt draait. Zegt "daar" of een programmanaam per ongeluk deployment op de verkeerde plek, dan is dat een verzonnen productclaim (Irma-geval, 2026-07-24).
 - **Bouwden mee aan het model:** Universiteit Leiden, Radboud Universiteit.
-- **TIO Business School en ICM Opleidingen mogen NOOIT genoemd worden** (Dante, 02-09-2026). Dit draait de herziening van 21-08-2026 terug, die ze juist wel toestond bij particuliere opleiders. Geldt overal: mail, LinkedIn, belscript, deck. Er is dus geen aparte klantenlijst meer voor particuliere opleiders; overal gelden Hogeschool Rotterdam, De Haagse Hogeschool en Tilburg University.
+- **TIO Business School en De Haagse Hogeschool mogen NOOIT genoemd worden** (TIO sinds 02-09-2026, De Haagse Hogeschool sinds 17-12-2026). ICM is van de lijst af (17-12-2026). Geldt overal: mail, LinkedIn, belscript, deck. Overal gelden Hogeschool Rotterdam, Tilburg University en Radboud Universiteit.
 
 ### Accuraatheid van het cijfervoorstel
 

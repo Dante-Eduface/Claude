@@ -58,7 +58,7 @@ Onderwijstak boven bedrijfsvoeringstak. College van bestuur en bestuurder bovena
 nl-NL. Aanhef "Hi [voornaam]", nooit "Hoi" of "Beste". Openen met "ik las" of "je schreef", nooit "wat me opviel". Gewone spreektaal, geen vaktermen die de prospect zelf niet gebruikt. Productnaam als er ruimte is: "Nederlandse onderwijskundige AI-model". Elk bericht eindigt op een open vraag (hoe/wat/wie/hoeveel), nooit "klopt dat?" of "herkenbaar?". Regels in `.claude/skills/linkedin-outreach/SKILL.md`.
 
 ## Klantnamen
-Toegestaan als bewijs: Radboud Universiteit, Universiteit Leiden, Tilburg University, De Haagse Hogeschool, Hogeschool Rotterdam. Bij particuliere opleiders ook TIO en ICM (ICM sinds 21-08-2026). Kies de instelling waar de prospect zelf studeerde of dichtbij zit, daarom noteert agent 3 opleiding en woonplaats.
+Toegestaan als bewijs: Radboud Universiteit, Universiteit Leiden, Tilburg University, Hogeschool Rotterdam. Nooit TIO Business School of De Haagse Hogeschool (17-12-2026). Kies de instelling waar de prospect zelf studeerde of dichtbij zit, daarom noteert agent 3 opleiding en woonplaats. Bron van waarheid: Klanten en bewijs in het Claude Doc "Eduface: de waarheid".
 
 ## Kanaal
 LinkedIn-connectieverzoek (max 300 tekens, met de vraag erin) plus opvolgmail (~110 woorden, één haakje, gesloten CTA) zodra het verzoek geaccepteerd is, plus reminder als reply. Agent 4 levert per persoon `connectieverzoek`, `opvolgmail_onderwerp`, `opvolgmail` en `reminder`. Lemlist-campagne "Shift NL - invite, mail, reminder, call" (`cam_qpkMQ2axpN7wt7HZt`), ga op de ID af, niet op de naam. Geen LinkedIn-verzoek bovenop een lopende cold call.

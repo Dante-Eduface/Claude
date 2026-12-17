@@ -1,6 +1,6 @@
 # Eduface
 
-_Laatst bijgewerkt: 2026-12-16._
+_Laatst bijgewerkt: 2026-12-17._
 
 **Bron van waarheid sinds 16-12-2026: het Claude Doc "Eduface: de waarheid" (https://claude.ai/artifact/PFSqqCoGCi36XajVrYBWz3).** Dit bestand is een samenvatting; bij verschil wint het doc.
 
@@ -11,7 +11,7 @@ Het bedrijf waar Dante werkt. Juridisch heet het **Blockbook B.V.**, daar komt z
 Een onderwijskundig AI-platform voor beoordelen en feedback in het hoger onderwijs. Vier modules, twee live en twee in beta:
 
 - **AI Paper Grader** (live). Feedback per concept tijdens het schrijven plus volledige rubric-scoring met uitlegbare cijferopbouw. Zes vakmodellen (Law, Economics, Social Sciences, STEM, Humanities, Health Sciences), dus geen generiek model op elk vak.
-- **AI Exam Grader** (live). Open en gesloten antwoorden nakijken op schaal, cijfer terug naar het gradebook van het LMS.
+- **AI Exam Grader** (live). Alleen open antwoorden nakijken op schaal (17-12-2026), cijfer terug naar het gradebook van het LMS.
 - **Academic Integrity** (beta). De student verantwoordt zich mondeling over zijn eigen paper.
 - **Oral Examination** (beta). Mondelinge afname met realtime transcriptie en beoordeling.
 
@@ -28,7 +28,7 @@ Noem je een cijfer of een klantervaring, zeg er altijd bij welke van de twee je 
 
 ## Aan wie we verkopen
 
-Universiteiten en hogescholen, én particuliere onderwijsinstellingen. Markten: Nederland, Verenigd Koninkrijk, Verenigde Staten.
+Sinds 17-12-2026: vooral **private onderwijsinstellingen**, in alle markten. Universiteiten en hogescholen zijn niet meer de hoofdmarkt. Sweet spot 15.000 tot 40.000 studenten. Markten zijn niet afgebakend: campagnes gaan wereldwijd, actief in Europa, Zuid-Amerika en Noord-Amerika. De actuele waarden staan in Kerngetallen in het doc, de marktprofielen in het tabblad Marktprofielen.
 
 ## Wie er werkt
 
@@ -57,6 +57,6 @@ Niet elke sessie lezen, wel altijd naar verwijzen in plaats van uit het hoofd be
 - **Product, wat je wel en niet mag claimen:** `Platform/product.md`. Bevestigd door Dante op 19-09-2026 als dé bron voor elke productclaim. Staat het daar niet, dan beweer je het niet.
 
 - **Privacy, IT-veiligheid, DPA/DPIA:** skill `privacy-it` (`.claude/skills/privacy-it/`). De kennis staat in `platform-privacykennis.md` in die map. Niet uit het hoofd beweren waar data staat of hoe lang die bewaard blijft.
-- **Prijs:** `GTM/Pricing/prijsmodel-psu-26-27.md`. 3 per student per maand in de valuta van de markt, drempel 300 lerenden. Nooit een prijs uit het hoofd noemen, altijd dit bestand lezen.
+- **Prijs:** het tabblad Prijs in het Claude Doc "Eduface: de waarheid" (sinds 17-12-2026), daarna `GTM/Pricing/prijsmodel-psu-26-27.md`. 3 per student per maand in de valuta van de markt, de drempel van 300 lerenden is vervallen (17-12-2026). Nooit een prijs uit het hoofd noemen, altijd dit bestand lezen.
 - **Salesproces en gates:** `GTM/Knowledge/sales-handbook-v1.md`, `GTM/Knowledge/meddpicc-states-and-gates.md`.
 - **Pipeline en dealstand:** Close, niet een bestand hier.
