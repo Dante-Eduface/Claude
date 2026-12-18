@@ -4,7 +4,7 @@
 >
 > **Niets invullen wat je kunt navragen.** Alles wat open is staat in `Context/open-vragen.md`.
 
-_Laatst bijgewerkt: 13-12-2026 (sport, eten en gewicht verhuisd naar het coach-doc). Daarvoor 12-12-2026 (tracking van eten, gewicht en vetpercentage weer gewenst; voorraadsysteem gewenst; fysiekdoel lean esthetisch). Daarvoor 20-09-2026, na twee rondes antwoorden van Dante zelf._
+_Laatst bijgewerkt: 18-12-2026 (77-dagenprogramma toegevoegd onder Leren). Daarvoor 13-12-2026 (sport, eten en gewicht verhuisd naar het coach-doc). Daarvoor 12-12-2026 (tracking van eten, gewicht en vetpercentage weer gewenst; voorraadsysteem gewenst; fysiekdoel lean esthetisch). Daarvoor 20-09-2026, na twee rondes antwoorden van Dante zelf._
 
 ## Basis
 
@@ -35,6 +35,7 @@ Staat apart in **`Context/financien.md`**. Laadt ook niet automatisch.
 - Geen HBO of MBA, bewust niet. Wil kennis die hij direct kan toepassen. Eduface is zijn business school.
 - Boeken die bij zijn fase passen: *The Mom Test*, *$100M Offers* (Hormozi), *Zero to One* (Thiel).
 - **Schrijven** doet hij in de trein heen (ma en wo, staat in Todoist) in zijn handgeschreven boekje (13-12-2026).
+- **Volgt een 77-dagenprogramma** (van wie of wat: OPEN, zie P12). Nam het eerst niet serieus, werkt er sinds 18-12-2026 elke dag aan om alle onderdelen af te maken. Het visiedocument uit het programma is af (18-12-2026). Hij houdt zichzelf hierop aan, het is geen taak voor mij.
 - Leest nu *Deep Work* (Newport). Wat daaruit in zijn werkweek terechtkomt staat in `Context/deep-work.md`.
 - **Welke vaardigheid hij het komende jaar ontwikkelt, volgt uit de leidende maat**, niet uit een aparte keuze. Zijn redenering: de skill die bij de lead metric hoort, dat is waar hij hard in moet worden. Staat nog open als P11.
 
