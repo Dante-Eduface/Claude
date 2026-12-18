@@ -158,6 +158,10 @@ Het oude `MEDDPICC SSO.xlsx` in Drive (van Jeroen) en `MEDDPICC_Sales_Grid.xlsx`
 gebruiken nog het oude format met wegingen. Niet meer in schrijven; lees ze hooguit
 als historie.
 
+## Checklist meekoppelen
+
+Na het scoren: vink de MEDDICC-checklist af uit de grid. Elke checklistregel heeft een "vanaf score" in `GTM/Knowledge/meddpicc-checklist-koppeling.md`. Score op of boven die drempel = punt afgevinkt; punten zonder drempel vraag je na. Toon daarna alleen wat tot en met de boekfase nog open staat. Voorbeeld als Claude Sheet: Academica (tabs Academica, Checklist, Ontbreekt).
+
 ## What good use of this skill looks like
 
 A good session ends with the user able to say, without looking at the grid,
