@@ -77,9 +77,12 @@ Salaris oktober 2.146,82 binnen op 28-10. De zorgpremie voor november (129,45) i
 - **Zorgpotje: 129 eruit op 21-10 om de NS-rekening van 167,60 te betalen.** Dat was het plan, en het werkte. Maar hij is nooit teruggestort, en de novemberpremie ging op 30-10 alsnog goed omdat het salaris twee dagen eerder binnenkwam. Dat was timing, geen buffer. Het potje staat nu op 0,30.
 - **Curaçao: 160 eruit tussen 18 en 27 oktober**, in zes stukjes met omschrijvingen als boodschappen, ei, friet voor de fam, eerste Picnic-bestelling en broek laten maken. Dat is precies het patroon van augustus en september: het potje wordt de boodschappenpot zodra de rekening krap staat.
 
-### 19-12-2026: zorgtoeslag 2027 te laag geschat
+### 19-12-2026: inkomen en zorgtoeslag 2027 (uit loonstroken)
 
-Voorschotbeschikking 2027: 1.689 zorgtoeslag op een geschat toetsingsinkomen van **12.100**. Dat klopt niet: hij verdient sinds juni ~2.147 netto per maand, bruto naar schatting 32.000 tot 37.000 per jaar. Bij dat inkomen is de toeslag een stuk lager, dus wie dit laat staan betaalt na 2027 grofweg 700 tot 1.200 terug. Geadviseerd: inkomen in Mijn toeslagen aanpassen naar zijn echte bruto jaarloon, en 2026 ook controleren. OPEN: zijn bruto jaarloon (G27).
+- **Fiscaal loon 2026: 21.612** (loonstrook december, cumulatief). Bruto en netto liggen dicht bij elkaar door de arbeidskorting: 2.244,90 bruto werd 2.146,82 netto.
+- Sinds juni **32 uur (80%)**, salaris 2.078,61 plus 166,29 vakantiegeld per maand. Jan t/m mei 20 uur, 1.000 bruto. Contract bepaalde tijd.
+- **Verwacht 2027: ~26.900** (12 x 2.244,90), zonder loonsverhoging.
+- Toeslagen schat 12.100. Te laag, maar de toeslag blijft gelijk: tot ~30.500 krijg je in 2027 de maximale zorgtoeslag (1.680 per jaar). Geen terugbetaling te verwachten. Wel het inkomen aanpassen naar ~27.000 zodat het klopt. Boven ~30.500 gaat de toeslag pas omlaag.
 
 ### 19-12-2026: nieuwe potjes en lasten
 

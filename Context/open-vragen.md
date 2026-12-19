@@ -25,7 +25,6 @@ De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat 
 | W5 | Na twee weken deep work: welk weektarget zetten we vast? | Het schema staat op 28 uur. De eerste twee weken zijn een nulmeting. | Vanaf 03-10-2026 |
 | P11 | Wordt de vaardigheid van dit jaar "een bericht schrijven waar iemand op reageert"? | Dat volgt uit A5: als de maat geboekte gesprekken is, is dat de vaardigheid die hem bepaalt. | 19-09-2026 |
 | G26 | **Waar gaat het contante geld heen?** Drie gelijke opnames in november, samen 180. | 18 procent van zijn leefgeld zonder omschrijving, want een opname heeft er geen. Bekend is dat 60 euro de kapper is, maar drie keer knippen in een maand is onwaarschijnlijk. Zonder antwoord blijft dit een blinde vlek in elke analyse. | 30-11-2026 |
-| G27 | **Wat is je bruto jaarloon?** Staat op je loonstrook of jaaropgaaf. | Toeslagen rekent 2027 met 12.100, dat is veel te laag. Met het echte bedrag weet je hoeveel zorgtoeslag je echt krijgt en voorkom je een terugbetaling. | 19-12-2026 |
 | G17 | **Waar is rekening 142509299 (Zorgverzekering) voor?** Het parkeren van de zorgtoeslag tot de premie afgeschreven wordt, of een buffer voor een heel jaar premie? | De premie van 129,45 wordt nu rechtstreeks van je betaalrekening geïncasseerd, dus het potje bouwt niets op. Bij parkeren is het doel ongeveer één maandpremie, niet de 1.548 die er nu staat. | 20-09-2026 |
 
 ## Later, geen vraag maar een richting
@@ -81,6 +80,7 @@ Blijft staan zodat zichtbaar is wat er al gevraagd is. Alles hieronder is op 19-
 | G24, is de Dominicaanse Republiek een losse reis of een uitstapje. | Een uitstapje tijdens Curaçao, van 11 tot 14 februari. De 1.700 moet die drie dagen dus ook dragen. | `Context/financien.md` |
 | G22, zit het verblijf op Curaçao in de 1.700. | Nee, hij slaapt bij familie. De 1.700 is puur zakgeld, dus 81 euro per dag over 21 dagen. Ruim. | `Context/financien.md` |
 | G25, wat kost de overnachting in de Dominicaanse Republiek. | 100 euro voor het huis (19-12-2026). Komt uit de 1.700 van het Curaçao-potje. | `Context/financien.md` |
+| G27, wat is je bruto jaarloon. | Fiscaal loon 2026: 21.612. Verwacht 2027: ~26.900 (uit de loonstroken, 19-12-2026). | `Context/financien.md` |
 | G26, waar gaat het contante geld heen. | Naar de kapper en de kleermaker. Persoonlijke diensten die geen pin aannemen, ongeveer 60 euro per keer. Geen onverklaarde post. | `Context/financien.md` |
 | G21, wanneer kom je terug van Curaçao. | 16 februari 2027. De reis duurt dus drie weken, van 26 januari tot 16 februari. | `Context/financien.md` |
 | G20, klopte de dubbele zorgpremie van 28 en 30 september. | Ja. Het polissaldo staat op nul, dus het waren twee verschillende maanden en er valt niets terug te vragen. | `Context/financien.md` |
