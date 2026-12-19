@@ -22,7 +22,7 @@ Dante logt in seconden wat hij eet. Ik schat, log via het script, en zeg waar hi
 | `Personal/fitness/food/calorie-log.xlsx` | Sheets Log, Daily Summary, Settings. **Nooit met de hand bewerken**, alles via het script. |
 | `Personal/fitness/food/food-database.md` | Bekende maaltijden met vaste waarden. Altijd eerst hier kijken. |
 | `Personal/fitness/food/calorie-report.html` | Dagrapport (kcal-ring, macro's, maaltijden, 7 dagen). Wordt na elke wijziging herbouwd, niet in git. |
-| Artifact "Calorie report" | https://claude.ai/artifact/Qviyjt5ZCTHGvqDiPNHpR2 (slug `c1c27aa0-acf5-45d3-8eac-ba4430760bdd`). Zelfde pagina, voor telefoon en Mac. Net als het Geldplan. |
+| Artifact "Dashboard" | https://claude.ai/artifact/Qviyjt5ZCTHGvqDiPNHpR2 (slug `c1c27aa0-acf5-45d3-8eac-ba4430760bdd`). Zelfde pagina, voor telefoon en Mac. Net als het Geldplan. |
 | `.claude/skills/calorie-tracker/scripts/tracker.py` | Het enige dat de xlsx leest of schrijft (`report_html.py` bouwt het rapport). |
 
 Script draaien vanuit de repo-root: `python3 .claude/skills/calorie-tracker/scripts/tracker.py <commando>`. Vereist `openpyxl` (`pip3 install openpyxl`). Tijdzone Europe/Amsterdam.

@@ -180,7 +180,7 @@ def build(path, s, log, today, now, totals, goal_met, as_date, extra=None):
     ringc = "#e5534b" if (mode == "cut" and kcal > g) else "#4f7df3"
     stamp = f"{DAGLANG[today.weekday()]} {today.day} {MAAND[today.month - 1]} {today.year} · {now:%H:%M}"
     html = f"""<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Calorie report</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard</title>
 <meta name="claude:search" content="Persoonlijk dagrapport met gewicht, training, geld en wat er gegeten is: calorieën tegen een dagdoel, eiwit, koolhydraten en vet, de maaltijden van vandaag en de inname van de laatste zeven dagen. Donker dashboard met een voortgangsring, macrokaarten en een staafgrafiek. Ook wel calorie tracker, macro dashboard of eetlog.">
 <style>
 *{{box-sizing:border-box;margin:0;min-width:0}}:root{{color-scheme:dark}}body{{background:#0e1116;color:#e8ebf0;font:15px/1.4 Inter,-apple-system,system-ui,sans-serif;padding:32px}}
@@ -211,7 +211,7 @@ background:conic-gradient({ringc} {ring:.1f}%,#262c36 0)}}.ring div{{width:144px
 .goal span{{position:absolute;right:0;top:-18px;font-size:11px;color:#9aa3b2}}
 @media(max-width:800px){{.grid,.low{{grid-template-columns:1fr}}.hero{{flex-direction:column}}.macs{{grid-template-columns:1fr}}}}
 </style></head><body><div class="wrap">
-<header><h1>Dagrapport</h1><span class="mute">{stamp}</span></header>
+<header><h1>Dashboard</h1><span class="mute">{stamp}</span></header>
 <div class="grid">
  <div class="card hero"><div class="ring"><div>{pct:.0%}</div></div><div>
   <div class="big">{_n(kcal)}</div><div class="mute">van {_n(g)} kcal {word} ({mode})</div>
