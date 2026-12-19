@@ -20,7 +20,8 @@ def _hm(s):
     return int(h) + int(m) / 60
 
 
-def build(path, s, log, today, now, totals, goal_met, as_date):
+def build(path, s, log, today, now, totals, goal_met, as_date, extra=None):
+    extra = extra or {}
     g, pg, mode = s["Daily calorie goal"], s["Protein goal (g)"], s["Mode"]
     t, day = totals(log, today)
     kcal, prot, carb, fat = t["Calories"], t["Protein (g)"], t["Carbs (g)"], t["Fat (g)"]
@@ -99,12 +100,88 @@ def build(path, s, log, today, now, totals, goal_met, as_date):
     if not rows:
         rows = '<div class="mute">Nog niets gelogd vandaag.</div>'
 
+    # gewicht
+    wts = sorted(((as_date(r["Date"]), float(r["Weight (kg)"])) for r in extra.get("weight", [])
+                  if r.get("Weight (kg)") not in (None, "")), key=lambda x: x[0])
+    def wk_avg(monday):
+        v = [kg for d, kg in wts if monday <= d <= monday + timedelta(days=6)]
+        return (sum(v) / len(v), len(v)) if v else (None, 0)
+    mon = today - timedelta(days=today.weekday())
+    cur, ncur = wk_avg(mon)
+    prev, nprev = wk_avg(mon - timedelta(days=7))
+    last = wts[-1] if wts else None
+    def fmt(x):
+        return f"{x:.1f}".replace(".", ",")
+    if last:
+        wtoday = (f'<div class="big2">{fmt(last[1])} kg</div><div class="mute">'
+                  + ("vandaag gewogen" if last[0] == today else f"laatste weging {last[0].day}-{last[0].month}")
+                  + "</div>")
+    else:
+        wtoday = '<div class="big2">nog geen</div><div class="mute">weging</div>'
+    def fmt(x):
+        return f"{x:.1f}".replace(".", ",")
+    wstats = (f'<div><b>{fmt(cur) if cur else "-"}</b><span class="mute">gem. deze week ({ncur}x)</span></div>'
+              f'<div><b>{fmt(prev) if prev else "-"}</b><span class="mute">gem. vorige week</span></div>')
+    if cur and prev:
+        dlt = cur - prev
+        wstats += f'<div><b>{"+" if dlt > 0 else ""}{fmt(dlt)}</b><span class="mute">kg verschil</span></div>'
+    span = [today - timedelta(days=i) for i in range(13, -1, -1)]
+    wmap = dict(wts)
+    vals = [wmap[d] for d in span if d in wmap]
+    lo, hi = (min(vals) - 0.5, max(vals) + 0.5) if vals else (0, 1)
+    wbars = ""
+    for d in span:
+        if d in wmap:
+            h = (wmap[d] - lo) / (hi - lo) * 100
+            wbars += (f'<div class="col"><div class="val" style="bottom:calc({h:.0f}% + 4px)">{fmt(wmap[d])}</div>'
+                      f'<div class="bar{" today" if d == today else ""}" style="height:{h:.0f}%"></div></div>')
+        else:
+            wbars += '<div class="col"></div>'
+    wdays = "".join(f'<div class="day">{d.day}</div>' for d in span)
+
+    # training
+    tr = {as_date(r["Date"]): r for r in extra.get("training", [])}
+    def tlabel(r):
+        if not r:
+            return "geen", "mute"
+        done = str(r.get("Done") or "").lower()
+        return (f'{escape(str(r["Session"]))}' + (" ✓" if done == "ja" else " (gepland)" if done == "gepland" else " ✗"),
+                "ok" if done == "ja" else "mute")
+    tt, tc = tlabel(tr.get(today))
+    tnote = escape(str(tr[today]["Note"])) if tr.get(today) and tr[today].get("Note") else ""
+    weekrow = ""
+    ndone = 0
+    for i in range(7):
+        d = mon + timedelta(days=i)
+        r = tr.get(d)
+        lab, cls = tlabel(r)
+        if r and str(r.get("Done")).lower() == "ja":
+            ndone += 1
+        weekrow += f'<div class="tday{" now" if d == today else ""}"><span class="mute">{DAG[i]}</span><b class="{cls}">{lab if r else "·"}</b></div>'
+
+    # geld
+    mon_rows = sorted(extra.get("money", []), key=lambda r: str(r["Date"]))
+    def eur(x):
+        return "-" if x in (None, "") else "€ " + f"{float(x):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    if mon_rows:
+        m = mon_rows[-1]
+        md = as_date(m["Date"])
+        oud = (today - md).days
+        money = (f'<div class="big2">{eur(m["Saldo"])}</div><div class="mute">op je betaalrekening, stand t/m {md.day}-{md.month}'
+                 + (f' ({oud} dagen oud)' if oud > 2 else "") + '</div><div class="stats" style="margin-top:24px">'
+                 f'<div><b>{eur(m.get("Leefgeld over"))}</b><span class="mute">leefgeld over deze maand</span></div>'
+                 f'<div><b>{eur(m.get("Per dag"))}</b><span class="mute">per dag</span></div>'
+                 f'<div><b>{eur(m.get("Vermogen"))}</b><span class="mute">vermogen</span></div></div>'
+                 '<div class="mute" style="margin-top:16px">Werkt bij na een nieuwe bankexport in de Geld-chat.</div>')
+    else:
+        money = '<div class="mute">Nog geen stand uit het Geldplan.</div>'
+
     ring = min(pct, 1) * 100
     ringc = "#e5534b" if (mode == "cut" and kcal > g) else "#4f7df3"
     stamp = f"{DAGLANG[today.weekday()]} {today.day} {MAAND[today.month - 1]} {today.year} · {now:%H:%M}"
     html = f"""<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Calorie report</title>
-<meta name="claude:search" content="Persoonlijk dagrapport van wat er gegeten is: calorieën tegen een dagdoel, eiwit, koolhydraten en vet, de maaltijden van vandaag en de inname van de laatste zeven dagen. Donker dashboard met een voortgangsring, macrokaarten en een staafgrafiek. Ook wel calorie tracker, macro dashboard of eetlog.">
+<meta name="claude:search" content="Persoonlijk dagrapport met gewicht, training, geld en wat er gegeten is: calorieën tegen een dagdoel, eiwit, koolhydraten en vet, de maaltijden van vandaag en de inname van de laatste zeven dagen. Donker dashboard met een voortgangsring, macrokaarten en een staafgrafiek. Ook wel calorie tracker, macro dashboard of eetlog.">
 <style>
 *{{box-sizing:border-box;margin:0;min-width:0}}:root{{color-scheme:dark}}body{{background:#0e1116;color:#e8ebf0;font:15px/1.4 Inter,-apple-system,system-ui,sans-serif;padding:32px}}
 .wrap{{max-width:1120px;margin:auto}}header{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px}}
@@ -118,6 +195,8 @@ background:conic-gradient({ringc} {ring:.1f}%,#262c36 0)}}.ring div{{width:144px
 .macs{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}}.h{{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#c9cfd9;font-weight:600;margin-bottom:16px}}
 .stack{{display:flex;gap:3px;height:18px}}.stack span{{border-radius:4px}}
 .stats{{display:flex;gap:48px}}.stats b{{font-size:28px;display:block}}
+.wtop{{display:flex;gap:48px;align-items:flex-end;flex-wrap:wrap}}.chart.small{{height:120px}}.ok{{color:#4f7df3}}
+.week{{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:24px}}.tday{{background:#1e232c;border-radius:8px;padding:12px 4px;text-align:center;display:flex;flex-direction:column;gap:4px;font-size:13px}}.tday.now{{outline:1px solid #4f7df3}}
 .warn{{color:#f0b429;font-weight:600}}.rem{{font-size:20px;font-weight:600;margin-top:16px}}
 .low{{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}}
 .meal{{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid #262c36}}.meal:last-child{{border:0}}
@@ -132,13 +211,13 @@ background:conic-gradient({ringc} {ring:.1f}%,#262c36 0)}}.ring div{{width:144px
 .goal span{{position:absolute;right:0;top:-18px;font-size:11px;color:#9aa3b2}}
 @media(max-width:800px){{.grid,.low{{grid-template-columns:1fr}}.hero{{flex-direction:column}}.macs{{grid-template-columns:1fr}}}}
 </style></head><body><div class="wrap">
-<header><h1>Calorie report</h1><span class="mute">{stamp}</span></header>
+<header><h1>Dagrapport</h1><span class="mute">{stamp}</span></header>
 <div class="grid">
  <div class="card hero"><div class="ring"><div>{pct:.0%}</div></div><div>
   <div class="big">{_n(kcal)}</div><div class="mute">van {_n(g)} kcal {word} ({mode})</div>
   <div class="rem {'warn' if warn else ''}">{head} <span class="mute">{sub}</span></div>
   <div class="mute">{pace_txt}</div>
-  <div class="rem">{_n(max(prem, 0))} g <span class="mute">{'eiwit nog nodig' if prem > 0 else 'eiwitdoel gehaald'}</span></div>
+  <div class="rem">{_n(prot)} / {pg} g <span class="mute">eiwit{', nog ' + _n(prem) + ' g' if prem > 0 else ', doel gehaald'}</span></div>
   <div class="mute">Klaar met eten om {s['Stop eating at']}</div></div></div>
  <div class="macs">{cards}</div>
  <div class="card"><div class="h">Waar de kcal van vandaag vandaan komen</div><div class="stack">{stack}</div></div>
@@ -148,10 +227,21 @@ background:conic-gradient({ringc} {ring:.1f}%,#262c36 0)}}.ring div{{width:144px
   <div><b>{streak}</b><span class="mute">dagen doel op rij</span></div></div></div>
 </div>
 <div class="low">
- <div class="card"><div class="h">Maaltijden vandaag</div>{rows}</div>
- <div class="card"><div class="h">Inname per dag, laatste 7 dagen</div>
-  <div class="chart"><div class="goal"><span>{word} {_n(g)}</span></div>{bars}</div>
+ <div class="card"><div class="h">Gewicht</div><div class="wtop">{wtoday}<div class="stats">{wstats}</div></div>
+  <div class="chart small">{wbars}</div><div class="days">{wdays}</div></div>
+ <div class="card"><div class="h">Training</div><div class="big2 {tc}">{tt}</div><div class="mute">{tnote or "vandaag"}</div>
+  <div class="week">{weekrow}</div><div class="mute" style="margin-top:16px">{ndone} van 4 trainingen gedaan deze week</div></div>
+</div>
+<div class="low">
+ <div class="card"><div class="h">Geld</div>{money}</div>
+ <div class="card"><div class="h">Eten, laatste 7 dagen</div><div class="chart"><div class="goal"><span>{word} {_n(g)}</span></div>{bars}</div>
   <div class="days">{labels}</div></div>
+</div>
+<div class="low">
+ <div class="card"><div class="h">Maaltijden vandaag</div>{rows}</div>
+ <div class="card"><div class="h">Week in getallen</div><div class="stats">
+  <div><b>{_n(avg_k)}</b><span class="mute">gem. kcal</span></div><div><b>{_n(avg_p)} g</b><span class="mute">gem. eiwit</span></div>
+  <div><b>{ndone}/4</b><span class="mute">trainingen</span></div></div></div>
 </div></div></body></html>"""
     path.write_text(html, encoding="utf-8")
     return path

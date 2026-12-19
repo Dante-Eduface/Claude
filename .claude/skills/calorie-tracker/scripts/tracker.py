@@ -9,6 +9,9 @@ Commando's:
               [--source ..] [--date ..] [--time ..] | --id N --delete
   status      [--date JJJJ-MM-DD]
   report      [--days 7] [--end JJJJ-MM-DD]
+  weight      KG [--date ..] [--note ..]          (Wegen-thread is eigenaar, hier alleen overnemen)
+  training    SESSIE [--done ja|nee|gepland] [--date ..] [--note ..]
+  money       --per JJJJ-MM-DD --saldo N [--leefgeld N] [--perdag N] [--vermogen N]  (uit Geldplan)
   set-goal    N [--mode cut|bulk] [--protein G] [--cutoff HH:MM]
   list        [--date JJJJ-MM-DD]
   html        [--date JJJJ-MM-DD]   (calorie-report.html; gebeurt ook vanzelf na elke log/amend)
@@ -69,6 +72,11 @@ def header(ws, cols, widths=None):
     ws.freeze_panes = "A2"
 
 
+WEIGHT_COLS = ["Date", "Weight (kg)", "Note"]
+TRAIN_COLS = ["Date", "Session", "Done", "Note"]
+MONEY_COLS = ["Date", "Saldo", "Leefgeld over", "Per dag", "Vermogen", "Note"]
+
+
 def load():
     if not XLSX.exists():
         die(f"{XLSX} bestaat niet. Draai eerst: tracker.py init")
@@ -76,7 +84,31 @@ def load():
     for name in ("Log", "Daily Summary", "Settings"):
         if name not in wb.sheetnames:
             die(f"sheet '{name}' ontbreekt in {XLSX}")
+    if "Weight" not in wb.sheetnames:
+        header(wb.create_sheet("Weight"), WEIGHT_COLS, {1: 12, 3: 30})
+    if "Training" not in wb.sheetnames:
+        header(wb.create_sheet("Training"), TRAIN_COLS, {1: 12, 2: 14, 4: 40})
+    if "Money" not in wb.sheetnames:
+        header(wb.create_sheet("Money"), MONEY_COLS, {1: 12, 6: 40})
     return wb
+
+
+def sheet_rows(wb, name, cols):
+    return [dict(zip(cols, r)) for r in wb[name].iter_rows(min_row=2, values_only=True) if r and r[0]]
+
+
+def upsert(wb, name, d, values):
+    ws = wb[name]
+    for row in ws.iter_rows(min_row=2):
+        if row[0].value and as_date(row[0].value) == d:
+            for i, v in enumerate(values, 1):
+                row[i].value = v
+            return
+    ws.append([d.isoformat()] + list(values))
+    rows_ = sorted(ws.iter_rows(min_row=2, values_only=True), key=lambda r: str(r[0]))
+    ws.delete_rows(2, ws.max_row)
+    for r in rows_:
+        ws.append(list(r))
 
 
 def settings(wb):
@@ -152,7 +184,9 @@ def write_report(wb, d=None):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import report_html
     n = now()
-    return report_html.build(REPORT, settings(wb), rows(wb), d or n.date(), n, totals, goal_met, as_date)
+    extra = {"weight": sheet_rows(wb, "Weight", WEIGHT_COLS), "training": sheet_rows(wb, "Training", TRAIN_COLS),
+             "money": sheet_rows(wb, "Money", MONEY_COLS)}
+    return report_html.build(REPORT, settings(wb), rows(wb), d or n.date(), n, totals, goal_met, as_date, extra)
 
 
 def next_id(log):
@@ -296,6 +330,30 @@ def cmd_html(a):
     print(write_report(wb, as_date(a.date) if a.date else None))
 
 
+def cmd_weight(a):
+    wb = load()
+    d = as_date(a.date) if a.date else now().date()
+    upsert(wb, "Weight", d, [a.kg, a.note])
+    save(wb)
+    print(f"Gewicht {d.isoformat()}: {a.kg} kg")
+
+
+def cmd_training(a):
+    wb = load()
+    d = as_date(a.date) if a.date else now().date()
+    upsert(wb, "Training", d, [a.session, a.done, a.note])
+    save(wb)
+    print(f"Training {d.isoformat()}: {a.session} ({a.done})")
+
+
+def cmd_money(a):
+    wb = load()
+    d = as_date(a.per)
+    upsert(wb, "Money", d, [a.saldo, a.leefgeld, a.perdag, a.vermogen, a.note])
+    save(wb)
+    print(f"Geld stand t/m {d.isoformat()}: saldo {a.saldo}")
+
+
 def cmd_report(a):
     wb = load()
     s = settings(wb)
@@ -383,6 +441,24 @@ def main():
     h = sub.add_parser("html", help="dagrapport calorie-report.html opnieuw bouwen")
     h.add_argument("--date")
 
+    w = sub.add_parser("weight", help="weging van een dag (overschrijft dezelfde dag)")
+    w.add_argument("kg", type=float)
+    w.add_argument("--date")
+    w.add_argument("--note")
+    tr = sub.add_parser("training", help="training van een dag (overschrijft dezelfde dag)")
+    tr.add_argument("session", help="Upper, Lower, Rust, ...")
+    tr.add_argument("--done", choices=["ja", "nee", "gepland"], default="ja")
+    tr.add_argument("--date")
+    tr.add_argument("--note")
+
+    mo = sub.add_parser("money", help="stand uit het Geldplan (Geld-thread is eigenaar)")
+    mo.add_argument("--per", required=True, help="datum van de stand (laatste bankcheck)")
+    mo.add_argument("--saldo", type=float, required=True)
+    mo.add_argument("--leefgeld", type=float)
+    mo.add_argument("--perdag", type=float)
+    mo.add_argument("--vermogen", type=float)
+    mo.add_argument("--note")
+
     rp = sub.add_parser("report")
     rp.add_argument("--days", type=int, default=7)
     rp.add_argument("--end")
@@ -395,7 +471,7 @@ def main():
 
     a = p.parse_args()
     {"init": cmd_init, "log": cmd_log, "amend": cmd_amend, "status": cmd_status, "list": cmd_list,
-     "report": cmd_report, "html": cmd_html, "set-goal": cmd_set_goal}[a.cmd](a)
+     "report": cmd_report, "html": cmd_html, "weight": cmd_weight, "money": cmd_money, "training": cmd_training, "set-goal": cmd_set_goal}[a.cmd](a)
 
 
 if __name__ == "__main__":

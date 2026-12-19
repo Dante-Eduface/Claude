@@ -51,6 +51,18 @@ Daily Summary wordt na elke schrijfactie automatisch herbouwd.
    **Corrigeert hij** ("was meer rijst", "ongeveer 800"): reken opnieuw, `amend --id N` met de nieuwe waarden en `--source confirmed`, en werk de databaserij bij of voeg hem toe. Log en database mogen elkaar nooit tegenspreken.
 6. Een correctie later op een al bevestigde maaltijd: `list` om het ID te vinden, `amend`, en de databaserij aanpassen. Noem beide in één regel.
 
+## Dagrapport: ook gewicht, training en geld (19-12-2026)
+
+De artifact is Dantes **dagrapport**: eten, gewicht, training en geld op één pagina. Die andere drie zijn niet van deze skill; ik neem alleen over:
+
+| Blok | Bron (eigenaar) | Commando |
+|---|---|---|
+| Gewicht | Wegen-chat, project memory `wegen-logboek.md` | `weight 91.2 --date JJJJ-MM-DD` |
+| Training | Todoist-taken Upper/Lower (afgevinkt = gedaan), en navragen | `training Upper --done ja\|nee\|gepland [--note ..]` |
+| Geld | Geldplan-artifact https://claude.ai/artifact/QP9SUgqy3Rw3c6NJAQrEnX (Geld-chat): "Op je rekening", leefgeld, vermogen, "laatst tegen de ABN-app gelegd op" | `money --per JJJJ-MM-DD --saldo N --leefgeld N --perdag N --vermogen N` |
+
+Geld toont altijd "stand t/m <datum>", want het werkt alleen bij na een nieuwe bankexport.
+
 ## Artifact bijwerken (na elke log, amend of set-goal)
 
 Het script herbouwt `calorie-report.html` vanzelf. Zet die daarna op de artifact, zodat Dante hem op zijn telefoon ziet:
