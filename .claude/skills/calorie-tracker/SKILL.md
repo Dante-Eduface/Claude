@@ -60,7 +60,7 @@ De artifact is Dantes **dagrapport**: eten, gewicht, training en geld op één p
 | Blok | Bron (eigenaar) | Commando |
 |---|---|---|
 | Gewicht | Wegen-chat, project memory `wegen-logboek.md` | `weight 91.2 --date JJJJ-MM-DD` |
-| Training | Todoist-taken Upper/Lower (afgevinkt = gedaan), en navragen | `training Upper --done ja\|nee\|gepland [--note ..]` |
+| Training | Hevy-connector (workouts van de dag, sinds 19-12; Strong niet meer), Todoist Upper/Lower als terugval, en navragen | `training Upper --done ja\|nee\|gepland [--note ..]` |
 | Geld | Geldplan-artifact https://claude.ai/artifact/QP9SUgqy3Rw3c6NJAQrEnX (Geld-chat): "Op je rekening", leefgeld, vermogen, "laatst tegen de ABN-app gelegd op" | `money --per JJJJ-MM-DD --saldo N --leefgeld N --perdag N --vermogen N` |
 
 Geld toont altijd "stand t/m <datum>", want het werkt alleen bij na een nieuwe bankexport.
