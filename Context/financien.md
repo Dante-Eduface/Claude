@@ -4,7 +4,7 @@
 >
 > **Kijk vooruit, niet achteruit.** Dante op 19-09-2026: *"ik wil dat je niet zo bezig bent met het verleden, de situatie is heel anders."* De historische uitgavenanalyse uit de afschriften is daarom hier niet overgenomen. Gebruik dit bestand voor waar hij naartoe gaat, niet voor wat hij vorig jaar uitgaf.
 
-_Laatst bijgewerkt: 12-12-2026. Bron: Dante zelf, plus zijn ABN-afschriften._
+_Laatst bijgewerkt: 19-12-2026. Bron: Dante zelf, plus zijn ABN-afschriften._
 
 ## Wat er binnenkomt
 
@@ -76,6 +76,16 @@ Salaris oktober 2.146,82 binnen op 28-10. De zorgpremie voor november (129,45) i
 
 - **Zorgpotje: 129 eruit op 21-10 om de NS-rekening van 167,60 te betalen.** Dat was het plan, en het werkte. Maar hij is nooit teruggestort, en de novemberpremie ging op 30-10 alsnog goed omdat het salaris twee dagen eerder binnenkwam. Dat was timing, geen buffer. Het potje staat nu op 0,30.
 - **Curaçao: 160 eruit tussen 18 en 27 oktober**, in zes stukjes met omschrijvingen als boodschappen, ei, friet voor de fam, eerste Picnic-bestelling en broek laten maken. Dat is precies het patroon van augustus en september: het potje wordt de boodschappenpot zodra de rekening krap staat.
+
+### 19-12-2026: controle, stand 17 december
+
+Export van 19-12 over heel 2026 (1-1 tot en met 17-12). Daarmee kent de pagina nu ook de inkomsten van januari tot en met oktober, en staat "wat je per maand overhoudt" voor het hele jaar.
+
+- **Betaalrekening 199,84 per 17-12.** Potjes onveranderd: Curaçao 1.318,85, Zorgverzekering 129,75, Savings 0,25.
+- **Leefgeld december t/m de 17e: 338** (boodschappen 100, rest 238, waarvan 60 contant). Dat tempo komt uit op ongeveer 615 voor de maand, dus ruim 100 boven de 497.
+- **Tot het salaris (rond de 26e):** 199,84 plus zorgtoeslag ~130 is ~330 voor negen dagen, ~36 per dag. Krap genoeg om op te letten, geen tekort.
+- Op salarisdag: 381 naar Curaçao (dan vol op 1.699,85) en 325 voor de huurauto.
+- Vraag 950 vader (G2 in Non negotiables): afgelost op 28-09-2026, zie hieronder.
 
 ### 12-12-2026: november echt dicht, december loopt goed
 
