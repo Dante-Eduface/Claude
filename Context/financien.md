@@ -77,6 +77,13 @@ Salaris oktober 2.146,82 binnen op 28-10. De zorgpremie voor november (129,45) i
 - **Zorgpotje: 129 eruit op 21-10 om de NS-rekening van 167,60 te betalen.** Dat was het plan, en het werkte. Maar hij is nooit teruggestort, en de novemberpremie ging op 30-10 alsnog goed omdat het salaris twee dagen eerder binnenkwam. Dat was timing, geen buffer. Het potje staat nu op 0,30.
 - **Curaçao: 160 eruit tussen 18 en 27 oktober**, in zes stukjes met omschrijvingen als boodschappen, ei, friet voor de fam, eerste Picnic-bestelling en broek laten maken. Dat is precies het patroon van augustus en september: het potje wordt de boodschappenpot zodra de rekening krap staat.
 
+### 19-12-2026: nieuwe potjes en lasten
+
+- **Camera: 600**, liefst gekocht voor vertrek naar Curaçao (26-01-2027). Nieuw potje in het geldplan.
+- **Huis Dominicaanse Republiek: 100.** Komt uit de 1.700 zakgeld van Curaçao (G25 afgesloten).
+- **Spaans oefenen: abonnement van 100 per maand.** Vaste lasten in het plan van 341 naar 441.
+- Rekensom salaris december (~2.277 met toeslag): Curaçao 381, huurauto 325, camera 600 is 1.306 in één keer. Daarna moeten vaste lasten (~565 incl. Spaans en NS) en leefgeld tot het salaris van januari eruit. Met 497 leefgeld kom je ~90 tekort; met ~400 leefgeld past het precies. Keuze ligt bij Dante.
+
 ### 19-12-2026: controle, stand 17 december
 
 Export van 19-12 over heel 2026 (1-1 tot en met 17-12). Daarmee kent de pagina nu ook de inkomsten van januari tot en met oktober, en staat "wat je per maand overhoudt" voor het hele jaar.

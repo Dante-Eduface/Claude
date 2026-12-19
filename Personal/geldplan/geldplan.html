@@ -299,13 +299,15 @@ const D={
   // Zie Context/financien.md, dat is de bron. Ik werk D bij na elke controle.
   // reizen is wat er echt van de rekening af gaat, niet wat een abonnement kost.
   // Gemeten jun t/m sep 2026: 176, 410, 432, 258. Gemiddeld 319, laatste drie 367.
-  inkomen:2132, zorgtoeslag:129, vasteLasten:341, reizen:350,
+  // 19-12-2026: Spaans-abonnement van 100 per maand erbij, dus vaste lasten 341 -> 441.
+  inkomen:2132, zorgtoeslag:129, vasteLasten:441, reizen:350,
   pctSparen:55, pctLeven:35, pctAandelen:10,
   // potCuracao is wat hij NAAST de vlucht nodig heeft. De vlucht van 947,44 is al
   // betaald en loopt via schuldPa, dus die zit hier bewust niet in.
-  potUitHuis:7500, potCuracao:1700, curacaoDatum:'2027-01-26', uitHuisDatum:'2027-08-01',
+  // potCamera (19-12-2026): 600 voor een camera, liefst voor vertrek naar Curacao.
+  potUitHuis:7500, potCuracao:1700, potCamera:600, curacaoDatum:'2027-01-26', uitHuisDatum:'2027-08-01',
   // Standen per 06-11-2026. Potjes onaangeroerd sinds de storting van 31-10.
-  saldoUH:0.25, saldoCur:1318.85, saldoAA:0, saldoZorg:129.75, schuldPa:0,
+  saldoUH:0.25, saldoCur:1318.85, saldoAA:0, saldoZorg:129.75, saldoCam:0, schuldPa:0,
   // Saldo van de betaalrekening PER DATUM. Nooit een bedrag uit een export onder
   // de datum van vandaag zetten: een export loopt achter, en dan liegt de kop.
   // 28-09: 27,64 plus salaris 2.146,82 min 950 vader min 129,45 zorgpremie.
@@ -350,7 +352,7 @@ const iso=d=>d.toISOString().slice(0,10);
 const dim=d=>new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
 const rekening=()=>{const k=Object.keys(S.daily).sort();return k.length?S.daily[k[k.length-1]]:0;};
 function potSaldo(k){ return +S[k]||0; }
-const vermogen=()=>rekening()+potSaldo('saldoUH')+(+S.saldoAA)+potSaldo('saldoZorg')+potSaldo('saldoCur')-(+S.schuldPa||0);
+const vermogen=()=>rekening()+potSaldo('saldoUH')+(+S.saldoAA)+potSaldo('saldoZorg')+potSaldo('saldoCur')+potSaldo('saldoCam')-(+S.schuldPa||0);
 
 function plan(){
   const inkomen=+S.inkomen + +S.zorgtoeslag;
@@ -366,9 +368,10 @@ function plan(){
     if(sal>=nu && sal<cur) sm++; loop=new Date(loop.getFullYear(),loop.getMonth()+1,1); }
   const salMnd=Math.max(1,sm);
   const perCur=Math.max(0,(+S.potCuracao - +S.saldoCur))/salMnd;
+  const perCam=Math.max(0,(+S.potCamera - +S.saldoCam))/salMnd;
   const zorg=+S.zorgtoeslag;
-  const uh1=Math.max(0,sparen-zorg-perCur), uh2=Math.max(0,sparen-zorg);
-  return {inkomen,verplicht,vrij,sparen,leven,aandelen,zorg,perCur,curMnd,salMnd,uh1,uh2};
+  const uh1=Math.max(0,sparen-zorg-perCur-perCam), uh2=Math.max(0,sparen-zorg);
+  return {inkomen,verplicht,vrij,sparen,leven,aandelen,zorg,perCur,perCam,curMnd,salMnd,uh1,uh2};
 }
 
 function leefgeld(P){
@@ -451,6 +454,7 @@ function render(){
   const pots=[
     {k:'saldoUH',n:'Uit huis fonds',doel:+S.potUitHuis,c:'var(--blue)',pm:P.uh1},
     {k:'saldoCur',n:'Cura\u00e7ao',doel:+S.potCuracao,c:'var(--g2)',pm:P.perCur},
+    {k:'saldoCam',n:'Camera',doel:+S.potCamera,c:'var(--g3)',pm:P.perCam},
     {k:'saldoAA',n:'Aandelen',doel:0,c:'var(--green)',pm:0,slaapt:'Slaapt tot Cura\u00e7ao rond is'},
     {k:'saldoZorg',n:'Zorgbuffer',doel:129.45,c:'var(--slate)',pm:P.zorg,
      klaar:'Vol: \u00e9\u00e9n premie op de plank'}
@@ -473,7 +477,7 @@ function render(){
       (p.slaapt?'':'<div class="pct2">'+Math.round(pct)+'% van '+E(doel)+'</div>')+'</div></div>'+
       '<div class="sb">'+(p.slaapt?p.slaapt:
         (p.klaar&&nu2>=doel-0.5?p.klaar:
-          E(p.pm)+(p.k==='saldoCur'?' per salarisdag':' per maand')+
+          E(p.pm)+((p.k==='saldoCur'||p.k==='saldoCam')?' per salarisdag':' per maand')+
           (nu2<doel?'<br>nog '+E(doel-nu2)+' te gaan':'<br>doel gehaald')))+'</div>'+
       '';
     pe.appendChild(el);
@@ -508,7 +512,7 @@ function render(){
   const f=document.getElementById('fases');f.innerHTML='';
   const fases=[
     {t:'Nu tot Cura\u00e7ao',per:P.salMnd+' salarismomenten voor je vertrek, want dat van januari valt erna',
-     rows:[['Cura\u00e7ao',P.perCur],['Uit huis fonds',P.uh1],['Aandelen',P.aandelen],['Zorgtoeslag',P.zorg],['Leefgeld',P.leven]],
+     rows:[['Cura\u00e7ao',P.perCur],['Camera',P.perCam],['Uit huis fonds',P.uh1],['Aandelen',P.aandelen],['Zorgtoeslag',P.zorg],['Leefgeld',P.leven]],
      eind:vermogen()+(P.uh1+P.aandelen+P.zorg)*P.curMnd},
     {t:'Na Cura\u00e7ao',per:'vanaf februari 2027',
      rows:[['Uit huis fonds',P.uh2],['Aandelen',P.aandelen],['Zorgtoeslag',P.zorg],['Leefgeld',P.leven]],
@@ -516,7 +520,7 @@ function render(){
   ];
   for(const x of fases){
     const tot=x.rows.reduce((s,r)=>s+r[1],0);
-    const kl={'Cura\u00e7ao':'var(--g2)','Uit huis fonds':'var(--blue)','Aandelen':'var(--green)','Zorgtoeslag':'var(--slate)','Leefgeld':'#C9C2BA'};
+    const kl={'Cura\u00e7ao':'var(--g2)','Camera':'var(--g3)','Uit huis fonds':'var(--blue)','Aandelen':'var(--green)','Zorgtoeslag':'var(--slate)','Leefgeld':'#C9C2BA'};
     const d=document.createElement('div');d.className='fase';
     d.innerHTML='<h4>'+x.t+'</h4><div class="per">'+x.per+'</div>'+
       '<div class="fbar">'+x.rows.map(r=>'<div style="background:'+kl[r[0]]+';width:'+(r[1]/tot*100)+'%" title="'+r[0]+'">'+(r[1]/tot>0.09?Math.round(r[1]/tot*100)+'%':'')+'</div>').join('')+'</div>'+
@@ -527,7 +531,7 @@ function render(){
 
   // checklist
   const mkey=iso(nu).slice(0,7); S.checks[mkey]=S.checks[mkey]||{};
-  const items=[['zorg','Zorgtoeslag apart zetten',P.zorg],['cur','Cura\u00e7ao potje',P.perCur],
+  const items=[['zorg','Zorgtoeslag apart zetten',P.zorg],['cur','Cura\u00e7ao potje',P.perCur],['cam','Camera potje',P.perCam],
                ['uh','Uit huis fonds',P.uh1],['aa','Trade Republic',P.aandelen]];
   const cl=document.getElementById('chklist');cl.innerHTML='';let gd=0;
   for(const [k,lab,bd] of items){ if(bd<=0)continue;
@@ -624,7 +628,7 @@ function strategie(P){
   const el=document.getElementById('strat');
   const blok=[
    {p:S.pctSparen,c:'var(--blue)',t:'Sparen',w:'Het grootste deel, omdat je binnen een jaar uit huis wilt. Geld dat je snel nodig hebt hoort op een rekening, niet in de markt.',
-    sub:[['Uit huis fonds',P.uh1,'var(--blue)'],['Cura\u00e7ao',P.perCur,'var(--g2)'],['Zorgtoeslag',P.zorg,'var(--slate)']]},
+    sub:[['Uit huis fonds',P.uh1,'var(--blue)'],['Cura\u00e7ao',P.perCur,'var(--g2)'],['Camera',P.perCam,'var(--g3)'],['Zorgtoeslag',P.zorg,'var(--slate)']]},
    {p:S.pctLeven,c:'var(--slate)',t:'Leven',w:'Het enige getal dat je vanaf het begin niet hebt aangeraakt. Je anker: genoeg om normaal te leven zonder dat het weglekt.'},
    {p:S.pctAandelen,c:'var(--green)',t:'Aandelen',w:'Verlaagd van 20 naar 10 toen je koos voor uit huis binnen een jaar. Gaat weer omhoog zodra je woont.'}
   ];
@@ -673,13 +677,13 @@ function sliders(P){
   document.getElementById('eA').textContent=E(P.vrij*a/100);
   const tot=s+l+a, box=document.getElementById('slAdvies');
   if(tot!==100){ box.innerHTML='<b class="neg">Samen '+tot+'%.</b> Dat moet 100 zijn, er is nu '+(tot>100?E(P.vrij*(tot-100)/100)+' te veel':E(P.vrij*(100-tot)/100)+' niet verdeeld')+'.'; return; }
-  const uh=P.vrij*s/100-P.zorg-P.perCur, jaar=(P.vrij*s/100-P.zorg)*12+P.vrij*a/100*12;
+  const uh=P.vrij*s/100-P.zorg-P.perCur-P.perCam, jaar=(P.vrij*s/100-P.zorg)*12+P.vrij*a/100*12;
   box.innerHTML='<b>Bij deze verdeling:</b> '+E(uh)+' per maand naar je uit huis fonds tot december, '+E(P.vrij*l/100)+' om van te leven en '+E(P.vrij*a/100)+' naar aandelen. Over twaalf maanden bouw je zo ongeveer '+E(jaar)+' op.'+
     (l<30?'<br><span class="neg">Onder 30% leefgeld wordt het krap; je gaf de afgelopen maanden gemiddeld ruim 500 uit.</span>':'')+
     (a>20?'<br><span class="neg">Boven 20% aandelen is riskant zolang je binnen een jaar wilt verhuizen.</span>':'');
 }
 
-const F=[['inkomen','Netto inkomen'],['zorgtoeslag','Zorgtoeslag'],['vasteLasten','Vaste lasten'],['reizen','Reizen totaal'],['potUitHuis','Doel uit huis'],['potCuracao','Doel Cura\u00e7ao'],['schuldPa','Schuld aan pa']];
+const F=[['inkomen','Netto inkomen'],['zorgtoeslag','Zorgtoeslag'],['vasteLasten','Vaste lasten'],['reizen','Reizen totaal'],['potUitHuis','Doel uit huis'],['potCuracao','Doel Cura\u00e7ao'],['potCamera','Doel camera'],['schuldPa','Schuld aan pa']];
 function buildSettings(){const el=document.getElementById('settings');el.innerHTML='';
   for(const [k,l] of F){const d=document.createElement('div');d.className='fld';
     d.innerHTML='<label>'+l+'</label><b>'+E(S[k])+'</b>';el.appendChild(d);}

@@ -4,7 +4,7 @@
 >
 > **Niets invullen wat je kunt navragen.** Alles wat open is staat in `Context/open-vragen.md`.
 
-_Laatst bijgewerkt: 20-09-2026, na twee rondes antwoorden van Dante zelf._
+_Laatst bijgewerkt: 19-12-2026._
 
 ## Basis
 
@@ -85,7 +85,7 @@ Boodschappen blijven bewust op zaterdag, een dag voor het koken. Zie `Context/de
 
 Op 19-09-2026 door hemzelf geparkeerd. Niet voorstellen, niet inplannen, niet naar vragen tot hij er zelf over begint:
 
-- **Spaans.**
+- ~~**Spaans.**~~ Zelf weer opgepakt op 19-12-2026: hij neemt een abonnement om Spaans te oefenen, 100 euro per maand. Geen werkprioriteit.
 - Een eigen startup, een route naar oprichter, en elk exitscenario voor Eduface.
 - Een salarisgesprek of een pad naar CRO. Hij wil er niet over nadenken of praten. Niet opnieuw opbrengen.
 
