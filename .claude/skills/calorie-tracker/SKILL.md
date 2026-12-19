@@ -21,7 +21,8 @@ Dante logt in seconden wat hij eet. Ik schat, log via het script, en zeg waar hi
 |---|---|
 | `Personal/fitness/food/calorie-log.xlsx` | Sheets Log, Daily Summary, Settings. **Nooit met de hand bewerken**, alles via het script. |
 | `Personal/fitness/food/food-database.md` | Bekende maaltijden met vaste waarden. Altijd eerst hier kijken. |
-| `.claude/skills/calorie-tracker/scripts/tracker.py` | Het enige dat de xlsx leest of schrijft. |
+| `Personal/fitness/food/calorie-report.html` | Dagrapport (kcal-ring, macro's, maaltijden, 7 dagen). Wordt na elke wijziging herbouwd, niet in git. |
+| `.claude/skills/calorie-tracker/scripts/tracker.py` | Het enige dat de xlsx leest of schrijft (`report_html.py` bouwt het rapport). |
 
 Script draaien vanuit de repo-root: `python3 .claude/skills/calorie-tracker/scripts/tracker.py <commando>`. Vereist `openpyxl` (`pip3 install openpyxl`). Tijdzone Europe/Amsterdam.
 
@@ -33,6 +34,7 @@ Script draaien vanuit de repo-root: `python3 .claude/skills/calorie-tracker/scri
 | `list [--date ..]` | Maaltijden van een dag met hun ID's. |
 | `status [--date ..]` | Dagstand: totaal, doel, wat er over is, waarschuwing. |
 | `report [--days 7] [--end ..]` | Weekrapport. |
+| `html [--date ..]` | Bouwt `calorie-report.html` opnieuw (gebeurt ook vanzelf na elke log, amend en set-goal). |
 | `set-goal N [--mode cut\|bulk] [--protein G] [--cutoff HH:MM]` | Doel wijzigen. |
 
 Daily Summary wordt na elke schrijfactie automatisch herbouwd.
@@ -50,6 +52,7 @@ Daily Summary wordt na elke schrijfactie automatisch herbouwd.
 
 ## Vragen beantwoorden
 
+- **"Laat het rapport zien", "dashboard", "calorie report":** `html`, en open het bestand (`open Personal/fitness/food/calorie-report.html` op de Mac).
 - **"Hoe sta ik ervoor?"** `status`. Geef totaal, doel, wat er over is (kcal en eiwit), en de waarschuwing als die er is.
 - **Ruimte over laat op de dag (na 16:00):** stel 1 of 2 concrete dingen uit `food-database.md` voor die het gat dichten, eiwit eerst. Op een cut nooit iets voorstellen dat over het maximum gaat. Na 20:00 niets meer voorstellen, wel zeggen hoe de dag eindigde.
 - **"Weekrapport":** `report`. Zet de tabel neer, en daaronder één of twee concrete observaties uit de data, bijvoorbeeld "eiwit drie dagen onder 170 g, telkens op dagen zonder middagsnack" of "zaterdag en zondag samen 900 kcal boven het doel". Geen algemene tips.

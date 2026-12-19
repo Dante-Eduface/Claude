@@ -11,6 +11,7 @@ Commando's:
   report      [--days 7] [--end JJJJ-MM-DD]
   set-goal    N [--mode cut|bulk] [--protein G] [--cutoff HH:MM]
   list        [--date JJJJ-MM-DD]
+  html        [--date JJJJ-MM-DD]   (calorie-report.html; gebeurt ook vanzelf na elke log/amend)
 
 Datamap: $CALORIE_DATA_DIR, anders <repo>/Personal/fitness/food.
 """
@@ -33,6 +34,7 @@ from openpyxl.utils import get_column_letter
 REPO = Path(__file__).resolve().parents[4]
 DATA_DIR = Path(os.environ.get("CALORIE_DATA_DIR", REPO / "Personal" / "fitness" / "food"))
 XLSX = DATA_DIR / "calorie-log.xlsx"
+REPORT = DATA_DIR / "calorie-report.html"
 
 LOG_COLS = ["ID", "Date", "Time", "Meal", "Description", "Calories", "Protein (g)",
             "Carbs (g)", "Fat (g)", "Source"]
@@ -143,6 +145,14 @@ def rebuild_summary(wb):
 def save(wb):
     rebuild_summary(wb)
     wb.save(XLSX)
+    write_report(wb)
+
+
+def write_report(wb, d=None):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import report_html
+    n = now()
+    return report_html.build(REPORT, settings(wb), rows(wb), d or n.date(), n, totals, goal_met, as_date)
 
 
 def next_id(log):
@@ -281,6 +291,11 @@ def cmd_list(a):
         print(f"Niets gelogd op {d.isoformat()}.")
 
 
+def cmd_html(a):
+    wb = load()
+    print(write_report(wb, as_date(a.date) if a.date else None))
+
+
 def cmd_report(a):
     wb = load()
     s = settings(wb)
@@ -365,6 +380,9 @@ def main():
     ls = sub.add_parser("list")
     ls.add_argument("--date")
 
+    h = sub.add_parser("html", help="dagrapport calorie-report.html opnieuw bouwen")
+    h.add_argument("--date")
+
     rp = sub.add_parser("report")
     rp.add_argument("--days", type=int, default=7)
     rp.add_argument("--end")
@@ -377,7 +395,7 @@ def main():
 
     a = p.parse_args()
     {"init": cmd_init, "log": cmd_log, "amend": cmd_amend, "status": cmd_status, "list": cmd_list,
-     "report": cmd_report, "set-goal": cmd_set_goal}[a.cmd](a)
+     "report": cmd_report, "html": cmd_html, "set-goal": cmd_set_goal}[a.cmd](a)
 
 
 if __name__ == "__main__":
