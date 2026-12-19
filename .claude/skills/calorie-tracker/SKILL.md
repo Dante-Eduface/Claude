@@ -1,0 +1,62 @@
+---
+name: calorie-tracker
+description: Houdt bij wat Dante echt eet, in kcal, eiwit, koolhydraten en vet, in Personal/fitness/food/calorie-log.xlsx. Trigger automatisch zodra hij vertelt wat hij at of gaat eten ("2 eieren en toast", "ontbijt zoals altijd", "ik had de bolognese"), een foto van eten plakt (een losse foto zonder tekst betekent: log dit), of vraagt "hoe sta ik ervoor", "hoeveel kcal heb ik nog", "weekrapport", "wat kan ik nog eten", of een gelogde maaltijd corrigeert. Ook bij eten, maaltijd, calorieën, eiwit, macro's als het over wat hij at gaat. Het weekmenu maken is fitness-coach, niet deze skill. Persoonlijke skill, houd werkcontext eruit.
+---
+
+# Calorie tracker
+
+Dante logt in seconden wat hij eet. Ik schat, log via het script, en zeg waar hij staat. Nederlands, kort, geen em-dashes.
+
+## Vast (19-12-2026, met Dante afgesproken)
+
+- **Doel:** 2.200 kcal per dag, **cut**: het doel is een **maximum**. Waarschuw vanaf 90% en als hij erover gaat. Eiwit 190 g per dag (ongeveer 65 g vet, 215 g koolh.). Cut tot Curaçao (26-01-2027), daarna lean bulk: dan `set-goal <nieuw> --mode bulk` en wordt het doel een **minimum** (laat op de dag onder het doel is dan het signaal).
+- **Klaar met eten om 20:00**, tijden daarvoor flexibel.
+- **Lust niet:** feta, walnoten, chili (ook chiliflakes, chipotle, sambal), gember. Stel die nooit voor.
+- **Basis is het weekmenu** in `Personal/fitness/menu/<jaar>-W<nr>.json`: ontbijt (overnight oats) en twee snacks vast, één lunchgerecht en één avondgerecht per week, elke week nieuw. Een foto bevestigt of corrigeert de portie.
+- Het coach-doc (https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK) is het kader. Lees daar bij twijfel het doel, schrijf er nooit in.
+
+## Bestanden
+
+| Bestand | Wat |
+|---|---|
+| `Personal/fitness/food/calorie-log.xlsx` | Sheets Log, Daily Summary, Settings. **Nooit met de hand bewerken**, alles via het script. |
+| `Personal/fitness/food/food-database.md` | Bekende maaltijden met vaste waarden. Altijd eerst hier kijken. |
+| `.claude/skills/calorie-tracker/scripts/tracker.py` | Het enige dat de xlsx leest of schrijft. |
+
+Script draaien vanuit de repo-root: `python3 .claude/skills/calorie-tracker/scripts/tracker.py <commando>`. Vereist `openpyxl` (`pip3 install openpyxl`). Tijdzone Europe/Amsterdam.
+
+| Commando | Gebruik |
+|---|---|
+| `init` | Eenmalig, bestaat al. Opnieuw draaien werkt alleen de instellingen bij. |
+| `log --meal ontbijt\|lunch\|diner\|snack --desc ".." --kcal N --protein G --carbs G --fat G --source estimated\|confirmed\|database [--date JJJJ-MM-DD] [--time HH:MM]` | Eén maaltijd. Print het ID en de dagstand. |
+| `amend --id N [--kcal ..] [--protein ..] [--desc ..] [--source confirmed] ...` of `--id N --delete` | Correctie. |
+| `list [--date ..]` | Maaltijden van een dag met hun ID's. |
+| `status [--date ..]` | Dagstand: totaal, doel, wat er over is, waarschuwing. |
+| `report [--days 7] [--end ..]` | Weekrapport. |
+| `set-goal N [--mode cut\|bulk] [--protein G] [--cutoff HH:MM]` | Doel wijzigen. |
+
+Daily Summary wordt na elke schrijfactie automatisch herbouwd.
+
+## Een maaltijd loggen
+
+1. **Bepaal de maaltijd** uit wat hij zegt of het tijdstip (voor 10:30 ontbijt, 11:30 tot 14:30 lunch, na 17:00 diner, de rest snack). Een **losse foto zonder tekst** betekent: log dit, nu.
+2. **Zoek eerst in `food-database.md`.** Match ruim: "mijn oats", "ontbijt zoals altijd", "de bolognese", "kwarkje" zijn bekende rijen. Kijk ook in het menu van deze week. Is het een match, schaal dan naar de portie ("halve portie", "dubbele schep") en log met `--source database`. Geen vraag nodig.
+3. **Geen match: schat.** Vanaf de foto of tekst: benoem de onderdelen, schat grammen, reken per onderdeel. Rond af op 5 kcal en hele grammen. Log direct met `--source estimated`, wacht niet op bevestiging.
+4. **Antwoord in één of twee regels**, met de controlevraag bij een schatting:
+   > Gelogd: kip met rijst en groente, ~650 kcal / 42 g eiwit. Klopt dat? Nog 980 kcal en 70 g eiwit tot 20:00.
+5. **Bevestigt hij** ("ja", "klopt"): `amend --id N --source confirmed` en zet de maaltijd in `food-database.md` (nieuwe rij met portie en waarden, aliassen bij Notes).
+   **Corrigeert hij** ("was meer rijst", "ongeveer 800"): reken opnieuw, `amend --id N` met de nieuwe waarden en `--source confirmed`, en werk de databaserij bij of voeg hem toe. Log en database mogen elkaar nooit tegenspreken.
+6. Een correctie later op een al bevestigde maaltijd: `list` om het ID te vinden, `amend`, en de databaserij aanpassen. Noem beide in één regel.
+
+## Vragen beantwoorden
+
+- **"Hoe sta ik ervoor?"** `status`. Geef totaal, doel, wat er over is (kcal en eiwit), en de waarschuwing als die er is.
+- **Ruimte over laat op de dag (na 16:00):** stel 1 of 2 concrete dingen uit `food-database.md` voor die het gat dichten, eiwit eerst. Op een cut nooit iets voorstellen dat over het maximum gaat. Na 20:00 niets meer voorstellen, wel zeggen hoe de dag eindigde.
+- **"Weekrapport":** `report`. Zet de tabel neer, en daaronder één of twee concrete observaties uit de data, bijvoorbeeld "eiwit drie dagen onder 170 g, telkens op dagen zonder middagsnack" of "zaterdag en zondag samen 900 kcal boven het doel". Geen algemene tips.
+- **Structureel te weinig eiwit of te veel kcal** (3 van de 7 dagen of vaker): zeg het, en stel voor het menu bij te stellen via fitness-coach.
+
+## Nooit
+
+- De xlsx openen of bewerken zonder het script.
+- Een waarde in de database zetten die Dante niet bevestigd heeft. Uitzondering: menu-gerechten uit de menu-json, en standaardwaarden die als zodanig gemarkeerd staan.
+- Een maaltijd weigeren te loggen omdat de foto onduidelijk is. Schat, log, en vraag één ding na.
