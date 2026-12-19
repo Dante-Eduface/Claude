@@ -82,7 +82,7 @@ Salaris oktober 2.146,82 binnen op 28-10. De zorgpremie voor november (129,45) i
 - **Camera: 600**, liefst gekocht voor vertrek naar Curaçao (26-01-2027). Nieuw potje in het geldplan.
 - **Huis Dominicaanse Republiek: 100.** Komt uit de 1.700 zakgeld van Curaçao (G25 afgesloten).
 - **Spaans oefenen: abonnement van 100 per maand.** Vaste lasten in het plan van 341 naar 441.
-- Rekensom salaris december (~2.277 met toeslag): Curaçao 381, huurauto 325, camera 600 is 1.306 in één keer. Daarna moeten vaste lasten (~565 incl. Spaans en NS) en leefgeld tot het salaris van januari eruit. Met 497 leefgeld kom je ~90 tekort; met ~400 leefgeld past het precies. Keuze ligt bij Dante.
+- Rekensom salaris december (~2.277 met toeslag): Curaçao 381, huurauto 325, camera 600 is 1.306 in één keer. Daarna moeten vaste lasten (~565 incl. Spaans en NS) en leefgeld tot het salaris van januari eruit. Met 497 leefgeld kom je ~90 tekort; met ~400 leefgeld past het precies. **Besloten 19-12-2026: leefgeld van salaris december tot salaris januari 400** (~13 per dag), camera gaat mee naar Curaçao. Spaans start gewoon.
 
 ### 19-12-2026: controle, stand 17 december
 
