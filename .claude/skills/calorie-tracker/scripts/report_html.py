@@ -104,8 +104,9 @@ def build(path, s, log, today, now, totals, goal_met, as_date):
     stamp = f"{DAGLANG[today.weekday()]} {today.day} {MAAND[today.month - 1]} {today.year} · {now:%H:%M}"
     html = f"""<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Calorie report</title>
+<meta name="claude:search" content="Persoonlijk dagrapport van wat er gegeten is: calorieën tegen een dagdoel, eiwit, koolhydraten en vet, de maaltijden van vandaag en de inname van de laatste zeven dagen. Donker dashboard met een voortgangsring, macrokaarten en een staafgrafiek. Ook wel calorie tracker, macro dashboard of eetlog.">
 <style>
-*{{box-sizing:border-box;margin:0}}body{{background:#0e1116;color:#e8ebf0;font:15px/1.4 Inter,-apple-system,system-ui,sans-serif;padding:32px}}
+*{{box-sizing:border-box;margin:0;min-width:0}}:root{{color-scheme:dark}}body{{background:#0e1116;color:#e8ebf0;font:15px/1.4 Inter,-apple-system,system-ui,sans-serif;padding:32px}}
 .wrap{{max-width:1120px;margin:auto}}header{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px}}
 h1{{font-size:24px}}.mute{{color:#9aa3b2;font-size:13px}}.grid{{display:grid;grid-template-columns:5fr 7fr;gap:16px}}
 .card{{background:#171b22;border:1px solid #262c36;border-radius:12px;padding:24px}}
