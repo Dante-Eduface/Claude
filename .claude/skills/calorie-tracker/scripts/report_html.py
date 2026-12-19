@@ -176,6 +176,23 @@ def build(path, s, log, today, now, totals, goal_met, as_date, extra=None):
     else:
         money = '<div class="mute">Nog geen stand uit het Geldplan.</div>'
 
+    # log-streak (never miss twice) en link naar de Sheet
+    ls = extra.get("logstreak") or {"days": 0, "state": "open", "missed": 0, "hist": []}
+    scol = {"groen": "#3fb950", "oranje": "#f0883e", "rood": "#e5534b", "open": "#9aa3b2"}[ls["state"]]
+    smsg = {"groen": "Netjes. Beantwoord vanavond de avondcheck, \"zoals gepland\" is genoeg.",
+            "oranje": "Gisteren gemist. Niet twee keer: beantwoord vandaag de avondcheck.",
+            "rood": "Twee dagen gemist, de streak begint opnieuw. Vandaag is dag 1.",
+            "open": "Begint zodra je de eerste avondcheck beantwoordt."}[ls["state"]]
+    dotc = {"gelogd": "#3fb950", "gemist": "#f0883e", "open": "#3a414d"}
+    dots = "".join(f'<i title="{d.day}-{d.month}: {s}" style="background:{dotc.get(s, "#3a414d")}"></i>'
+                   for d, s in ls["hist"])
+    sheet_url = extra.get("sheet_url")
+    sheet_link = (f'<a class="sheet" href="{escape(sheet_url)}" target="_blank" rel="noopener">'
+                  'Eten breakdown: wat zit er in je eten →</a>' if sheet_url else "")
+    streakbar = (f'<div class="card sbar" style="border-color:{scol}"><div class="snum" style="color:{scol}">'
+                 f'{ls["days"]}</div><div class="sbody"><b>dagen op rij gelogd</b><div class="mute">{smsg}</div>'
+                 f'<div class="dots">{dots}</div></div>{sheet_link}</div>')
+
     ring = min(pct, 1) * 100
     ringc = "#e5534b" if (mode == "cut" and kcal > g) else "#4f7df3"
     stamp = f"{DAGLANG[today.weekday()]} {today.day} {MAAND[today.month - 1]} {today.year} · {now:%H:%M}"
@@ -209,9 +226,13 @@ background:conic-gradient({ringc} {ring:.1f}%,#262c36 0)}}.ring div{{width:144px
 .val{{position:absolute;font-size:12px;color:#9aa3b2}}.day{{font-size:12px;color:#9aa3b2;margin-top:8px}}
 .goal{{position:absolute;left:0;right:0;border-top:1px dashed #9aa3b2;bottom:{goal_pos:.1f}%;z-index:1}}
 .goal span{{position:absolute;right:0;top:-18px;font-size:11px;color:#9aa3b2}}
-@media(max-width:800px){{.grid,.low{{grid-template-columns:1fr}}.hero{{flex-direction:column}}.macs{{grid-template-columns:1fr}}}}
+.sbar{{display:flex;gap:24px;align-items:center;margin-bottom:16px;border-width:2px}}.snum{{font-size:56px;font-weight:700;line-height:1;flex:none}}
+.sbody{{flex:1}}.sbody b{{font-size:18px}}.dots{{display:flex;gap:6px;margin-top:12px}}.dots i{{width:14px;height:14px;border-radius:4px;display:inline-block}}
+.sheet{{color:#e8ebf0;background:#262c36;border-radius:8px;padding:12px 16px;text-decoration:none;font-weight:600;flex:none}}.sheet:hover{{background:#2d3a55}}
+@media(max-width:800px){{body{{padding:16px}}header{{flex-direction:column;gap:4px}}.sbar{{flex-wrap:wrap}}.sheet{{width:100%;text-align:center}}.grid,.low{{grid-template-columns:1fr}}.hero{{flex-direction:column}}.macs{{grid-template-columns:1fr}}}}
 </style></head><body><div class="wrap">
 <header><h1>Dashboard</h1><span class="mute">{stamp}</span></header>
+{streakbar}
 <div class="grid">
  <div class="card hero"><div class="ring"><div>{pct:.0%}</div></div><div>
   <div class="big">{_n(kcal)}</div><div class="mute">van {_n(g)} kcal {word} ({mode})</div>

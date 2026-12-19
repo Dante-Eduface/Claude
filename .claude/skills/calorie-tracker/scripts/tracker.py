@@ -11,6 +11,7 @@ Commando's:
   report      [--days 7] [--end JJJJ-MM-DD]
   weight      KG [--date ..] [--note ..]          (Wegen-thread is eigenaar, hier alleen overnemen)
   training    SESSIE [--done ja|nee|gepland] [--date ..] [--note ..]
+  check       gelogd|gemist|open [--date ..] [--note ..]   (avondcheck beantwoord? voor de streak)
   money       --per JJJJ-MM-DD --saldo N [--leefgeld N] [--perdag N] [--vermogen N]  (uit Geldplan)
   set-goal    N [--mode cut|bulk] [--protein G] [--cutoff HH:MM]
   list        [--date JJJJ-MM-DD]
@@ -75,6 +76,8 @@ def header(ws, cols, widths=None):
 WEIGHT_COLS = ["Date", "Weight (kg)", "Note"]
 TRAIN_COLS = ["Date", "Session", "Done", "Note"]
 MONEY_COLS = ["Date", "Saldo", "Leefgeld over", "Per dag", "Vermogen", "Note"]
+CHECK_COLS = ["Date", "Status", "Note"]
+SHEET_URL = "https://claude.ai/artifact/Ry8RP37iSBEVtc2YDrJWSM"  # Claude Sheet "Eten breakdown"
 
 
 def load():
@@ -90,6 +93,8 @@ def load():
         header(wb.create_sheet("Training"), TRAIN_COLS, {1: 12, 2: 14, 4: 40})
     if "Money" not in wb.sheetnames:
         header(wb.create_sheet("Money"), MONEY_COLS, {1: 12, 6: 40})
+    if "Checks" not in wb.sheetnames:
+        header(wb.create_sheet("Checks"), CHECK_COLS, {1: 12, 2: 10, 3: 40})
     return wb
 
 
@@ -185,8 +190,40 @@ def write_report(wb, d=None):
     import report_html
     n = now()
     extra = {"weight": sheet_rows(wb, "Weight", WEIGHT_COLS), "training": sheet_rows(wb, "Training", TRAIN_COLS),
-             "money": sheet_rows(wb, "Money", MONEY_COLS)}
+             "money": sheet_rows(wb, "Money", MONEY_COLS),
+             "logstreak": log_streak(wb, d or n.date()), "sheet_url": SHEET_URL}
     return report_html.build(REPORT, settings(wb), rows(wb), d or n.date(), n, totals, goal_met, as_date, extra)
+
+
+def log_streak(wb, today):
+    """Never miss twice: elke beantwoorde avondcheck telt +1. Eén gemiste dag laat de streak staan
+    (oranje), twee gemiste dagen op rij zetten hem op 0 (rood). Een dag zonder rij in het verleden
+    telt als gemist; vandaag zonder rij is open."""
+    st = {as_date(r["Date"]): str(r["Status"] or "open").lower() for r in sheet_rows(wb, "Checks", CHECK_COLS)}
+    if not st:
+        return {"days": 0, "state": "open", "missed": 0, "hist": []}
+    d, n, miss, hist = min(st), 0, 0, []
+    while d <= today:
+        s = st.get(d, "open" if d == today else "gemist")
+        if s == "gelogd":
+            n, miss = n + 1, 0
+        elif s == "gemist":
+            miss += 1
+            if miss >= 2:
+                n = 0
+        hist.append((d, s))
+        d += timedelta(days=1)
+    state = "rood" if miss >= 2 else "oranje" if miss == 1 else "groen" if n else "open"
+    return {"days": n, "state": state, "missed": miss, "hist": hist[-14:]}
+
+
+def cmd_check(a):
+    wb = load()
+    d = as_date(a.date) if a.date else now().date()
+    upsert(wb, "Checks", d, [a.status, a.note])
+    save(wb)
+    ls = log_streak(wb, now().date())
+    print(f"Avondcheck {d.isoformat()}: {a.status}. Streak {ls['days']} dagen ({ls['state']})")
 
 
 def next_id(log):
@@ -451,6 +488,11 @@ def main():
     tr.add_argument("--date")
     tr.add_argument("--note")
 
+    ck = sub.add_parser("check", help="avondcheck van een dag: gelogd, gemist of open")
+    ck.add_argument("status", choices=["gelogd", "gemist", "open"])
+    ck.add_argument("--date")
+    ck.add_argument("--note")
+
     mo = sub.add_parser("money", help="stand uit het Geldplan (Geld-thread is eigenaar)")
     mo.add_argument("--per", required=True, help="datum van de stand (laatste bankcheck)")
     mo.add_argument("--saldo", type=float, required=True)
@@ -471,7 +513,7 @@ def main():
 
     a = p.parse_args()
     {"init": cmd_init, "log": cmd_log, "amend": cmd_amend, "status": cmd_status, "list": cmd_list,
-     "report": cmd_report, "html": cmd_html, "weight": cmd_weight, "money": cmd_money, "training": cmd_training, "set-goal": cmd_set_goal}[a.cmd](a)
+     "report": cmd_report, "html": cmd_html, "weight": cmd_weight, "money": cmd_money, "training": cmd_training, "check": cmd_check, "set-goal": cmd_set_goal}[a.cmd](a)
 
 
 if __name__ == "__main__":

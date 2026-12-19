@@ -23,12 +23,14 @@ Dante logt in seconden wat hij eet. Ik schat, log via het script, en zeg waar hi
 | `Personal/fitness/food/food-database.md` | Bekende maaltijden met vaste waarden. Altijd eerst hier kijken. |
 | `Personal/fitness/food/calorie-report.html` | Dagrapport (kcal-ring, macro's, maaltijden, 7 dagen). Wordt na elke wijziging herbouwd, niet in git. |
 | Artifact "Dashboard" | https://claude.ai/artifact/Qviyjt5ZCTHGvqDiPNHpR2 (slug `c1c27aa0-acf5-45d3-8eac-ba4430760bdd`). Zelfde pagina, voor telefoon en Mac. Net als het Geldplan. |
+| Claude Sheet "Eten breakdown" | https://claude.ai/artifact/Ry8RP37iSBEVtc2YDrJWSM (slug `ca318d49-e99b-4ade-b4c3-3a2361d2d84a`, workbook-node `cd1a68b8-48e0`). Tabs: Ingrediënten (per 100 g plus eiwit per 100 kcal en oordeel), Maaltijden, Gegeten, Streak. Zodat Dante leert wat veel eiwit bevat. Link staat bovenaan het Dashboard. |
 | `.claude/skills/calorie-tracker/scripts/tracker.py` | Het enige dat de xlsx leest of schrijft (`report_html.py` bouwt het rapport). |
 
 Script draaien vanuit de repo-root: `python3 .claude/skills/calorie-tracker/scripts/tracker.py <commando>`. Vereist `openpyxl` (`pip3 install openpyxl`). Tijdzone Europe/Amsterdam.
 
 | Commando | Gebruik |
 |---|---|
+| `check gelogd\|gemist\|open [--date ..]` | Avondcheck beantwoord? Voedt de streak. |
 | `init` | Eenmalig, bestaat al. Opnieuw draaien werkt alleen de instellingen bij. |
 | `log --meal ontbijt\|lunch\|diner\|snack --desc ".." --kcal N --protein G --carbs G --fat G --source estimated\|confirmed\|database [--date JJJJ-MM-DD] [--time HH:MM]` | Eén maaltijd. Print het ID en de dagstand. |
 | `amend --id N [--kcal ..] [--protein ..] [--desc ..] [--source confirmed] ...` of `--id N --delete` | Correctie. |
@@ -62,6 +64,20 @@ De artifact is Dantes **dagrapport**: eten, gewicht, training en geld op één p
 | Geld | Geldplan-artifact https://claude.ai/artifact/QP9SUgqy3Rw3c6NJAQrEnX (Geld-chat): "Op je rekening", leefgeld, vermogen, "laatst tegen de ABN-app gelegd op" | `money --per JJJJ-MM-DD --saldo N --leefgeld N --perdag N --vermogen N` |
 
 Geld toont altijd "stand t/m <datum>", want het werkt alleen bij na een nieuwe bankexport.
+
+## Sheet "Eten breakdown" bijhouden (19-12-2026, op verzoek van Dante)
+
+Alleen via de Claude Docs-tools (`read`/`update` met `engine: "workbook"`, eerst `guide` topic.sheets), nooit `publish_files`.
+
+- **Gegeten:** elke gelogde maaltijd ook als rij (datum, tijd, moment, wat, kcal, eiwit, koolh, vet, bron). Bij een amend de rij aanpassen. Eiwit per 100 kcal is een formule, doorkopiëren.
+- **Maaltijden / Ingrediënten:** nieuwe maaltijd in `food-database.md` of nieuw ingrediënt in een weekmenu: ook hier een rij, met dezelfde formules (G = eiwit/kcal*100, H = oordeel: Top 15+, Goed 8,6+, Matig 4+, anders Weinig eiwit). 8,6 = 190 g op 2.200 kcal. Kolom "Eet je nu" bijwerken als het menu wisselt.
+- **Streak:** per dag een rij met Gelogd, Open, Gemist of 2x gemist en de streak uit `tracker.py check`.
+
+## Streak: never miss twice (19-12-2026, Dante akkoord via de Atomic Habits-thread)
+
+- Een dag telt als gelogd zodra hij op de avondcheck (19:22) antwoordt, ook met alleen "zoals gepland": `check gelogd`.
+- Geen antwoord: de volgende ochtend **één** herinnering, en `check gemist --date <gisteren>`. Eén gemiste dag = oranje, streak blijft staan. Twee op rij = rood, streak naar 0.
+- Het Dashboard toont de streak bovenaan, met de laatste 14 dagen als blokjes.
 
 ## Artifact bijwerken (na elke log, amend of set-goal)
 
