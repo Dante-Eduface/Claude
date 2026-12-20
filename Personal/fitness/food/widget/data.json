@@ -1,24 +1,68 @@
 {
- "at": "2026-12-20T19:03:55Z",
- "day": "2026-12-20",
- "log": [
-  {
-   "t": "10:15",
-   "n": "Zelfgemaakt flatbread (stuk ~60 g) met 1 plak kaas 48+",
-   "s": "Zelfgemaakt",
-   "k": 220,
-   "p": 10,
-   "c": 28,
-   "f": 8
-  },
-  {
-   "t": "16:45",
-   "n": "Protein shake na de gym (1 schep whey met water)",
-   "s": "Protein shake",
-   "k": 120,
-   "p": 24,
-   "c": 3,
-   "f": 2
-  }
- ]
+ "at": "2026-12-20T19:32:46Z",
+ "days": {
+  "2026-12-20": [
+   {
+    "t": "10:15",
+    "n": "Zelfgemaakt flatbread (stuk ~60 g) met 1 plak kaas 48+",
+    "s": "Zelfgemaakt",
+    "k": 220,
+    "p": 10,
+    "c": 28,
+    "f": 8
+   },
+   {
+    "t": "16:45",
+    "n": "Protein shake na de gym (1 schep whey met water)",
+    "s": "Protein shake",
+    "k": 120,
+    "p": 24,
+    "c": 3,
+    "f": 2
+   }
+  ],
+  "2026-12-19": [
+   {
+    "t": "12:00",
+    "n": "Kwarkbak (250 g kwark, 30 g whey, 50 g bessen)",
+    "s": "Kwarkbak",
+    "k": 300,
+    "p": 46,
+    "c": 18,
+    "f": 3
+   },
+   {
+    "t": "12:05",
+    "n": "Pinda-soja kip met basmati en broccoli, 1 bakje",
+    "s": "Pinda-soja kip",
+    "k": 648,
+    "p": 55,
+    "c": 60,
+    "f": 21
+   },
+   {
+    "t": "15:00",
+    "n": "Overnight oats",
+    "s": "Overnight oats",
+    "k": 480,
+    "p": 50,
+    "c": 55,
+    "f": 8
+   },
+   {
+    "t": "18:00",
+    "n": "Kerrie-kip met zilvervliesrijst, 1 bakje",
+    "s": "Kerrie-kip",
+    "k": 620,
+    "p": 58,
+    "c": 60,
+    "f": 16
+   }
+  ],
+  "2026-12-18": [],
+  "2026-12-17": [],
+  "2026-12-16": [],
+  "2026-12-15": [],
+  "2026-12-14": []
+ }
 }

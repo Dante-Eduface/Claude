@@ -12,7 +12,7 @@ Daarna alleen dit bestand publiceren naar de widget-artifact, zie de stap
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[4]
@@ -37,21 +37,26 @@ def main():
     a = p.parse_args()
     wb = tracker.load()
     d = tracker.as_date(a.date) if a.date else tracker.now().date()
-    _, day = tracker.totals(tracker.rows(wb), d)
-    log = []
-    for r in sorted(day, key=lambda r: (str(r["Time"] or ""), r["ID"])):
-        log.append({
-            "t": str(r["Time"] or "")[:5],
-            "n": str(r["Description"] or "")[:60],
-            "s": short(r["Description"]),
-            "k": round(float(r["Calories"] or 0)),
-            "p": round(float(r["Protein (g)"] or 0)),
-            "c": round(float(r["Carbs (g)"] or 0)),
-            "f": round(float(r["Fat (g)"] or 0)),
-        })
-    data = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "day": d.isoformat(), "log": log[:40]}
+    allrows = tracker.rows(wb)
+    days = {}
+    for back in range(7):   # vandaag en de 6 dagen ervoor: de widget heeft tabs voor de hele week
+        dd = d - timedelta(days=back)
+        _, day = tracker.totals(allrows, dd)
+        log = []
+        for r in sorted(day, key=lambda r: (str(r["Time"] or ""), r["ID"])):
+            log.append({
+                "t": str(r["Time"] or "")[:5],
+                "n": str(r["Description"] or "")[:60],
+                "s": short(r["Description"]),
+                "k": round(float(r["Calories"] or 0)),
+                "p": round(float(r["Protein (g)"] or 0)),
+                "c": round(float(r["Carbs (g)"] or 0)),
+                "f": round(float(r["Fat (g)"] or 0)),
+            })
+        days[dd.isoformat()] = log[:40]
+    data = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "days": days}
     Path(a.out).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
-    print(f"{a.out}: {len(log)} maaltijden op {d.isoformat()}")
+    print(f"{a.out}: {sum(len(v) for v in days.values())} maaltijden in {len(days)} dagen, t/m {d.isoformat()}")
 
 
 if __name__ == "__main__":
