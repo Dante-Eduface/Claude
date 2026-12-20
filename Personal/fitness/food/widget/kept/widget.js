@@ -1,9 +1,12 @@
-// Food tracker. Doel 2.200 kcal is een maximum (cut tot Curaçao 26-01-2027), eiwit 190 g.
+// Food tracker. Doel 2.200 kcal is een maximum (cut tot Curaçao 26-01-2027), eiwit 190 g, koolh. 215 g, vet 65 g.
 // De waarden hieronder komen uit Personal/fitness/food/food-database.md. Wisselt het menu, pas MEALS aan.
+// MEALS: [naam, kcal, eiwit, koolh., vet]
 const MAX = 2200, PROT = 190;
+const GOALS = { k: MAX, p: PROT, c: 215, f: 65 };
+const MACROS = [["k", "kcal"], ["p", "Eiwit"], ["c", "Koolh."], ["f", "Vet"]];
 const MEALS = {
-  oats: ["Oats", 480, 50], kwarkbak: ["Kwarkbak", 300, 46], lunch: ["Lunch", 620, 58], diner: ["Avond", 648, 55],
-  skyr: ["Skyr", 236, 26], kwark: ["Kwark", 142, 25], whey: ["Whey", 120, 24], appel: ["Appel", 95, 0],
+  oats: ["Oats", 480, 50, 55, 8], kwarkbak: ["Kwarkbak", 300, 46, 18, 3], lunch: ["Lunch", 620, 58, 60, 16], diner: ["Avond", 648, 55, 60, 21],
+  skyr: ["Skyr", 236, 26, 14, 8], kwark: ["Kwark", 142, 25, 10, 1], whey: ["Whey", 120, 24, 3, 2], appel: ["Appel", 95, 0, 22, 0],
 };
 const PLAN = ["oats", "kwarkbak", "lunch", "kwark", "diner"];   // volgorde voor de grote knop
 const ALL = Object.keys(MEALS), MED = ["oats", "lunch", "diner", "skyr", "kwark"];
@@ -40,24 +43,32 @@ const LEFT = { maxWidth: "infinity", frameAlign: "leading" };
 // 1 log per dag, vandaag ook: log[dag] = [[id, ms], ...]
 const dayNow = ctx => dayOf(ctx.now, ctx.timeZone);
 const entries = (ctx, day = dayNow(ctx)) => ctx.state.log[day] ?? [];
-const totals = (ctx, day) => entries(ctx, day).reduce((s, [id]) => ({ k: s.k + MEALS[id][1], p: s.p + MEALS[id][2] }), { k: 0, p: 0 });
+const totals = (ctx, day) => entries(ctx, day).reduce((s, [id]) => ({ k: s.k + MEALS[id][1], p: s.p + MEALS[id][2], c: s.c + MEALS[id][3], f: s.f + MEALS[id][4] }), { k: 0, p: 0, c: 0, f: 0 });
 const countOf = (ctx, id) => entries(ctx).filter(e => e[0] === id).length;
 const nextId = ctx => PLAN.find(id => !countOf(ctx, id)) ?? "skyr";
 const num = (ctx, n) => new Intl.NumberFormat(ctx.locale).format(Math.round(n));
-const status = ctx => { const { k, p } = totals(ctx, dayNow(ctx)), left = MAX - k; return { k, p, left, over: left < 0, near: k >= MAX * 0.9 }; };
-
-const kcalHero = (ctx, s, font, short) => hero(s.over ? "kcal erover" : s.near ? (short ? "bijna max" : "kcal, bijna max") : "kcal over",
-  (s.over ? "+" : "") + num(ctx, Math.abs(s.left)), font, { minScale: 0.7, privacy: true, color: s.near ? WARN : INK, ...LEFT });
-const protLine = (ctx, s, short, font = 13) => second(short ? (s.p >= PROT ? "Eiwit gehaald" : font > 13 ? (PROT - s.p) + " g eiwit" : "Eiwit nog " + (PROT - s.p) + " g") : "Eiwit " + s.p + " / " + PROT + " g", font, { privacy: true, minScale: 0.8, ...LEFT });
-const protBar = s => Progress({ value: Math.min(s.p, PROT), total: PROT, tint: ACCENT });
-const kcalBar = s => Progress({ value: Math.min(s.k, MAX), total: MAX, tint: s.near ? WARN : ACCENT });
+const status = ctx => { const o = totals(ctx, dayNow(ctx)), left = MAX - o.k; return { ...o, left, over: left < 0 }; };
+const unit = key => (key === "k" ? "" : " g");
+const hot = (key, v) => (key === "k" ? v >= GOALS.k * 0.9 : key !== "p" && v > GOALS[key]);
+const inkOf = (key, v) => (hot(key, v) ? WARN : INK);
+const leftOf = (ctx, key, v, words) => { const d = GOALS[key] - v; return d > 0 ? (words ? "nog " : "") + num(ctx, d) + unit(key) : key === "p" ? "gehaald" : "+" + num(ctx, -d) + unit(key); };
+const eaten = (ctx, key, v) => num(ctx, v) + " / " + num(ctx, GOALS[key]) + unit(key);
+const bar = (key, v) => Progress({ value: Math.min(v, GOALS[key]), total: GOALS[key], tint: hot(key, v) ? WARN : ACCENT });
+const smallLine = (ctx, key, name, v) => { const d = GOALS[key] - v, n = num(ctx, Math.abs(d)) + unit(key);
+  return key === "k" ? (d >= 0 ? n + " kcal over" : "+" + n + " kcal erover") : key === "p" ? (d > 0 ? n + " eiwit nog" : "eiwit gehaald") : (d >= 0 ? n + " " + name.toLowerCase() + " nog" : "+" + n + " " + name.toLowerCase() + " erover"); };
+// 3 vormen van dezelfde 4 macro's: small (gewoon nog te eten), medium (1 regel met balk), large en groter (2 regels)
+const macros = (ctx, s, mode) => VStack({ align: "leading", spacing: mode === "full" ? 12 : mode === "line" ? 2 : 0, ...LEFT }, MACROS.map(([key, name]) => { const v = s[key];
+  if (mode === "small") return t(smallLine(ctx, key, name, v), key === "k" ? 15 : 13, key === "k" ? "bold" : "regular", { height: key === "k" ? 22 : 20, color: inkOf(key, v), privacy: true, minScale: 0.7, ...LEFT });
+  if (mode === "line") return HStack({ spacing: 8, height: 18, maxWidth: "infinity" }, t(name, 13, "semibold", { width: 44, frameAlign: "leading" }), bar(key, v),
+    second(eaten(ctx, key, v), 13, { width: 96, frameAlign: "leading", monospacedDigit: true, minScale: 0.8, privacy: true }), t(leftOf(ctx, key, v, true), 13, "bold", { width: 70, frameAlign: "trailing", textAlign: "trailing", color: inkOf(key, v), minScale: 0.8, privacy: true }));
+  return VStack({ align: "leading", spacing: 4, ...LEFT }, HStack({ spacing: 8, maxWidth: "infinity" }, t(name, 15, "semibold"), second(eaten(ctx, key, v), 15, { privacy: true, minScale: 0.8 }), Spacer({ minLength: 0 }), t(leftOf(ctx, key, v, true), 15, "bold", { color: inkOf(key, v), privacy: true })), bar(key, v)); }));
 
 const mealBtn = (ctx, id, h = 32) => { const n = countOf(ctx, id), on = n > 0;
   return Button({ action: "log", args: { id }, label: on ? MEALS[id][0] + ", " + n + " keer gelogd, tik voor nog een" : "Log " + MEALS[id][0] }, t(MEALS[id][0] + (n > 1 && MEALS[id][0].length < 7 ? " ×" + n : ""), 13, "semibold", { color: on ? GROUND : INK, background: on ? INK : null, ...(on ? {} : { border: { color: LINE, width: 1 } }), cornerRadius: h / 2, height: h, maxWidth: "infinity", textAlign: "center", padding: { horizontal: 4 } })); };
 const undoBtn = (ctx, wide, h = 32) => Button({ action: "undo", hidden: !entries(ctx).length, label: "Laatste ongedaan maken" }, wide
   ? t("Terug", 13, "semibold", { border: { color: LINE, width: 1 }, cornerRadius: h / 2, height: h, maxWidth: "infinity", textAlign: "center", padding: { horizontal: 4 } })
   : Icon("arrow-bend-up-left", { font: 17, weight: "semibold", color: INK, width: 32, height: 32, border: { color: LINE, width: 1 }, clip: "circle" }));
-const mainBtn = ctx => Button({ action: "logNext", label: "Log " + MEALS[nextId(ctx)][0] }, t(MEALS[nextId(ctx)][0], 13, "semibold", { color: GROUND, background: INK, cornerRadius: 18, height: 36, maxWidth: "infinity", textAlign: "center", padding: { horizontal: 8 } }));
+const mainBtn = ctx => Button({ action: "logNext", label: "Log volgende: " + MEALS[nextId(ctx)][0] }, t(MEALS[nextId(ctx)][0], 13, "semibold", { color: GROUND, background: INK, cornerRadius: 18, height: 36, maxWidth: "infinity", textAlign: "center", padding: { horizontal: 8 } }));
 const grid = (ctx, ids, cols, h = 32) => { const cells = [...ids.map(id => mealBtn(ctx, id, h)), undoBtn(ctx, true, h)];
   return VStack({ spacing: 8 }, Array.from({ length: Math.ceil(cells.length / cols) }, (_, r) => HStack({ spacing: 8 }, cells.slice(r * cols, r * cols + cols)))); };
 
@@ -68,7 +79,6 @@ const week = (ctx, key, goal, h) => { const today = dayNow(ctx);
       t(sayDay(d, ctx.locale, { weekday: "narrow" }), 13, d === today ? "semibold" : "regular", { label: sayDay(d, ctx.locale, { weekday: "long" }) + ", " + v + (key === "k" ? " kcal" : " g eiwit"), color: d === today ? INK : GRAY }))]; })); };
 const average = ctx => { const days = daysFrom(dayNow(ctx) - 6, 7).filter(d => entries(ctx, d).length), n = days.length || 1;
   return days.length ? "Gemiddeld " + num(ctx, days.reduce((a, d) => a + totals(ctx, d).k, 0) / n) + " kcal · " + num(ctx, days.reduce((a, d) => a + totals(ctx, d).p, 0) / n) + " g eiwit" : "Nog geen gemiddelde"; };
-const head = (ctx, s) => VStack({ align: "leading", spacing: 4, ...LEFT }, kcalHero(ctx, s, 34), kcalBar(s), second(num(ctx, s.k) + " van " + num(ctx, MAX) + " kcal", 13, { privacy: true, ...LEFT }), protLine(ctx, s), protBar(s));
 const hasHistory = ctx => daysFrom(dayNow(ctx) - 6, 6).some(d => entries(ctx, d).length);
 const plan = (ctx, rh = 26) => VStack({ align: "leading", spacing: 0, ...LEFT }, t("Plan van vandaag", 15, "semibold", { height: 28, ...LEFT }), PLAN.map(id => { const done = countOf(ctx, id) > 0;
   return HStack({ spacing: 8, height: rh, maxWidth: "infinity" }, Icon(done ? "check-circle" : "circle", { font: 17, style: done ? "fill" : undefined, color: done ? ACCENT : GRAY, label: done ? "Gelogd" : "Nog te doen" }),
@@ -87,13 +97,13 @@ widget = {
   render(ctx) {
     const f = ctx.family, s = status(ctx), gap = Spacer({ minLength: 8 });
     let body;
-    if (f === "small") body = [kcalHero(ctx, s, 28, true), protLine(ctx, s, true), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, mainBtn(ctx), undoBtn(ctx, false))];
-    else if (f === "medium") body = [HStack({ spacing: 16, align: "top", ...FULL }, VStack({ align: "leading", spacing: 4, width: 118 }, kcalHero(ctx, s, 34), protLine(ctx, s, true, 15), protBar(s), Spacer()), grid(ctx, MED, 2))];
-    else if (f === "large") body = [head(ctx, s), gap, grid(ctx, ALL, 3, 40), gap, hasHistory(ctx) ? [cap("kcal laatste 7 dagen"), week(ctx, "k", MAX, 24)] : null];
+    if (f === "small") body = [macros(ctx, s, "small"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, mainBtn(ctx), undoBtn(ctx, false))];
+    else if (f === "medium") body = [macros(ctx, s, "line"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, mainBtn(ctx), mealBtn(ctx, "skyr"), mealBtn(ctx, "kwark"), undoBtn(ctx, false))];
+    else if (f === "large") body = [macros(ctx, s, "full"), gap, grid(ctx, ALL, 3, 40)];
     else if (f === "extraWide") body = [HStack({ spacing: 32, align: "top", ...FULL, frameAlign: "topLeading" },
-      VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, head(ctx, s), Spacer({ minLength: 8 }), grid(ctx, ALL, 3, 40)),
+      VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, macros(ctx, s, "full"), Spacer({ minLength: 8 }), grid(ctx, ALL, 3, 40)),
       VStack({ align: "leading", spacing: 8, width: 335, ...FULL, frameAlign: "topLeading" }, plan(ctx, hasHistory(ctx) ? 28 : 40), hasHistory(ctx) ? [Spacer({ minLength: 8 }), cap("kcal laatste 7 dagen"), week(ctx, "k", MAX, 40), cap(average(ctx))] : null))];
-    else body = [head(ctx, s), gap, grid(ctx, ALL, 3), gap, plan(ctx), gap, hasHistory(ctx) ? [cap("kcal laatste 7 dagen"), week(ctx, "k", MAX, 40), cap(average(ctx))] : null];
+    else body = [macros(ctx, s, "full"), gap, grid(ctx, ALL, 3), gap, plan(ctx), gap, hasHistory(ctx) ? [cap("kcal laatste 7 dagen"), week(ctx, "k", MAX, 20), cap(average(ctx))] : null];
     return VStack({ ...root, align: "leading", spacing: 0, design: "rounded" }, body);
   },
   leftOut: { small: ["log"], medium: ["logNext"], large: ["logNext"], extraLarge: ["logNext"] },
@@ -103,7 +113,7 @@ widget = {
     rectangular: ctx => { const s = status(ctx); return VStack({ align: "leading", spacing: 0, maxWidth: "infinity", frameAlign: "leading" },
       HStack({ spacing: 4 }, Icon("fork-knife", { font: 14, style: "fill" }), Text("Eten", { font: 15, weight: "semibold" })),
       Text(s.over ? num(ctx, -s.left) + " kcal erover" : num(ctx, s.left) + " kcal over", { font: 15, lineLimit: 1, minScale: 0.7 }),
-      Text("Eiwit " + s.p + " / " + PROT + " g", { font: 15, lineLimit: 1, minScale: 0.7 })); },
+      Text("E " + Math.max(0, PROT - s.p) + " · K " + Math.max(0, GOALS.c - s.c) + " · V " + Math.max(0, GOALS.f - s.f), { font: 15, lineLimit: 1, minScale: 0.7 })); },
     inline: ctx => { const s = status(ctx); return Text(s.over ? num(ctx, -s.left) + " kcal erover" : num(ctx, s.left) + " kcal · " + Math.max(0, PROT - s.p) + " g eiwit", { lineLimit: 1 }); },
   },
   control: ctx => { const s = status(ctx); return { title: "Log volgende", value: num(ctx, s.left) + " kcal", icon: "fork-knife", action: "logNext", privacy: true }; },

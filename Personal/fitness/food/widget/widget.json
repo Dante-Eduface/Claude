@@ -1,1 +1,26 @@
-{"skill": "73165ebf.0d766602", "harness": "1.1", "name": "Food Tracker", "prompt": "Kan je een widget maken voor het tracken van food.", "look": {"level": 3, "style": "Facts label", "idea": "Kcal die je nog mag eten en eiwit dat nog moet", "hero": "kcal over vandaag", "archetype": "number", "palette": "sky", "type": "rounded, hero 34"}, "hosts": [], "location": false, "settings": [], "connector": null, "updates": [{"kind": "clock", "origin": "inferred", "every": 1440}]}
+{
+ "harness": "1.1",
+ "skill": "73165ebf.2752cd90",
+ "name": "Food Tracker",
+ "prompt": "Kan je een widget maken voor het tracken van food. Ik wil in een oogopslag zien hoeveel ik van al mijn macro's heb gegeten en hoeveel ik nog moet eten.",
+ "look": {
+  "level": 3,
+  "style": "Facts label",
+  "idea": "Wat je van kcal, eiwit, koolhydraten en vet nog mag eten",
+  "hero": "de 4 macro's, gegeten en nog te eten",
+  "archetype": "tiles",
+  "palette": "sky",
+  "type": "rounded, hero 34"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}
