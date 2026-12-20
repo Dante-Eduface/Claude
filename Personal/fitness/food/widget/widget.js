@@ -78,7 +78,7 @@ const rings = (ctx, s, mode) => { const z = SIZES[mode], k = s.k;
   return HStack({ spacing: 8, align: "center", maxWidth: "infinity" }, big, VStack({ align: "leading", spacing: z.gap, ...LEFT }, side)); };
 // kcal en eiwit klein naast elkaar (large, extraLarge, extraWide)
 const duo = (ctx, s) => { const unitOf = (key, name, color, v) => HStack({ spacing: 8, align: "center", maxWidth: "infinity" },
-    ring(60, 7, key, v, t(key === "p" ? num(ctx, Math.max(0, GOALS.p - v)) : leftOf(ctx, key, v, false), 15, "bold", { color: inkOf(key, v), privacy: true, minScale: 0.7 })),
+    ring(72, 8, key, v, t(key === "p" ? num(ctx, Math.max(0, GOALS.p - v)) : leftOf(ctx, key, v, false), 17, "bold", { color: inkOf(key, v), privacy: true, minScale: 0.7 })),
     VStack({ align: "leading", spacing: 8, ...LEFT }, t(name, 15, "semibold", { color: color }), second(key === "k" ? (v > GOALS.k ? "kcal erover" : "kcal nog") : "g nog", 13, { privacy: true })));
   return HStack({ spacing: 12, maxWidth: "infinity" }, unitOf("k", "Kcal", COLORS.k, s.k), unitOf("p", "Eiwit", COLORS.p, s.p)); };
 
@@ -125,7 +125,7 @@ widget = {
     else if (f === "extraWide") body = [HStack({ spacing: 32, align: "top", ...FULL, frameAlign: "topLeading" },
       VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, links(), Spacer({ minLength: 8 }), agenda(ctx, H - 56)),
       VStack({ align: "leading", spacing: 8, width: 335, ...FULL, frameAlign: "topLeading" }, HStack({ spacing: 0, maxWidth: "infinity" }, Spacer({ minLength: 0 }), refreshBtn()), duo(ctx, s)))];
-    else body = [bar(), gap, agenda(ctx, H - 36 - 60 - 16 - 8), gap, duo(ctx, s)];
+    else body = [bar(), gap, agenda(ctx, H - 36 - 72 - 16 - 8), gap, duo(ctx, s)];
     return VStack({ ...root, align: "leading", spacing: 0, design: "rounded" }, body);
   },
   extraWide: ctx => widget.render(ctx),
