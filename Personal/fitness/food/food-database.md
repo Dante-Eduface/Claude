@@ -13,6 +13,7 @@ Regels:
 | Overnight oats (vast ontbijt) | 45 g havermout, 200 ml melk, 150 g magere kwark, 30 g whey, 100 g bessen | 480 | 50 | 55 | 8 | Koken W51 (19-12). Aliassen: mijn oats, usual oats, ontbijt zoals altijd, havermout. Vaak 15:00 |
 | Kwarkbak | 250 g magere kwark, 30 g whey, 50 g bessen | 300 | 46 | 18 | 3 | Koken W51, vaak 12:00 met lunch |
 | Kerrie-kip met zilvervliesrijst | 1 bakje (~615 g) | 620 | 58 | 60 | 16 | Koken W51, batch van 7. Schatting tot pangewicht bekend |
+| Kip-fried rice met bloemkoolrijst | 1 bakje (~415 g) | 360 | 53 | 18 | 6 | Koken extra batch 20-12, 4 bakjes, zonder rijst (kip, bloemkoolrijst, broccoli, doperwten, soja, sesamolie). Schatting |
 | Pinda-soja kip met basmati en broccoli | 1 bakje (~490 g) | 648 | 55 | 60 | 21 | Koken W51, batch van 7. Aliassen: kip met pindasaus. Schatting tot pangewicht bekend |
 | Skyr met amandelen en bessen | 200 g skyr, 15 g amandelen, 50 g blauwe bessen | 236 | 26 | 14 | 8 | Vaste snack S1, pre-gym di/do 15:30 |
 | Magere kwark | 250 g | 142 | 25 | 10 | 1 | Vaste snack S2 |
