@@ -66,7 +66,7 @@ const ARC = [["A", 0.5, 0.5, 0.5, 0, 359.9]];
 const ring = (d, w, key, v, ...kids) => ZStack({ width: d, height: d },
   Path({ d: ARC, stroke: FAINT, lineWidth: w, width: d - w, height: d - w }),
   v > 0 ? Path({ d: ARC, stroke: ringColor(key, v), lineWidth: w, trim: [0, Math.min(v / GOALS[key], 1)], rotation: -90, lineCap: "round", width: d - w, height: d - w }) : null, kids);
-const SIZES = { small: { D: 64, w: 8, d: 16, sw: 3, gap: 8 }, medium: { D: 82, w: 10, d: 26, sw: 3, gap: 2 }, large: { D: 130, w: 14, d: 40, sw: 5, gap: 5 } };
+const SIZES = { small: { D: 64, w: 8, d: 16, sw: 3, gap: 8 }, medium: { D: 82, w: 10, d: 26, sw: 3, gap: 2 }, large: { D: 140, w: 14, d: 44, sw: 5, gap: 4 } };
 const shortLeft = (ctx, key, v) => { const d = GOALS[key] - v; return d > 0 ? num(ctx, d) : key === "p" ? "0" : "+" + num(ctx, -d); };
 const say = (ctx, key, name, v) => name + ": " + eaten(ctx, key, v) + ", " + leftOf(ctx, key, v, true);   // voor VoiceOver
 // Links 1 grote ring (kcal), rechts 3 kleine ringen onder elkaar (eiwit, koolh., vet), elk een eigen kleur
@@ -78,8 +78,8 @@ const rings = (ctx, s, mode) => { const z = SIZES[mode], k = s.k;
     if (mode === "small") return HStack({ spacing: 4, height: z.d }, ring(z.d, z.sw, key, v), t(shortLeft(ctx, key, v), 13, "semibold", { label: lab, color: inkOf(key, v), privacy: true, ...LEFT }));
     if (mode === "medium") return HStack({ spacing: 6, height: z.d, maxWidth: "infinity" }, ring(z.d, z.sw, key, v, t(name[0], 13, "bold", { color: c })),
       second(eaten(ctx, key, v), 13, { label: lab, monospacedDigit: true, minScale: 0.8, privacy: true, ...LEFT }), t(leftOf(ctx, key, v, true), 13, "bold", { color: inkOf(key, v), minScale: 0.8, privacy: true }));
-    return HStack({ spacing: 8, height: z.d, maxWidth: "infinity" }, ring(z.d, z.sw, key, v, Icon(icon, { font: 17, color: c, label: name })),
-      VStack({ align: "leading", spacing: 8, ...LEFT }, t(leftOf(ctx, key, v, true), 15, "bold", { label: lab, color: inkOf(key, v), privacy: true }), second(num(ctx, v) + " / " + num(ctx, GOALS[key]) + " g", 13, { privacy: true }))); });
+    return HStack({ spacing: 8, height: z.d, maxWidth: "infinity" }, ring(z.d, z.sw, key, v, t(num(ctx, v), 13, "bold", { color: c, privacy: true, minScale: 0.8 })),
+      VStack({ align: "leading", spacing: 8, ...LEFT }, HStack({ spacing: 4 }, Icon(icon, { font: 17, color: c, label: name }), t(leftOf(ctx, key, v, true).replace(/ g$/, ""), 15, "bold", { label: lab, color: inkOf(key, v), privacy: true })))); });
   return HStack({ spacing: mode === "large" ? 12 : 8, align: "center", maxWidth: "infinity" }, big, VStack({ align: "leading", spacing: z.gap, ...LEFT }, side)); };
 
 const mealBtn = (ctx, id, h = 32, short) => { const n = countOf(ctx, id), on = n > 0, name = short ? MEALS[id][5] : MEALS[id][0];
@@ -104,7 +104,7 @@ const week = (ctx, key, goal, h) => { const today = dayNow(ctx);
 const average = ctx => { const days = daysFrom(dayNow(ctx) - 6, 7).filter(d => entries(ctx, d).length), n = days.length || 1;
   return days.length ? "Gemiddeld " + num(ctx, days.reduce((a, d) => a + totals(ctx, d).k, 0) / n) + " kcal · " + num(ctx, days.reduce((a, d) => a + totals(ctx, d).p, 0) / n) + " g eiwit" : "Nog geen gemiddelde"; };
 const hasHistory = ctx => daysFrom(dayNow(ctx) - 6, 6).some(d => entries(ctx, d).length);
-const plan = (ctx, rh = 24) => VStack({ align: "leading", spacing: 0, ...LEFT }, t("Plan van vandaag", 15, "semibold", { height: 24, ...LEFT }), PLAN.map(id => { const done = countOf(ctx, id) > 0;
+const plan = (ctx, rh = 24) => VStack({ align: "leading", spacing: 0, ...LEFT }, PLAN.map(id => { const done = countOf(ctx, id) > 0;
   return HStack({ spacing: 8, height: rh, maxWidth: "infinity" }, Icon(done ? "check-circle" : "circle", { font: 17, style: done ? "fill" : undefined, color: done ? ACCENT : GRAY, label: done ? "Gelogd" : "Nog te doen" }),
     t(MEALS[id][0], 13, "regular", { color: done ? GRAY : INK, ...LEFT }), second(MEALS[id][1] + " kcal", 13, { width: 64, textAlign: "trailing", monospacedDigit: true }), second(MEALS[id][2] + " g", 13, { width: 36, textAlign: "trailing", monospacedDigit: true })); }));
 const cap = s => second(s, 13, LEFT);
@@ -125,9 +125,9 @@ widget = {
     else if (f === "medium") body = [rings(ctx, s, "medium"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, photoIcon(), instrIcon(), mainBtn(ctx), mealBtn(ctx, "whey", 32, true), undoBtn(ctx, false))];
     else if (f === "large") body = [rings(ctx, s, "large"), gap, grid(ctx, ALL, 2, 36), gap, links()];
     else if (f === "extraWide") body = [HStack({ spacing: 32, align: "top", ...FULL, frameAlign: "topLeading" },
-      VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, rings(ctx, s, "large"), Spacer({ minLength: 8 }), grid(ctx, ALL, 2, 36), Spacer({ minLength: 8 }), links()),
-      VStack({ align: "leading", spacing: 8, width: 335, ...FULL, frameAlign: "topLeading" }, plan(ctx, hasHistory(ctx) ? 28 : 40), hasHistory(ctx) ? [Spacer({ minLength: 8 }), cap("kcal laatste 7 dagen"), week(ctx, "k", MAX, 40), cap(average(ctx))] : null))];
-    else body = [rings(ctx, s, "large"), gap, grid(ctx, ALL, 2, 36), gap, links(), gap, plan(ctx)];
+      VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, grid(ctx, ALL, 2, 36), Spacer({ minLength: 8 }), links(), Spacer({ minLength: 8 }), plan(ctx, 28)),
+      VStack({ align: "leading", spacing: 8, width: 335, ...FULL, frameAlign: "topLeading" }, rings(ctx, s, "large"), hasHistory(ctx) ? [Spacer({ minLength: 8 }), cap("kcal laatste 7 dagen"), week(ctx, "k", MAX, 40), cap(average(ctx))] : null))];
+    else body = [grid(ctx, ALL, 2, 36), gap, links(), gap, plan(ctx), gap, rings(ctx, s, "large")];
     return VStack({ ...root, align: "leading", spacing: 0, design: "rounded" }, body);
   },
   leftOut: { small: ["log"], medium: ["logNext"], large: ["logNext"], extraLarge: ["logNext"] },
