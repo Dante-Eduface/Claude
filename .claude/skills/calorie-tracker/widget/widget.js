@@ -7,7 +7,7 @@ const MACROS = [["k", "kcal", "fire"], ["p", "Eiwit", "barbell"], ["c", "Koolh."
 // MEALS: [naam, kcal, eiwit, koolh., vet]. KEYS: woorden in de log-omschrijving waaraan we de maaltijd herkennen.
 const MEALS = {
   oats: ["Oats", 500, 52, 50, 12], kwarkbak: ["Kwark", 270, 46, 12, 3],
-  lunch: ["Lunch", 600, 50, 60, 15], diner: ["Kip-fried rice", 475, 70, 20, 8],
+  lunch: ["Lunch", 600, 50, 60, 15], diner: ["Kip-fried rice", 445, 69, 20, 5],
   whey: ["Protein shake", 120, 24, 3, 2],
 };
 const KEYS = { oats: ["oats", "havermout", "overnight"], lunch: ["kerrie"], diner: ["pinda", "soja"], whey: ["shake"], kwarkbak: ["kwark"] };
