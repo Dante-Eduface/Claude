@@ -89,6 +89,16 @@ Het script herbouwt `calorie-report.html` vanzelf. Zet die daarna op de artifact
 
 Meerdere maaltijden in één bericht: eerst alles loggen, dan één keer bijwerken.
 
+## Widget bijwerken (20-12-2026, op verzoek van Dante)
+
+De iPhone-widget "Food Tracker" (artifact `0a5d4e68-bfb8-466a-bff5-8539f0b6975e`, https://claude.ai/artifact/2HER5AJ39A6igRirS5V8Fw) toont wat er vandaag gegeten is, met de log als bron. Na elke log, amend of delete (samen met het Dashboard hierboven):
+
+1. `python3 Personal/fitness/food/widget/build_feed.py` schrijft `Personal/fitness/food/widget/data.json` (vandaag, per maaltijd tijd, korte naam, kcal, eiwit, koolh., vet).
+2. `get_artifact` op de widget-slug voor de actuele `version`, daarna `publish_files` met `slug`, `base_version`, `mode: "patch"`, alleen `files: [{as: "data.json", path: "<repo>/Personal/fitness/food/widget/data.json"}]`. Geen `widget.js`, `widget.json`, `preview.json` of `index.html` meesturen.
+3. Niet melden dat het gebeurd is, tenzij het mislukt. De widget haalt de data zelf op (ongeveer elke 30 minuten, iOS bepaalt het moment) en Dante heeft een refresh-knop op de widget.
+
+Meerdere maaltijden in één bericht: eerst alles loggen, dan één keer bijwerken.
+
 ## Vragen beantwoorden
 
 - **"Laat het rapport zien", "dashboard", "calorie report":** geef de artifact-link, of open lokaal `Personal/fitness/food/calorie-report.html`.

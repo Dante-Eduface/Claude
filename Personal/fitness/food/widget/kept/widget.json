@@ -1,6 +1,6 @@
 {
  "harness": "1.1",
- "skill": "870f07ed.91b9aea5",
+ "skill": "870f07ed.47c73b5a",
  "name": "Food Tracker",
  "prompt": "Kan je een widget maken voor het tracken van food. Ik wil in een oogopslag zien hoeveel ik van al mijn macro's heb gegeten en hoeveel ik nog moet eten.",
  "look": {
@@ -18,9 +18,14 @@
  "connector": null,
  "updates": [
   {
+   "kind": "chat",
+   "origin": "inferred"
+  },
+  {
    "kind": "clock",
    "origin": "inferred",
    "every": 1440
   }
- ]
+ ],
+ "feed": true
 }
