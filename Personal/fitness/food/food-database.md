@@ -1,6 +1,6 @@
 # Food database
 
-_Aangelegd 19-12-2026. Bijgehouden door de skill `calorie-tracker`. Eerst hier zoeken, dan pas schatten._
+_Aangelegd 19-12-2026, bijgewerkt 20-12-2026 (geen skyr). Bijgehouden door de skill `calorie-tracker`. Eerst hier zoeken, dan pas schatten._
 
 Regels:
 - Eén rij per eten of vaste maaltijd. Waarden gelden voor de "Typical serving".
@@ -14,7 +14,7 @@ Regels:
 | Kwarkbak | 250 g magere kwark, 30 g whey, 50 g bessen | 300 | 46 | 18 | 3 | Koken W51, vaak 12:00 met lunch |
 | Kerrie-kip met zilvervliesrijst | 1 bakje (~615 g) | 620 | 58 | 60 | 16 | Koken W51, batch van 7. Schatting tot pangewicht bekend |
 | Pinda-soja kip met basmati en broccoli | 1 bakje (~490 g) | 648 | 55 | 60 | 21 | Koken W51, batch van 7. Aliassen: kip met pindasaus. Schatting tot pangewicht bekend |
-| Skyr met amandelen en bessen | 200 g skyr, 15 g amandelen, 50 g blauwe bessen | 236 | 26 | 14 | 8 | Vaste snack S1, pre-gym di/do 15:30 |
+| Skyr met amandelen en bessen | 200 g skyr, 15 g amandelen, 50 g blauwe bessen | 236 | 26 | 14 | 8 | Vaste snack S1, pre-gym di/do 15:30. Dante eet geen skyr (20-12-2026), niet meer voorstellen |
 | Magere kwark | 250 g | 142 | 25 | 10 | 1 | Vaste snack S2 |
 | Pasta bolognese met parmezaan (oud menu) | 1 bakje (65 g pasta droog, 150 g mager rundergehakt, saus, 15 g parmezaan) | 692 | 47 | 64 | 26 | Lunch W51 |
 | Kip-burrito bowl (oud menu) | 1 bakje (160 g kip, 55 g rijst droog, bonen, mais, paprika, 100 g Griekse yoghurt, 40 g avocado) | 662 | 58 | 73 | 12 | Diner W51 |

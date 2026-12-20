@@ -1,18 +1,23 @@
 // Food tracker. Doel 2.200 kcal is een maximum (cut tot Curaçao 26-01-2027), eiwit 190 g, koolh. 215 g, vet 65 g.
 // De waarden hieronder komen uit Personal/fitness/food/food-database.md. Wisselt het menu, pas MEALS aan.
-// MEALS: [naam, kcal, eiwit, koolh., vet]
+// MEALS: [naam, kcal, eiwit, koolh., vet, korte naam voor kleine knoppen]
+// Lunch en avond ('lunch', 'diner') zijn elke week de echte gerechten uit het Koken-doc (menu week 51, per portie).
 const MAX = 2200, PROT = 190;
 const GOALS = { k: MAX, p: PROT, c: 215, f: 65 };
 const MACROS = [["k", "kcal", "fire"], ["p", "Eiwit", "barbell"], ["c", "Koolh.", "grains"], ["f", "Vet", "drop"]];
 const MEALS = {
-  oats: ["Oats", 480, 50, 55, 8], kwarkbak: ["Kwarkbak", 300, 46, 18, 3], lunch: ["Lunch", 620, 58, 60, 16], diner: ["Avond", 648, 55, 60, 21],
-  skyr: ["Skyr", 236, 26, 14, 8], kwark: ["Kwark", 142, 25, 10, 1], whey: ["Whey", 120, 24, 3, 2], appel: ["Appel", 95, 0, 22, 0],
+  oats: ["Oats", 480, 50, 55, 8, "Oats"], kwarkbak: ["Kwark", 300, 46, 18, 3, "Kwark"],
+  lunch: ["Kerrie-kip", 646, 56, 80, 7, "Kerrie"], diner: ["Pinda-soja kip", 648, 55, 66, 17, "Pinda"],
+  whey: ["Protein shake", 120, 24, 3, 2, "Shake"],
 };
+// Oude knoppen (skyr, kwark, appel) zijn weg, maar wat er al mee gelogd is blijft meetellen.
+const OLD = { skyr: ["Skyr", 236, 26, 14, 8], kwark: ["Kwark", 142, 25, 10, 1], appel: ["Appel", 95, 0, 22, 0] };
+const meal = id => MEALS[id] ?? OLD[id];
 const CHAT = "https://claude.ai/code/session_011t24oPR8mFWWH41qFtCR1n";   // de chat "Food loggen": daar stuur je de foto
 const KOKEN = "https://claude.ai/artifact/LYhwoMJhFjV4VomkzvZp8U";   // Koken-doc: recepten, weegkaart en kookschema van de week
 const COLORS = { k: "#FFB547", p: "#6CC8F5", c: "#7BE0A4", f: "#FF8FB1" };   // 4 macro's, 4 kleuren
-const PLAN = ["oats", "kwarkbak", "lunch", "kwark", "diner"];   // volgorde voor de grote knop
-const ALL = Object.keys(MEALS), MED = ["oats", "lunch", "diner", "skyr", "kwark"];
+const PLAN = ["kwarkbak", "lunch", "oats", "diner"];   // volgorde van de dag (12:00, 12:00, 15:00, 18:00) voor de grote knop
+const ALL = ["oats", "kwarkbak", "lunch", "diner", "whey"];
 
 // Altijd donker, ook als de iPhone op licht staat: 1 vaste kleur per rol, geen light/dark-paren.
 const GROUND = "#0A1620", WELL = "#13262F", INK = "#E8F3FA", GRAY = "#E8F3FAB8";
@@ -46,9 +51,9 @@ const LEFT = { maxWidth: "infinity", frameAlign: "leading" };
 // 1 log per dag, vandaag ook: log[dag] = [[id, ms], ...]
 const dayNow = ctx => dayOf(ctx.now, ctx.timeZone);
 const entries = (ctx, day = dayNow(ctx)) => ctx.state.log[day] ?? [];
-const totals = (ctx, day) => entries(ctx, day).reduce((s, [id]) => ({ k: s.k + MEALS[id][1], p: s.p + MEALS[id][2], c: s.c + MEALS[id][3], f: s.f + MEALS[id][4] }), { k: 0, p: 0, c: 0, f: 0 });
+const totals = (ctx, day) => entries(ctx, day).reduce((s, [id]) => ({ k: s.k + meal(id)[1], p: s.p + meal(id)[2], c: s.c + meal(id)[3], f: s.f + meal(id)[4] }), { k: 0, p: 0, c: 0, f: 0 });
 const countOf = (ctx, id) => entries(ctx).filter(e => e[0] === id).length;
-const nextId = ctx => PLAN.find(id => !countOf(ctx, id)) ?? "skyr";
+const nextId = ctx => PLAN.find(id => !countOf(ctx, id)) ?? "whey";
 const num = (ctx, n) => new Intl.NumberFormat(ctx.locale).format(Math.round(n));
 const status = ctx => { const o = totals(ctx, dayNow(ctx)), left = MAX - o.k; return { ...o, left, over: left < 0 }; };
 const unit = key => (key === "k" ? "" : " g");
@@ -77,12 +82,12 @@ const rings = (ctx, s, mode) => { const z = SIZES[mode], k = s.k;
       VStack({ align: "leading", spacing: 8, ...LEFT }, t(leftOf(ctx, key, v, true), 15, "bold", { label: lab, color: inkOf(key, v), privacy: true }), second(num(ctx, v) + " / " + num(ctx, GOALS[key]) + " g", 13, { privacy: true }))); });
   return HStack({ spacing: mode === "large" ? 12 : 8, align: "center", maxWidth: "infinity" }, big, VStack({ align: "leading", spacing: z.gap, ...LEFT }, side)); };
 
-const mealBtn = (ctx, id, h = 32) => { const n = countOf(ctx, id), on = n > 0;
-  return Button({ action: "log", args: { id }, label: on ? MEALS[id][0] + ", " + n + " keer gelogd, tik voor nog een" : "Log " + MEALS[id][0] }, t(MEALS[id][0] + (n > 1 && MEALS[id][0].length < 7 ? " ×" + n : ""), 13, "semibold", { color: on ? GROUND : INK, background: on ? INK : null, ...(on ? {} : { border: { color: LINE, width: 1 } }), cornerRadius: h / 2, height: h, maxWidth: "infinity", textAlign: "center", padding: { horizontal: 4 } })); };
+const mealBtn = (ctx, id, h = 32, short) => { const n = countOf(ctx, id), on = n > 0, name = short ? MEALS[id][5] : MEALS[id][0];
+  return Button({ action: "log", args: { id }, label: on ? MEALS[id][0] + ", " + n + " keer gelogd, tik voor nog een" : "Log " + MEALS[id][0] }, t(name + (n > 1 && name.length < 7 ? " ×" + n : ""), 13, "semibold", { color: on ? GROUND : INK, background: on ? INK : null, ...(on ? {} : { border: { color: LINE, width: 1 } }), cornerRadius: h / 2, height: h, maxWidth: "infinity", textAlign: "center", padding: { horizontal: 4 } })); };
 const undoBtn = (ctx, wide, h = 32) => Button({ action: "undo", hidden: !entries(ctx).length, label: "Laatste ongedaan maken" }, wide
   ? HStack({ spacing: 4, height: h, maxWidth: "infinity", border: { color: LINE, width: 1 }, clip: "capsule" }, Icon("arrow-bend-up-left", { font: 17, weight: "semibold", color: INK }), t("Terug", 13, "semibold", { padding: { trailing: 4 } }))
   : Icon("arrow-bend-up-left", { font: 17, weight: "semibold", color: INK, width: 32, height: 32, border: { color: LINE, width: 1 }, clip: "circle" }));
-const mainBtn = ctx => Button({ action: "logNext", label: "Log volgende: " + MEALS[nextId(ctx)][0] }, t(MEALS[nextId(ctx)][0], 13, "semibold", { color: GROUND, background: INK, cornerRadius: 18, height: 36, maxWidth: "infinity", textAlign: "center", padding: { horizontal: 8 } }));
+const mainBtn = ctx => Button({ action: "logNext", label: "Log volgende: " + MEALS[nextId(ctx)][0] }, t(MEALS[nextId(ctx)][5], 13, "semibold", { color: GROUND, background: INK, cornerRadius: 18, height: 36, maxWidth: "infinity", textAlign: "center", padding: { horizontal: 8 } }));
 const photoIcon = () => Link(CHAT, Icon("camera", { label: "Foto loggen in de chat Food loggen", font: 17, weight: "semibold", color: INK, width: 32, height: 32, border: { color: LINE, width: 1 }, clip: "circle" }));
 const photoWide = () => Link(CHAT, HStack({ spacing: 6, height: 36, maxWidth: "infinity", background: INK, clip: "capsule" }, Icon("camera", { font: 17, weight: "semibold", color: GROUND }), t("Foto loggen", 13, "semibold", { color: GROUND, padding: { trailing: 4 } })));
 const instrIcon = () => Link(KOKEN, Icon("book-open", { label: "Instructies: recepten en kookschema", font: 17, weight: "semibold", color: INK, width: 32, height: 32, border: { color: LINE, width: 1 }, clip: "circle" }));
@@ -117,12 +122,12 @@ widget = {
     const f = ctx.family, s = status(ctx), gap = Spacer({ minLength: 8 });
     let body;
     if (f === "small") body = [rings(ctx, s, "small"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, mainBtn(ctx), undoBtn(ctx, false))];
-    else if (f === "medium") body = [rings(ctx, s, "medium"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, photoIcon(), instrIcon(), mainBtn(ctx), mealBtn(ctx, "skyr"), undoBtn(ctx, false))];
-    else if (f === "large") body = [rings(ctx, s, "large"), gap, grid(ctx, ALL, 3, 32), gap, links()];
+    else if (f === "medium") body = [rings(ctx, s, "medium"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, photoIcon(), instrIcon(), mainBtn(ctx), mealBtn(ctx, "whey", 32, true), undoBtn(ctx, false))];
+    else if (f === "large") body = [rings(ctx, s, "large"), gap, grid(ctx, ALL, 2, 36), gap, links()];
     else if (f === "extraWide") body = [HStack({ spacing: 32, align: "top", ...FULL, frameAlign: "topLeading" },
-      VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, rings(ctx, s, "large"), Spacer({ minLength: 8 }), grid(ctx, ALL, 3, 32), Spacer({ minLength: 8 }), links()),
+      VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, rings(ctx, s, "large"), Spacer({ minLength: 8 }), grid(ctx, ALL, 2, 36), Spacer({ minLength: 8 }), links()),
       VStack({ align: "leading", spacing: 8, width: 335, ...FULL, frameAlign: "topLeading" }, plan(ctx, hasHistory(ctx) ? 28 : 40), hasHistory(ctx) ? [Spacer({ minLength: 8 }), cap("kcal laatste 7 dagen"), week(ctx, "k", MAX, 40), cap(average(ctx))] : null))];
-    else body = [rings(ctx, s, "large"), gap, grid(ctx, ALL, 3), gap, links(), gap, plan(ctx)];
+    else body = [rings(ctx, s, "large"), gap, grid(ctx, ALL, 2, 36), gap, links(), gap, plan(ctx)];
     return VStack({ ...root, align: "leading", spacing: 0, design: "rounded" }, body);
   },
   leftOut: { small: ["log"], medium: ["logNext"], large: ["logNext"], extraLarge: ["logNext"] },
