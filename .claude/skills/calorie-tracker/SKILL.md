@@ -87,6 +87,8 @@ Het script herbouwt `calorie-report.html` vanzelf. Zet die daarna op de artifact
 2. `publish_files` met `slug`, `base_version` = die version, `files: [{as: "index.html", path: "<repo>/Personal/fitness/food/calorie-report.html"}]`. Geef `shared_live` mee als `read` niet `owner` is. Geen titel of icoon meegeven.
 3. Niet melden dat het gebeurd is, tenzij het mislukt. Mislukt het, zeg dat in één regel en log gewoon door.
 
+4. **iPhone-widget "Food Tracker" (sinds 20-12, Dante: "de widget moet altijd meelopen"):** `tracker.py feed` schrijft `Personal/fitness/food/widget-data.json`. Zet die met `publish_files` op slug `0a5d4e68-bfb8-466a-bff5-8539f0b6975e` als `data.json` (mode patch, alleen dat bestand, base_version via `list_files`). Nooit widget.js, widget.json of index.html meesturen; de widget zelf wijzigen gaat via de skill iphone-widget-builder.
+
 Meerdere maaltijden in één bericht: eerst alles loggen, dan één keer bijwerken.
 
 ## Vragen beantwoorden

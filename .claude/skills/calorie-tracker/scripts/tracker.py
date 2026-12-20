@@ -12,6 +12,7 @@ Commando's:
   weight      KG [--date ..] [--note ..]          (Wegen-thread is eigenaar, hier alleen overnemen)
   training    SESSIE [--done ja|nee|gepland] [--date ..] [--note ..]
   check       gelogd|gemist|open [--date ..] [--note ..]   (avondcheck beantwoord? voor de streak)
+  feed        [--date ..]   (widget-data.json = data.json van de iPhone-widget Food Tracker)
   money       --per JJJJ-MM-DD --saldo N [--leefgeld N] [--perdag N] [--vermogen N]  (uit Geldplan)
   set-goal    N [--mode cut|bulk] [--protein G] [--cutoff HH:MM]
   list        [--date JJJJ-MM-DD]
@@ -39,6 +40,7 @@ REPO = Path(__file__).resolve().parents[4]
 DATA_DIR = Path(os.environ.get("CALORIE_DATA_DIR", REPO / "Personal" / "fitness" / "food"))
 XLSX = DATA_DIR / "calorie-log.xlsx"
 REPORT = DATA_DIR / "calorie-report.html"
+FEED = DATA_DIR / "widget-data.json"  # data.json van de widget "Food Tracker"
 
 LOG_COLS = ["ID", "Date", "Time", "Meal", "Description", "Calories", "Protein (g)",
             "Carbs (g)", "Fat (g)", "Source"]
@@ -215,6 +217,27 @@ def log_streak(wb, today):
         d += timedelta(days=1)
     state = "rood" if miss >= 2 else "oranje" if miss == 1 else "groen" if n else "open"
     return {"days": n, "state": state, "missed": miss, "hist": hist[-14:]}
+
+
+def short_name(desc):
+    d = str(desc).split("(")[0].split(":")[0].strip()
+    return d if len(d) <= 24 else d[:23].rstrip() + "…"
+
+
+def cmd_feed(a):
+    """data.json voor de iPhone-widget "Food Tracker" (feed). Altijd gelijk aan de log van vandaag."""
+    import json
+    wb = load()
+    d = as_date(a.date) if a.date else now().date()
+    log = sorted((r for r in rows(wb) if as_date(r["Date"]) == d), key=lambda r: str(r["Time"]))
+    from datetime import timezone
+    out = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "day": d.isoformat(),
+           "log": [{"t": str(r["Time"])[:5], "n": str(r["Description"])[:60], "s": short_name(r["Description"]),
+                    "k": round(float(r["Calories"] or 0)), "p": round(float(r["Protein (g)"] or 0)),
+                    "c": round(float(r["Carbs (g)"] or 0)), "f": round(float(r["Fat (g)"] or 0))} for r in log]}
+    FEED.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(FEED)
 
 
 def cmd_check(a):
@@ -488,6 +511,9 @@ def main():
     tr.add_argument("--date")
     tr.add_argument("--note")
 
+    fd = sub.add_parser("feed", help="widget-data.json voor de iPhone-widget (data.json)")
+    fd.add_argument("--date")
+
     ck = sub.add_parser("check", help="avondcheck van een dag: gelogd, gemist of open")
     ck.add_argument("status", choices=["gelogd", "gemist", "open"])
     ck.add_argument("--date")
@@ -513,7 +539,7 @@ def main():
 
     a = p.parse_args()
     {"init": cmd_init, "log": cmd_log, "amend": cmd_amend, "status": cmd_status, "list": cmd_list,
-     "report": cmd_report, "html": cmd_html, "weight": cmd_weight, "money": cmd_money, "training": cmd_training, "check": cmd_check, "set-goal": cmd_set_goal}[a.cmd](a)
+     "report": cmd_report, "html": cmd_html, "weight": cmd_weight, "money": cmd_money, "training": cmd_training, "check": cmd_check, "feed": cmd_feed, "set-goal": cmd_set_goal}[a.cmd](a)
 
 
 if __name__ == "__main__":
