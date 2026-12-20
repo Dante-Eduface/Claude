@@ -99,14 +99,14 @@ const rowsOf = ctx => { const wd = (dayNow(ctx) + 4) % 7, ids = [...Object.keys(
   const planned = ids.map(id => ({ time: time(id), name: MEALS[id][0], k: got[id] ? got[id].k : MEALS[id][1], p: got[id] ? got[id].p : MEALS[id][2], done: !!got[id], extra: false }));
   const extra = pool.filter(x => !x.used).map(x => ({ time: x.t || "00:00", name: x.s, k: x.k, p: x.p, done: true, extra: true }));
   return [...planned, ...extra].sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0)); };
-const agenda = (ctx, avail) => { let rows = rowsOf(ctx); const cap26 = Math.max(3, Math.floor(avail / 26));
+const agenda = (ctx, avail) => { let rows = rowsOf(ctx); const cap26 = Math.max(3, Math.floor((avail + 8) / 34));
   while (rows.length > cap26) { const i = rows.findIndex(r => r.done); rows.splice(i < 0 ? 0 : i, 1); }
-  const n = rows.length, rh = Math.floor(avail / Math.max(n, 1)), compact = rh < 52, h = compact ? Math.max(26, Math.min(rh, 36)) : Math.min(rh, 68), nextAt = rows.findIndex(r => !r.done && !r.extra);
-  return VStack({ align: "leading", spacing: 0, ...LEFT }, rows.map((r, i) => { const next = i === nextAt, ink = next ? INK : r.done ? GRAY : INK;
-    return HStack({ spacing: 10, height: h, maxWidth: "infinity" }, t(r.time, compact ? 15 : 17, next ? "bold" : "regular", { color: next ? INK : GRAY, width: compact ? 46 : 54, frameAlign: "leading" }),
+  const n = rows.length, sp = 8, rh = Math.floor((avail - sp * (n - 1)) / Math.max(n, 1)), compact = rh < 46, h = compact ? Math.max(26, Math.min(rh, 34)) : Math.min(rh, 54), nextAt = rows.findIndex(r => !r.done && !r.extra);
+  return VStack({ align: "leading", spacing: sp, ...LEFT }, rows.map((r, i) => { const next = i === nextAt, ink = next ? INK : r.done ? GRAY : INK;
+    return HStack({ spacing: 10, height: h, maxWidth: "infinity" }, t(r.time, 15, next ? "bold" : "regular", { color: next ? INK : GRAY, width: compact ? 46 : 54, frameAlign: "leading" }),
       Rectangle({ fill: next ? ACCENT : LINE, width: 3, height: h - (compact ? 8 : 16) }),
-      compact ? t(r.name, 15, next ? "bold" : "semibold", { color: ink, ...LEFT }) : VStack({ align: "leading", spacing: 8, ...LEFT }, t(r.name, 17, next ? "bold" : "semibold", { color: ink, ...LEFT }), second(r.k + " kcal · " + r.p + " g eiwit", 15, { ...LEFT })),
-      Icon(r.done ? "check-circle" : "circle", { font: compact ? 20 : 28, style: r.done ? "fill" : undefined, color: r.done ? ACCENT : GRAY })); })); };
+      compact ? t(r.name, 15, next ? "bold" : "semibold", { color: ink, ...LEFT }) : VStack({ align: "leading", spacing: 8, ...LEFT }, t(r.name, 15, next ? "bold" : "semibold", { color: ink, ...LEFT }), second(r.k + " kcal · " + r.p + " g eiwit", 13, { ...LEFT })),
+      Icon(r.done ? "check-circle" : "circle", { font: 20, style: r.done ? "fill" : undefined, color: r.done ? ACCENT : GRAY })); })); };
 const heightOf = ctx => ctx.height ?? ({ large: 318, extraLarge: 554, extraWide: 318 }[ctx.family] ?? 318);
 
 widget = {
