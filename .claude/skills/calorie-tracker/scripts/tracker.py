@@ -220,8 +220,11 @@ def log_streak(wb, today):
 
 
 def short_name(desc):
-    d = str(desc).split("(")[0].split(":")[0].strip()
-    return d if len(d) <= 24 else d[:23].rstrip() + "…"
+    d = str(desc).split("(")[0].split(":")[0]
+    for cut in (" na ", " met ", " zonder "):
+        d = d.split(cut)[0]
+    d = d.strip()
+    return d if len(d) <= 18 else d[:17].rstrip() + "…"
 
 
 def cmd_feed(a):
