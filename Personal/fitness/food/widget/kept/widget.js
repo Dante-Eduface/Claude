@@ -82,6 +82,10 @@ const rings = (ctx, s, mode) => { const z = SIZES[mode], k = s.k;
       VStack({ align: "leading", spacing: 8, ...LEFT }, HStack({ spacing: 4 }, Icon(icon, { font: 17, color: c, label: name }), t(leftOf(ctx, key, v, true).replace(/ g$/, ""), 15, "bold", { label: lab, color: inkOf(key, v), privacy: true })))); });
   return HStack({ spacing: mode === "large" ? 12 : 8, align: "center", maxWidth: "infinity" }, big, VStack({ align: "leading", spacing: z.gap, ...LEFT }, side)); };
 
+const duo = (ctx, s) => { const unitOf = (key, name, color, v) => HStack({ spacing: 8, align: "center", maxWidth: "infinity" },
+    ring(60, 7, key, v, t(key === "p" ? num(ctx, Math.max(0, GOALS.p - v)) : leftOf(ctx, key, v, false), 15, "bold", { color: inkOf(key, v), privacy: true, minScale: 0.7 })),
+    VStack({ align: "leading", spacing: 8, ...LEFT }, t(name, 15, "semibold", { color: color }), second(key === "k" ? (v > GOALS.k ? "kcal erover" : "kcal nog") : "g nog", 13, { privacy: true })));
+  return HStack({ spacing: 12, maxWidth: "infinity" }, unitOf("k", "Kcal", COLORS.k, s.k), unitOf("p", "Eiwit", COLORS.p, s.p)); };
 const mealBtn = (ctx, id, h = 32, short) => { const n = countOf(ctx, id), on = n > 0, name = short ? MEALS[id][5] : MEALS[id][0];
   return Button({ action: "log", args: { id }, label: on ? MEALS[id][0] + ", " + n + " keer gelogd, tik voor nog een" : "Log " + MEALS[id][0] }, t(name + (n > 1 && name.length < 7 ? " ×" + n : ""), 13, "semibold", { color: on ? GROUND : INK, background: on ? INK : null, ...(on ? {} : { border: { color: LINE, width: 1 } }), cornerRadius: h / 2, height: h, maxWidth: "infinity", textAlign: "center", padding: { horizontal: 4 } })); };
 const undoBtn = (ctx, wide, h = 32) => Button({ action: "undo", hidden: !entries(ctx).length, label: "Laatste ongedaan maken" }, wide
@@ -111,12 +115,12 @@ const cap = s => second(s, 13, LEFT);
 // Agenda: tijden uit het weekmenu (lunch 12:00, oats 14:30, diner 18:00). Op gymdagen (di, do, za, zo) staat de protein shake na de gym erbij, 16:45 (training 15:15 tot 16:45 volgens Todoist, project Agenda).
 const TIMES = { kwarkbak: "12:00", lunch: "12:00", oats: "14:30", diner: "18:00" };
 const GYM = { 2: "16:45", 4: "16:45", 6: "16:45", 0: "16:45" };
-const agenda = (ctx, rh = 44) => { const wd = (dayNow(ctx) + 4) % 7, rows = [...PLAN.map(id => [TIMES[id], id]), ...(GYM[wd] ? [[GYM[wd], "whey"]] : [])].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+const agenda = (ctx, rh = 64) => { const wd = (dayNow(ctx) + 4) % 7, rows = [...PLAN.map(id => [TIMES[id], id]), ...(GYM[wd] ? [[GYM[wd], "whey"]] : [])].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
   return VStack({ align: "leading", spacing: 0, ...LEFT }, rows.map(([time, id]) => { const done = countOf(ctx, id) > 0, m = MEALS[id];
     return Button({ action: "toggle", args: { id }, label: (done ? "Gelogd, tik om weg te halen: " : "Log ") + m[0] + ", " + time },
-      HStack({ spacing: 10, height: rh, maxWidth: "infinity" }, t(time, 15, "regular", { color: done ? GRAY : INK, width: 48 }),
-        VStack({ align: "leading", spacing: 0, ...LEFT }, t(m[0], 15, "semibold", { color: done ? GRAY : INK, ...LEFT }), second(m[1] + " kcal · " + m[2] + " g eiwit", 13, { ...LEFT })),
-        Icon(done ? "check-circle" : "circle", { font: 20, style: done ? "fill" : undefined, color: done ? ACCENT : GRAY }))); })); };
+      HStack({ spacing: 10, height: rh, maxWidth: "infinity" }, t(time, 17, "regular", { color: done ? GRAY : INK, width: 56 }),
+        VStack({ align: "leading", spacing: 0, ...LEFT }, t(m[0], 17, "semibold", { color: done ? GRAY : INK, ...LEFT }), second(m[1] + " kcal · " + m[2] + " g eiwit", 15, { ...LEFT })),
+        Icon(done ? "check-circle" : "circle", { font: 28, style: done ? "fill" : undefined, color: done ? ACCENT : GRAY }))); })); };
 const bar = () => HStack({ spacing: 8 }, photoWide(), instrWide());
 
 widget = {
@@ -136,9 +140,9 @@ widget = {
     else if (f === "medium") body = [rings(ctx, s, "medium"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, photoIcon(), instrIcon(), mainBtn(ctx), mealBtn(ctx, "whey", 32, true), undoBtn(ctx, false))];
     else if (f === "large") body = [rings(ctx, s, "large"), gap, grid(ctx, ALL, 2, 36), gap, links()];
     else if (f === "extraWide") body = [HStack({ spacing: 32, align: "top", ...FULL, frameAlign: "topLeading" },
-      VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, bar(), Spacer({ minLength: 8 }), agenda(ctx, 44)),
-      VStack({ align: "leading", spacing: 8, width: 335, ...FULL, frameAlign: "topLeading" }, rings(ctx, s, "large"), hasHistory(ctx) ? [Spacer({ minLength: 8 }), cap("kcal laatste 7 dagen"), week(ctx, "k", MAX, 40), cap(average(ctx))] : null))];
-    else body = [bar(), gap, agenda(ctx), gap, rings(ctx, s, "large")];
+      VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, bar(), Spacer({ minLength: 8 }), agenda(ctx, 52)),
+      VStack({ align: "leading", spacing: 8, width: 335, ...FULL, frameAlign: "topLeading" }, duo(ctx, s), hasHistory(ctx) ? [Spacer({ minLength: 8 }), cap("kcal laatste 7 dagen"), week(ctx, "k", MAX, 40), cap(average(ctx))] : null))];
+    else body = [bar(), gap, agenda(ctx), gap, duo(ctx, s)];
     return VStack({ ...root, align: "leading", spacing: 0, design: "rounded" }, body);
   },
   leftOut: { small: ["log", "toggle"], medium: ["logNext", "toggle"], large: ["logNext", "toggle", "log", "undo"], extraLarge: ["logNext", "log", "undo"] },
