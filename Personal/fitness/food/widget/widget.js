@@ -3,7 +3,7 @@
 // MEALS: [naam, kcal, eiwit, koolh., vet]
 const MAX = 2200, PROT = 190;
 const GOALS = { k: MAX, p: PROT, c: 215, f: 65 };
-const MACROS = [["k", "kcal"], ["p", "Eiwit"], ["c", "Koolh."], ["f", "Vet"]];
+const MACROS = [["k", "kcal", "fire"], ["p", "Eiwit", "barbell"], ["c", "Koolh.", "grains"], ["f", "Vet", "drop"]];
 const MEALS = {
   oats: ["Oats", 480, 50, 55, 8], kwarkbak: ["Kwarkbak", 300, 46, 18, 3], lunch: ["Lunch", 620, 58, 60, 16], diner: ["Avond", 648, 55, 60, 21],
   skyr: ["Skyr", 236, 26, 14, 8], kwark: ["Kwark", 142, 25, 10, 1], whey: ["Whey", 120, 24, 3, 2], appel: ["Appel", 95, 0, 22, 0],
@@ -12,10 +12,10 @@ const CHAT = "https://claude.ai/code/session_011t24oPR8mFWWH41qFtCR1n";   // de 
 const PLAN = ["oats", "kwarkbak", "lunch", "kwark", "diner"];   // volgorde voor de grote knop
 const ALL = Object.keys(MEALS), MED = ["oats", "lunch", "diner", "skyr", "kwark"];
 
-const P = (light, dark) => ({ light, dark });
-const GROUND = P("#A5DDFE", "#012A3E"), WELL = P("#7DCFFE", "#003A54"), INK = P("#012333", "#E5F4FE"), GRAY = P("#012333BF", "#E5F4FEB8");
-const ACCENT = P("#024E6E", "#85D2FE"), MUTED = P("#012333B8", "#E5F4FE9E"), WARN = P("#B3261E", "#FF9A8A");
-const FAINT = P("#01233326", "#E5F4FE26"), LINE = P("#01233340", "#E5F4FE40");
+// Altijd donker, ook als de iPhone op licht staat: 1 vaste kleur per rol, geen light/dark-paren.
+const GROUND = "#0A1620", WELL = "#13262F", INK = "#E8F3FA", GRAY = "#E8F3FAB8";
+const ACCENT = "#6CC8F5", MUTED = "#E8F3FA9E", WARN = "#FF8A7A";
+const FAINT = "#E8F3FA26", LINE = "#E8F3FA40";
 
 // from start.js, as it is
 const DAY = 86400000;
@@ -55,19 +55,21 @@ const inkOf = (key, v) => (hot(key, v) ? WARN : INK);
 const leftOf = (ctx, key, v, words) => { const d = GOALS[key] - v; return d > 0 ? (words ? "nog " : "") + num(ctx, d) + unit(key) : key === "p" ? "gehaald" : "+" + num(ctx, -d) + unit(key); };
 const eaten = (ctx, key, v) => num(ctx, v) + " / " + num(ctx, GOALS[key]) + unit(key);
 const bar = (key, v) => Progress({ value: Math.min(v, GOALS[key]), total: GOALS[key], tint: hot(key, v) ? WARN : ACCENT });
-const smallLine = (ctx, key, name, v) => { const d = GOALS[key] - v, n = num(ctx, Math.abs(d)) + unit(key);
-  return key === "k" ? (d >= 0 ? n + " kcal over" : "+" + n + " kcal erover") : key === "p" ? (d > 0 ? n + " eiwit nog" : "eiwit gehaald") : (d >= 0 ? n + " " + name.toLowerCase() + " nog" : "+" + n + " " + name.toLowerCase() + " erover"); };
+const smallLine = (ctx, key, name, v) => { const d = GOALS[key] - v, n = num(ctx, Math.abs(d)) + unit(key), what = key === "k" ? "kcal" : name.toLowerCase();
+  return key === "p" && d <= 0 ? "eiwit gehaald" : d >= 0 || key === "p" ? n + " " + what + (key === "k" ? " over" : " nog") : "+" + n + " " + what + " erover"; };
+const smallShort = (ctx, key, v) => { const d = GOALS[key] - v, n = num(ctx, Math.abs(d)) + unit(key); return key === "p" && d <= 0 ? "gehaald" : d >= 0 ? n + (key === "k" ? " over" : " nog") : "+" + n + " erover"; };
+const mIcon = (icon, key, v, o = {}) => Icon(icon, { font: 17, color: hot(key, v) ? WARN : ACCENT, ...o });
 // 3 vormen van dezelfde 4 macro's: small (gewoon nog te eten), medium (1 regel met balk), large en groter (2 regels)
-const macros = (ctx, s, mode) => VStack({ align: "leading", spacing: mode === "full" ? 12 : mode === "line" ? 2 : 0, ...LEFT }, MACROS.map(([key, name]) => { const v = s[key];
-  if (mode === "small") return t(smallLine(ctx, key, name, v), key === "k" ? 15 : 13, key === "k" ? "bold" : "regular", { height: key === "k" ? 22 : 20, color: inkOf(key, v), privacy: true, minScale: 0.7, ...LEFT });
-  if (mode === "line") return HStack({ spacing: 8, height: 18, maxWidth: "infinity" }, t(name, 13, "semibold", { width: 44, frameAlign: "leading" }), bar(key, v),
+const macros = (ctx, s, mode) => VStack({ align: "leading", spacing: mode === "full" ? 12 : mode === "line" ? 2 : 0, ...LEFT }, MACROS.map(([key, name, icon]) => { const v = s[key];
+  if (mode === "small") return HStack({ spacing: 6, height: key === "k" ? 22 : 20, maxWidth: "infinity" }, mIcon(icon, key, v), t(smallShort(ctx, key, v), key === "k" ? 15 : 13, key === "k" ? "bold" : "regular", { label: smallLine(ctx, key, name, v), color: inkOf(key, v), privacy: true, minScale: 0.7, ...LEFT }));
+  if (mode === "line") return HStack({ spacing: 8, height: 18, maxWidth: "infinity" }, mIcon(icon, key, v), t(name, 13, "semibold", { width: 44, frameAlign: "leading" }), bar(key, v),
     second(eaten(ctx, key, v), 13, { width: 96, frameAlign: "leading", monospacedDigit: true, minScale: 0.8, privacy: true }), t(leftOf(ctx, key, v, true), 13, "bold", { width: 70, frameAlign: "trailing", textAlign: "trailing", color: inkOf(key, v), minScale: 0.8, privacy: true }));
-  return VStack({ align: "leading", spacing: 4, ...LEFT }, HStack({ spacing: 8, maxWidth: "infinity" }, t(name, 15, "semibold"), second(eaten(ctx, key, v), 15, { privacy: true, minScale: 0.8 }), Spacer({ minLength: 0 }), t(leftOf(ctx, key, v, true), 15, "bold", { color: inkOf(key, v), privacy: true })), bar(key, v)); }));
+  return VStack({ align: "leading", spacing: 4, ...LEFT }, HStack({ spacing: 6, maxWidth: "infinity" }, mIcon(icon, key, v), t(name, 15, "semibold"), second(eaten(ctx, key, v), 15, { privacy: true, minScale: 0.8 }), Spacer({ minLength: 0 }), t(leftOf(ctx, key, v, true), 15, "bold", { color: inkOf(key, v), privacy: true })), bar(key, v)); }));
 
 const mealBtn = (ctx, id, h = 32) => { const n = countOf(ctx, id), on = n > 0;
   return Button({ action: "log", args: { id }, label: on ? MEALS[id][0] + ", " + n + " keer gelogd, tik voor nog een" : "Log " + MEALS[id][0] }, t(MEALS[id][0] + (n > 1 && MEALS[id][0].length < 7 ? " ×" + n : ""), 13, "semibold", { color: on ? GROUND : INK, background: on ? INK : null, ...(on ? {} : { border: { color: LINE, width: 1 } }), cornerRadius: h / 2, height: h, maxWidth: "infinity", textAlign: "center", padding: { horizontal: 4 } })); };
 const undoBtn = (ctx, wide, h = 32) => Button({ action: "undo", hidden: !entries(ctx).length, label: "Laatste ongedaan maken" }, wide
-  ? t("Terug", 13, "semibold", { border: { color: LINE, width: 1 }, cornerRadius: h / 2, height: h, maxWidth: "infinity", textAlign: "center", padding: { horizontal: 4 } })
+  ? HStack({ spacing: 4, height: h, maxWidth: "infinity", border: { color: LINE, width: 1 }, clip: "capsule" }, Icon("arrow-bend-up-left", { font: 17, weight: "semibold", color: INK }), t("Terug", 13, "semibold", { padding: { trailing: 4 } }))
   : Icon("arrow-bend-up-left", { font: 17, weight: "semibold", color: INK, width: 32, height: 32, border: { color: LINE, width: 1 }, clip: "circle" }));
 const mainBtn = ctx => Button({ action: "logNext", label: "Log volgende: " + MEALS[nextId(ctx)][0] }, t(MEALS[nextId(ctx)][0], 13, "semibold", { color: GROUND, background: INK, cornerRadius: 18, height: 36, maxWidth: "infinity", textAlign: "center", padding: { horizontal: 8 } }));
 const photoIcon = () => Link(CHAT, Icon("camera", { label: "Foto loggen in de chat Food loggen", font: 17, weight: "semibold", color: INK, width: 32, height: 32, border: { color: LINE, width: 1 }, clip: "circle" }));
@@ -106,7 +108,7 @@ widget = {
     else if (f === "extraWide") body = [HStack({ spacing: 32, align: "top", ...FULL, frameAlign: "topLeading" },
       VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, macros(ctx, s, "full"), Spacer({ minLength: 8 }), grid(ctx, ALL, 3, 32), Spacer({ minLength: 8 }), photoWide()),
       VStack({ align: "leading", spacing: 8, width: 335, ...FULL, frameAlign: "topLeading" }, plan(ctx, hasHistory(ctx) ? 28 : 40), hasHistory(ctx) ? [Spacer({ minLength: 8 }), cap("kcal laatste 7 dagen"), week(ctx, "k", MAX, 40), cap(average(ctx))] : null))];
-    else body = [macros(ctx, s, "full"), gap, grid(ctx, ALL, 3), Spacer({ minLength: 8 }), photoWide(), gap, plan(ctx), gap, hasHistory(ctx) ? [cap("kcal laatste 7 dagen"), week(ctx, "k", MAX, 16)] : null];
+    else body = [macros(ctx, s, "full"), gap, grid(ctx, ALL, 3), Spacer({ minLength: 8 }), photoWide(), gap, plan(ctx),];
     return VStack({ ...root, align: "leading", spacing: 0, design: "rounded" }, body);
   },
   leftOut: { small: ["log"], medium: ["logNext"], large: ["logNext"], extraLarge: ["logNext"] },
