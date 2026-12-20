@@ -16,7 +16,7 @@ const GYM = { 2: "16:45", 4: "16:45", 6: "16:45", 0: "16:45" };   // di, do, za,
 const MATCH = ["oats", "lunch", "diner", "whey", "kwarkbak"];   // volgorde waarin een log-regel aan een plan-item gekoppeld wordt
 const CHAT = "https://claude.ai/code/session_011t24oPR8mFWWH41qFtCR1n";   // de chat "Food loggen": daar stuur je de foto
 const KOKEN = "https://claude.ai/artifact/LYhwoMJhFjV4VomkzvZp8U";   // Koken-doc: recepten, weegkaart en kookschema van de week
-const COLORS = { k: "#FFB547", p: "#6CC8F5", c: "#7BE0A4", f: "#FF8FB1" };
+const COLORS = { k: "#FFB547", p: "#B69CFF", c: "#7BE0A4", f: "#FF8FB1" };
 
 // Altijd donker, ook als de iPhone op licht staat: 1 vaste kleur per rol, geen light/dark-paren.
 const GROUND = "#0A1620", WELL = "#13262F", INK = "#E8F3FA", GRAY = "#E8F3FAB8";
