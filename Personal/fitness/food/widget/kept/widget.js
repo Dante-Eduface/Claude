@@ -16,7 +16,7 @@ const GYM = { 2: "16:45", 4: "16:45", 6: "16:45", 0: "16:45" };   // di, do, za,
 const MATCH = ["oats", "lunch", "diner", "whey", "kwarkbak"];   // volgorde waarin een log-regel aan een plan-item gekoppeld wordt
 const CHAT = "https://claude.ai/code/session_011t24oPR8mFWWH41qFtCR1n";   // de chat "Food loggen": daar stuur je de foto
 const KOKEN = "https://claude.ai/artifact/LYhwoMJhFjV4VomkzvZp8U";   // Koken-doc: recepten, weegkaart en kookschema van de week
-const COLORS = { k: "#FFB547", p: "#B69CFF", c: "#7BE0A4", f: "#FF8FB1" };
+const COLORS = { k: "#FFB547", p: "#5EDB7A", c: "#B69CFF", f: "#FF8FB1" };
 
 // Altijd donker, ook als de iPhone op licht staat: 1 vaste kleur per rol, geen light/dark-paren.
 const GROUND = "#0A1620", WELL = "#13262F", INK = "#E8F3FA", GRAY = "#E8F3FAB8";
@@ -53,7 +53,7 @@ const isoOf = day => new Date(day * DAY).toISOString().slice(0, 10);
 const logOf = ctx => { const f = ctx.state.feed; return f && f.day === isoOf(dayNow(ctx)) ? f.log : []; };
 const sumOf = list => list.reduce((s, e) => ({ k: s.k + e.k, p: s.p + e.p, c: s.c + e.c, f: s.f + e.f }), { k: 0, p: 0, c: 0, f: 0 });
 const num = (ctx, n) => new Intl.NumberFormat(ctx.locale).format(Math.round(n));
-const status = ctx => { const o = sumOf(logOf(ctx)), left = MAX - o.k; return { ...o, left, over: left < 0 }; };
+const status = ctx => { const o = sumOf(rowsOf(ctx).filter(r => r.done)), left = MAX - o.k; return { ...o, left, over: left < 0 }; };
 const unit = key => (key === "k" ? "" : " g");
 const hot = (key, v) => (key === "k" ? v >= GOALS.k * 0.9 : key !== "p" && v > GOALS[key]);
 const inkOf = (key, v) => (hot(key, v) ? WARN : INK);
@@ -79,7 +79,7 @@ const rings = (ctx, s, mode) => { const z = SIZES[mode], k = s.k;
 // kcal en eiwit klein naast elkaar (large, extraLarge, extraWide)
 const duo = (ctx, s) => { const unitOf = (key, name, color, v) => HStack({ spacing: 8, align: "center", maxWidth: "infinity" },
     ring(72, 8, key, v, t(key === "p" ? num(ctx, Math.max(0, GOALS.p - v)) : leftOf(ctx, key, v, false), 17, "bold", { color: inkOf(key, v), privacy: true, minScale: 0.7 })),
-    VStack({ align: "leading", spacing: 8, ...LEFT }, t(name, 15, "semibold", { color: color }), second(key === "k" ? (v > GOALS.k ? "kcal erover" : "kcal nog") : "g nog", 13, { privacy: true })));
+    VStack({ align: "leading", spacing: 8, ...LEFT }, t(name, 15, "semibold", { color: color }), second(key === "k" ? (v > GOALS.k ? "erover" : "kcal nog") : "g nog", 13, { privacy: true })));
   return HStack({ spacing: 12, maxWidth: "infinity" }, unitOf("k", "Kcal", COLORS.k, s.k), unitOf("p", "Eiwit", COLORS.p, s.p)); };
 
 const photoIcon = () => Link(CHAT, Icon("camera", { label: "Foto loggen in de chat Food loggen", font: 17, weight: "semibold", color: INK, width: 32, height: 32, border: { color: LINE, width: 1 }, clip: "circle" }));
@@ -96,27 +96,36 @@ const cap = s => second(s, 13, LEFT);
 const rowsOf = ctx => { const wd = (dayNow(ctx) + 4) % 7, ids = [...Object.keys(TIMES), ...(GYM[wd] ? ["whey"] : [])], time = id => (id === "whey" ? GYM[wd] : TIMES[id]);
   const pool = logOf(ctx).map(e => ({ ...e, used: false })), got = {};
   for (const id of MATCH) { if (!ids.includes(id)) continue; const e = pool.find(x => !x.used && KEYS[id].some(w => x.n.toLowerCase().includes(w))); if (e) { e.used = true; got[id] = e; } }
-  const planned = ids.map(id => ({ time: time(id), name: MEALS[id][0], k: got[id] ? got[id].k : MEALS[id][1], p: got[id] ? got[id].p : MEALS[id][2], done: !!got[id], extra: false }));
-  const extra = pool.filter(x => !x.used).map(x => ({ time: x.t || "00:00", name: x.s, k: x.k, p: x.p, done: true, extra: true }));
+  const ticked = (ctx.state.ticks ?? {})[isoOf(dayNow(ctx))] ?? [];
+  const planned = ids.map(id => { const e = got[id], tick = !e && ticked.includes(id); return { id, time: time(id), name: MEALS[id][0], k: e ? e.k : MEALS[id][1], p: e ? e.p : MEALS[id][2], c: e ? e.c : MEALS[id][3], f: e ? e.f : MEALS[id][4], done: !!e || tick, extra: false }; });
+  const extra = pool.filter(x => !x.used).map(x => ({ time: x.t || "00:00", name: x.s, k: x.k, p: x.p, c: x.c, f: x.f, done: true, extra: true }));
   return [...planned, ...extra].sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0)); };
 const agenda = (ctx, avail) => { let rows = rowsOf(ctx); const cap26 = Math.max(3, Math.floor((avail + 8) / 34));
   while (rows.length > cap26) { const i = rows.findIndex(r => r.done); rows.splice(i < 0 ? 0 : i, 1); }
   const n = rows.length, sp = 8, rh = Math.floor((avail - sp * (n - 1)) / Math.max(n, 1)), compact = rh < 46, h = compact ? Math.max(26, Math.min(rh, 34)) : Math.min(rh, 54), nextAt = rows.findIndex(r => !r.done && !r.extra);
   return VStack({ align: "leading", spacing: sp, ...LEFT }, rows.map((r, i) => { const next = i === nextAt, ink = next ? INK : r.done ? GRAY : INK;
-    return HStack({ spacing: 10, height: h, maxWidth: "infinity" }, t(r.time, 15, next ? "bold" : "regular", { color: next ? INK : GRAY, width: compact ? 46 : 54, frameAlign: "leading" }),
+    const row = HStack({ spacing: 10, height: h, maxWidth: "infinity" }, t(r.time, 15, next ? "bold" : "regular", { color: next ? INK : GRAY, width: compact ? 46 : 54, frameAlign: "leading" }),
       Rectangle({ fill: next ? ACCENT : LINE, width: 3, height: h - (compact ? 8 : 16) }),
       compact ? t(r.name, 15, next ? "bold" : "semibold", { color: ink, ...LEFT }) : VStack({ align: "leading", spacing: 8, ...LEFT }, t(r.name, 15, next ? "bold" : "semibold", { color: ink, ...LEFT }), second(r.k + " kcal · " + r.p + " g eiwit", 13, { ...LEFT })),
-      Icon(r.done ? "check-circle" : "circle", { font: 20, style: r.done ? "fill" : undefined, color: r.done ? ACCENT : GRAY })); })); };
+      Icon(r.done ? "check-circle" : "circle", { font: 20, style: r.done ? "fill" : undefined, color: r.done ? ACCENT : GRAY }));
+    return r.extra ? row : Button({ action: "toggle", args: { id: r.id }, label: r.done ? "Gedaan, tik om weg te halen" : "Nog te doen, tik om te vinken" }, row); })); };
 const heightOf = ctx => ctx.height ?? ({ large: 318, extraLarge: 554, extraWide: 318 }[ctx.family] ?? 318);
 
 widget = {
   layout: 2,
-  initialState: { feed: null }, refreshMinutes: 30,
+  initialState: { feed: null, ticks: {} }, refreshMinutes: 30,
   timeline(ctx) { return midnights(ctx.now); },
   async load(ctx) { const d = storage.get("data", null);
     if (!d || typeof d !== "object" || typeof d.day !== "string" || !Array.isArray(d.log)) return;
     ctx.state.feed = { day: d.day, at: String(d.at || ""), log: d.log.slice(0, 40).map(e => ({ t: String(e?.t ?? "").slice(0, 5), n: String(e?.n ?? "").slice(0, 60), s: String(e?.s ?? e?.n ?? "").slice(0, 24), k: +e?.k || 0, p: +e?.p || 0, c: +e?.c || 0, f: +e?.f || 0 })) }; },
-  actions: { refresh(ctx) { return widget.load(ctx); } },
+  actions: {
+    refresh(ctx) { return widget.load(ctx); },
+    // Zelf vinken: telt mee tot de chat het logt (dan herkent de widget het aan de omschrijving en neemt de log het over).
+    toggle(ctx, args) { const day = isoOf(dayNow(ctx)), id = args?.id; if (!MEALS[id]) return; const t = ctx.state.ticks ?? (ctx.state.ticks = {}), list = t[day] ?? [];
+      t[day] = list.includes(id) ? list.filter(x => x !== id) : [...list, id];
+      for (const k of Object.keys(t)) if (k < day) delete t[k]; },
+  },
+  leftOut: { small: ["toggle"], medium: ["toggle"] },
   render(ctx) {
     const f = ctx.family, s = status(ctx), gap = Spacer({ minLength: 8 }), H = heightOf(ctx) - 32;
     let body;
