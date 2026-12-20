@@ -18,6 +18,6 @@ Regels:
 | Magere kwark | 250 g | 142 | 25 | 10 | 1 | Vaste snack S2 |
 | Pasta bolognese met parmezaan (oud menu) | 1 bakje (65 g pasta droog, 150 g mager rundergehakt, saus, 15 g parmezaan) | 692 | 47 | 64 | 26 | Lunch W51 |
 | Kip-burrito bowl (oud menu) | 1 bakje (160 g kip, 55 g rijst droog, bonen, mais, paprika, 100 g Griekse yoghurt, 40 g avocado) | 662 | 58 | 73 | 12 | Diner W51 |
-| Whey shake met water | 30 g (1 schep) | 120 | 24 | 3 | 2 | Standaardwaarde, check het etiket (white chocolate / cookie crumble). Elke gymdag (di, do, za, zo) drinkt Dante er een na de gym, want die krijgt hij bij de gym (20-12-2026) |
+| Whey shake met water | 30 g (1 schep) | 120 | 24 | 3 | 2 | Standaardwaarde, check het etiket (white chocolate / cookie crumble). Elke gymdag (di, do, za, zo) drinkt Dante er een na de gym, want die krijgt hij bij de gym (20-12-2026). Training staat in Todoist (project Agenda, Upper/Lower) op 15:15 tot 16:45, shake dus ~16:45 |
 | Rozijnen | 20 g (klein handje) | 60 | 1 | 16 | 0 | Standaardwaarde |
 | Appel | 1 middel (180 g) | 95 | 0 | 22 | 0 | Standaardwaarde, zoete snack met volume |

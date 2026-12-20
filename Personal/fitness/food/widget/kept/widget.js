@@ -108,9 +108,9 @@ const plan = (ctx, rh = 24) => VStack({ align: "leading", spacing: 0, ...LEFT },
   return HStack({ spacing: 8, height: rh, maxWidth: "infinity" }, Icon(done ? "check-circle" : "circle", { font: 17, style: done ? "fill" : undefined, color: done ? ACCENT : GRAY, label: done ? "Gelogd" : "Nog te doen" }),
     t(MEALS[id][0], 13, "regular", { color: done ? GRAY : INK, ...LEFT }), second(MEALS[id][1] + " kcal", 13, { width: 64, textAlign: "trailing", monospacedDigit: true }), second(MEALS[id][2] + " g", 13, { width: 36, textAlign: "trailing", monospacedDigit: true })); }));
 const cap = s => second(s, 13, LEFT);
-// Agenda: tijden uit het weekmenu (lunch 12:00, oats 14:30, diner 18:00). Op gymdagen (di, do, za, zo) staat de protein shake na de gym erbij: di/do 19:00, za/zo 15:00.
+// Agenda: tijden uit het weekmenu (lunch 12:00, oats 14:30, diner 18:00). Op gymdagen (di, do, za, zo) staat de protein shake na de gym erbij, 16:45 (training 15:15 tot 16:45 volgens Todoist, project Agenda).
 const TIMES = { kwarkbak: "12:00", lunch: "12:00", oats: "14:30", diner: "18:00" };
-const GYM = { 2: "19:00", 4: "19:00", 6: "15:00", 0: "15:00" };
+const GYM = { 2: "16:45", 4: "16:45", 6: "16:45", 0: "16:45" };
 const agenda = (ctx, rh = 44) => { const wd = (dayNow(ctx) + 4) % 7, rows = [...PLAN.map(id => [TIMES[id], id]), ...(GYM[wd] ? [[GYM[wd], "whey"]] : [])].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
   return VStack({ align: "leading", spacing: 0, ...LEFT }, rows.map(([time, id]) => { const done = countOf(ctx, id) > 0, m = MEALS[id];
     return Button({ action: "log", args: { id }, label: (done ? "Gelogd: " : "Log ") + m[0] + ", " + time },
