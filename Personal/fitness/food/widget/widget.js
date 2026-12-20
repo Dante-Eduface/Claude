@@ -9,6 +9,8 @@ const MEALS = {
   skyr: ["Skyr", 236, 26, 14, 8], kwark: ["Kwark", 142, 25, 10, 1], whey: ["Whey", 120, 24, 3, 2], appel: ["Appel", 95, 0, 22, 0],
 };
 const CHAT = "https://claude.ai/code/session_011t24oPR8mFWWH41qFtCR1n";   // de chat "Food loggen": daar stuur je de foto
+const KOKEN = "https://claude.ai/artifact/LYhwoMJhFjV4VomkzvZp8U";   // Koken-doc: recepten, weegkaart en kookschema van de week
+const COLORS = { k: "#FFB547", p: "#6CC8F5", c: "#7BE0A4", f: "#FF8FB1" };   // 4 macro's, 4 kleuren
 const PLAN = ["oats", "kwarkbak", "lunch", "kwark", "diner"];   // volgorde voor de grote knop
 const ALL = Object.keys(MEALS), MED = ["oats", "lunch", "diner", "skyr", "kwark"];
 
@@ -54,17 +56,26 @@ const hot = (key, v) => (key === "k" ? v >= GOALS.k * 0.9 : key !== "p" && v > G
 const inkOf = (key, v) => (hot(key, v) ? WARN : INK);
 const leftOf = (ctx, key, v, words) => { const d = GOALS[key] - v; return d > 0 ? (words ? "nog " : "") + num(ctx, d) + unit(key) : key === "p" ? "gehaald" : "+" + num(ctx, -d) + unit(key); };
 const eaten = (ctx, key, v) => num(ctx, v) + " / " + num(ctx, GOALS[key]) + unit(key);
-const bar = (key, v) => Progress({ value: Math.min(v, GOALS[key]), total: GOALS[key], tint: hot(key, v) ? WARN : ACCENT });
-const smallLine = (ctx, key, name, v) => { const d = GOALS[key] - v, n = num(ctx, Math.abs(d)) + unit(key), what = key === "k" ? "kcal" : name.toLowerCase();
-  return key === "p" && d <= 0 ? "eiwit gehaald" : d >= 0 || key === "p" ? n + " " + what + (key === "k" ? " over" : " nog") : "+" + n + " " + what + " erover"; };
-const smallShort = (ctx, key, v) => { const d = GOALS[key] - v, n = num(ctx, Math.abs(d)) + unit(key); return key === "p" && d <= 0 ? "gehaald" : d >= 0 ? n + (key === "k" ? " over" : " nog") : "+" + n + " erover"; };
-const mIcon = (icon, key, v, o = {}) => Icon(icon, { font: 17, color: hot(key, v) ? WARN : ACCENT, ...o });
-// 3 vormen van dezelfde 4 macro's: small (gewoon nog te eten), medium (1 regel met balk), large en groter (2 regels)
-const macros = (ctx, s, mode) => VStack({ align: "leading", spacing: mode === "full" ? 12 : mode === "line" ? 2 : 0, ...LEFT }, MACROS.map(([key, name, icon]) => { const v = s[key];
-  if (mode === "small") return HStack({ spacing: 6, height: key === "k" ? 22 : 20, maxWidth: "infinity" }, mIcon(icon, key, v), t(smallShort(ctx, key, v), key === "k" ? 15 : 13, key === "k" ? "bold" : "regular", { label: smallLine(ctx, key, name, v), color: inkOf(key, v), privacy: true, minScale: 0.7, ...LEFT }));
-  if (mode === "line") return HStack({ spacing: 8, height: 18, maxWidth: "infinity" }, mIcon(icon, key, v), t(name, 13, "semibold", { width: 44, frameAlign: "leading" }), bar(key, v),
-    second(eaten(ctx, key, v), 13, { width: 96, frameAlign: "leading", monospacedDigit: true, minScale: 0.8, privacy: true }), t(leftOf(ctx, key, v, true), 13, "bold", { width: 70, frameAlign: "trailing", textAlign: "trailing", color: inkOf(key, v), minScale: 0.8, privacy: true }));
-  return VStack({ align: "leading", spacing: 4, ...LEFT }, HStack({ spacing: 6, maxWidth: "infinity" }, mIcon(icon, key, v), t(name, 15, "semibold"), second(eaten(ctx, key, v), 15, { privacy: true, minScale: 0.8 }), Spacer({ minLength: 0 }), t(leftOf(ctx, key, v, true), 15, "bold", { color: inkOf(key, v), privacy: true })), bar(key, v)); }));
+const ringColor = (key, v) => (hot(key, v) ? WARN : COLORS[key]);
+const ARC = [["A", 0.5, 0.5, 0.5, 0, 359.9]];
+const ring = (d, w, key, v, ...kids) => ZStack({ width: d, height: d },
+  Path({ d: ARC, stroke: FAINT, lineWidth: w, width: d - w, height: d - w }),
+  v > 0 ? Path({ d: ARC, stroke: ringColor(key, v), lineWidth: w, trim: [0, Math.min(v / GOALS[key], 1)], rotation: -90, lineCap: "round", width: d - w, height: d - w }) : null, kids);
+const SIZES = { small: { D: 64, w: 8, d: 16, sw: 3, gap: 8 }, medium: { D: 82, w: 10, d: 26, sw: 3, gap: 2 }, large: { D: 130, w: 14, d: 40, sw: 5, gap: 5 } };
+const shortLeft = (ctx, key, v) => { const d = GOALS[key] - v; return d > 0 ? num(ctx, d) : key === "p" ? "0" : "+" + num(ctx, -d); };
+const say = (ctx, key, name, v) => name + ": " + eaten(ctx, key, v) + ", " + leftOf(ctx, key, v, true);   // voor VoiceOver
+// Links 1 grote ring (kcal), rechts 3 kleine ringen onder elkaar (eiwit, koolh., vet), elk een eigen kleur
+const rings = (ctx, s, mode) => { const z = SIZES[mode], k = s.k;
+  const big = ring(z.D, z.w, "k", k, VStack({ spacing: 6, label: say(ctx, "k", "kcal", k) },
+    t(leftOf(ctx, "k", k, false), mode === "large" ? 28 : mode === "medium" ? 17 : 15, "bold", { color: inkOf("k", k), privacy: true, minScale: 0.6 }),
+    mode === "small" ? null : t(mode === "large" ? (s.over ? "kcal erover" : "kcal over") : "kcal", 15, "regular", { color: GRAY })));
+  const side = MACROS.slice(1).map(([key, name, icon]) => { const v = s[key], c = ringColor(key, v), lab = say(ctx, key, name, v);
+    if (mode === "small") return HStack({ spacing: 4, height: z.d }, ring(z.d, z.sw, key, v), t(shortLeft(ctx, key, v), 13, "semibold", { label: lab, color: inkOf(key, v), privacy: true, ...LEFT }));
+    if (mode === "medium") return HStack({ spacing: 6, height: z.d, maxWidth: "infinity" }, ring(z.d, z.sw, key, v, t(name[0], 13, "bold", { color: c })),
+      second(eaten(ctx, key, v), 13, { label: lab, monospacedDigit: true, minScale: 0.8, privacy: true, ...LEFT }), t(leftOf(ctx, key, v, true), 13, "bold", { color: inkOf(key, v), minScale: 0.8, privacy: true }));
+    return HStack({ spacing: 8, height: z.d, maxWidth: "infinity" }, ring(z.d, z.sw, key, v, Icon(icon, { font: 17, color: c, label: name })),
+      VStack({ align: "leading", spacing: 8, ...LEFT }, t(leftOf(ctx, key, v, true), 15, "bold", { label: lab, color: inkOf(key, v), privacy: true }), second(num(ctx, v) + " / " + num(ctx, GOALS[key]) + " g", 13, { privacy: true }))); });
+  return HStack({ spacing: mode === "large" ? 12 : 8, align: "center", maxWidth: "infinity" }, big, VStack({ align: "leading", spacing: z.gap, ...LEFT }, side)); };
 
 const mealBtn = (ctx, id, h = 32) => { const n = countOf(ctx, id), on = n > 0;
   return Button({ action: "log", args: { id }, label: on ? MEALS[id][0] + ", " + n + " keer gelogd, tik voor nog een" : "Log " + MEALS[id][0] }, t(MEALS[id][0] + (n > 1 && MEALS[id][0].length < 7 ? " ×" + n : ""), 13, "semibold", { color: on ? GROUND : INK, background: on ? INK : null, ...(on ? {} : { border: { color: LINE, width: 1 } }), cornerRadius: h / 2, height: h, maxWidth: "infinity", textAlign: "center", padding: { horizontal: 4 } })); };
@@ -74,6 +85,9 @@ const undoBtn = (ctx, wide, h = 32) => Button({ action: "undo", hidden: !entries
 const mainBtn = ctx => Button({ action: "logNext", label: "Log volgende: " + MEALS[nextId(ctx)][0] }, t(MEALS[nextId(ctx)][0], 13, "semibold", { color: GROUND, background: INK, cornerRadius: 18, height: 36, maxWidth: "infinity", textAlign: "center", padding: { horizontal: 8 } }));
 const photoIcon = () => Link(CHAT, Icon("camera", { label: "Foto loggen in de chat Food loggen", font: 17, weight: "semibold", color: INK, width: 32, height: 32, border: { color: LINE, width: 1 }, clip: "circle" }));
 const photoWide = () => Link(CHAT, HStack({ spacing: 6, height: 36, maxWidth: "infinity", background: INK, clip: "capsule" }, Icon("camera", { font: 17, weight: "semibold", color: GROUND }), t("Foto loggen", 13, "semibold", { color: GROUND, padding: { trailing: 4 } })));
+const instrIcon = () => Link(KOKEN, Icon("book-open", { label: "Instructies: recepten en kookschema", font: 17, weight: "semibold", color: INK, width: 32, height: 32, border: { color: LINE, width: 1 }, clip: "circle" }));
+const instrWide = () => Link(KOKEN, HStack({ spacing: 6, height: 36, maxWidth: "infinity", border: { color: LINE, width: 1 }, clip: "capsule" }, Icon("book-open", { font: 17, weight: "semibold", color: INK }), t("Instructies", 13, "semibold", { padding: { trailing: 4 } })));
+const links = () => HStack({ spacing: 8 }, photoWide(), instrWide());
 const grid = (ctx, ids, cols, h = 32) => { const cells = [...ids.map(id => mealBtn(ctx, id, h)), undoBtn(ctx, true, h)];
   return VStack({ spacing: 8 }, Array.from({ length: Math.ceil(cells.length / cols) }, (_, r) => HStack({ spacing: 8 }, cells.slice(r * cols, r * cols + cols)))); };
 
@@ -102,13 +116,13 @@ widget = {
   render(ctx) {
     const f = ctx.family, s = status(ctx), gap = Spacer({ minLength: 8 });
     let body;
-    if (f === "small") body = [macros(ctx, s, "small"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, mainBtn(ctx), undoBtn(ctx, false))];
-    else if (f === "medium") body = [macros(ctx, s, "line"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, photoIcon(), mainBtn(ctx), mealBtn(ctx, "skyr"), undoBtn(ctx, false))];
-    else if (f === "large") body = [macros(ctx, s, "full"), gap, grid(ctx, ALL, 3, 32), Spacer({ minLength: 8 }), photoWide()];
+    if (f === "small") body = [rings(ctx, s, "small"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, mainBtn(ctx), undoBtn(ctx, false))];
+    else if (f === "medium") body = [rings(ctx, s, "medium"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, photoIcon(), instrIcon(), mainBtn(ctx), mealBtn(ctx, "skyr"), undoBtn(ctx, false))];
+    else if (f === "large") body = [rings(ctx, s, "large"), gap, grid(ctx, ALL, 3, 32), gap, links()];
     else if (f === "extraWide") body = [HStack({ spacing: 32, align: "top", ...FULL, frameAlign: "topLeading" },
-      VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, macros(ctx, s, "full"), Spacer({ minLength: 8 }), grid(ctx, ALL, 3, 32), Spacer({ minLength: 8 }), photoWide()),
+      VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, rings(ctx, s, "large"), Spacer({ minLength: 8 }), grid(ctx, ALL, 3, 32), Spacer({ minLength: 8 }), links()),
       VStack({ align: "leading", spacing: 8, width: 335, ...FULL, frameAlign: "topLeading" }, plan(ctx, hasHistory(ctx) ? 28 : 40), hasHistory(ctx) ? [Spacer({ minLength: 8 }), cap("kcal laatste 7 dagen"), week(ctx, "k", MAX, 40), cap(average(ctx))] : null))];
-    else body = [macros(ctx, s, "full"), gap, grid(ctx, ALL, 3), Spacer({ minLength: 8 }), photoWide(), gap, plan(ctx),];
+    else body = [rings(ctx, s, "large"), gap, grid(ctx, ALL, 3), gap, links(), gap, plan(ctx)];
     return VStack({ ...root, align: "leading", spacing: 0, design: "rounded" }, body);
   },
   leftOut: { small: ["log"], medium: ["logNext"], large: ["logNext"], extraLarge: ["logNext"] },
