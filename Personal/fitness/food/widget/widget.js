@@ -93,7 +93,6 @@ const photoWide = () => Link(CHAT, HStack({ spacing: 6, height: 36, maxWidth: "i
 const instrIcon = () => Link(KOKEN, Icon("book-open", { label: "Instructies: recepten en kookschema", font: 17, weight: "semibold", color: INK, width: 32, height: 32, border: { color: LINE, width: 1 }, clip: "circle" }));
 const instrWide = () => Link(KOKEN, HStack({ spacing: 6, height: 36, maxWidth: "infinity", border: { color: LINE, width: 1 }, clip: "capsule" }, Icon("book-open", { font: 17, weight: "semibold", color: INK }), t("Instructies", 13, "semibold", { padding: { trailing: 4 } })));
 const links = () => HStack({ spacing: 8 }, photoWide(), instrWide());
-const iconBar = ctx => HStack({ spacing: 8 }, photoIcon(), instrIcon(), mainBtn(ctx));
 const grid = (ctx, ids, cols, h = 32) => { const cells = [...ids.map(id => mealBtn(ctx, id, h)), undoBtn(ctx, true, h)];
   return VStack({ spacing: 8 }, Array.from({ length: Math.ceil(cells.length / cols) }, (_, r) => HStack({ spacing: 8 }, cells.slice(r * cols, r * cols + cols)))); };
 
@@ -126,9 +125,9 @@ widget = {
     else if (f === "medium") body = [rings(ctx, s, "medium"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, photoIcon(), instrIcon(), mainBtn(ctx), mealBtn(ctx, "whey", 32, true), undoBtn(ctx, false))];
     else if (f === "large") body = [rings(ctx, s, "large"), gap, grid(ctx, ALL, 2, 36), gap, links()];
     else if (f === "extraWide") body = [HStack({ spacing: 32, align: "top", ...FULL, frameAlign: "topLeading" },
-      VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, grid(ctx, ALL, 2, 36), Spacer({ minLength: 8 }), iconBar(ctx), Spacer({ minLength: 8 }), plan(ctx, 28)),
+      VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, grid(ctx, ALL, 2, 36), Spacer({ minLength: 8 }), links(), Spacer({ minLength: 8 }), plan(ctx, 28)),
       VStack({ align: "leading", spacing: 8, width: 335, ...FULL, frameAlign: "topLeading" }, rings(ctx, s, "large"), hasHistory(ctx) ? [Spacer({ minLength: 8 }), cap("kcal laatste 7 dagen"), week(ctx, "k", MAX, 40), cap(average(ctx))] : null))];
-    else body = [grid(ctx, ALL, 2, 36), gap, iconBar(ctx), gap, plan(ctx), gap, rings(ctx, s, "large")];
+    else body = [grid(ctx, ALL, 2, 36), gap, links(), gap, plan(ctx), gap, rings(ctx, s, "large")];
     return VStack({ ...root, align: "leading", spacing: 0, design: "rounded" }, body);
   },
   leftOut: { small: ["log"], medium: ["logNext"], large: ["logNext"], extraLarge: ["logNext"] },
