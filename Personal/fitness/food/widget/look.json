@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "kcal left today (2200 max, cut), protein g still to go (190), one-tap log of the fixed meals, undo",
+  "asked": "",
+  "theme": false,
+  "build": "water",
+  "things": ["nutrition facts label", "plate", "meal prep tub", "protein scoop", "kitchen scale", "tally marks"],
+  "ideas": [
+    {"name": "Facts label", "body": "Thick top rule and hairlines like a pack label; kcal left huge in ink, protein row under a rule with a green bar", "holds": "big number = kcal left, green bar = protein done", "detail": "no box, no icons", "own": false, "ground": "#FFFFFF #111111 #1E7B34 #121419", "type": "default", "rows": "label rows with value right", "fit": 5, "calm": false},
+    {"name": "Prep tub", "body": "Rounded tub shape that fills from the bottom with kcal eaten, color shifts orange near the max", "holds": "fill level = kcal eaten", "detail": "no lid", "own": false, "ground": "#F2F5F0 #14301F #2E9E4F #0F1712", "type": "rounded", "rows": "chips for meals", "fit": 3, "calm": false},
+    {"name": "Tally tiles", "body": "Grid of meal tiles, each tile ticks when logged, number on top", "holds": "tile = meal, tick = eaten", "detail": "no totals row", "own": false, "ground": "#FFFFFF #1B1B1F #F26B1D #121419", "type": "default", "rows": "tiles", "fit": 3, "calm": false},
+    {"name": "Calm card", "body": "White card, ink number, gray text, one green bar", "holds": "number = kcal left, bar = protein", "detail": "nothing else", "own": false, "ground": "#FFFFFF #111111 #1E7B34 #121419", "type": "default", "rows": "plain text rows", "fit": 4, "calm": true}
+  ]
+}
