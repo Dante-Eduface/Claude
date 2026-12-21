@@ -15,6 +15,7 @@ const TIMES = { kwarkbak: "12:00", lunch: "12:00", oats: "14:30", diner: "18:00"
 const GYM = { 2: "16:45", 4: "16:45", 6: "16:45", 0: "16:45" };   // di, do, za, zo: protein shake na de gym (training 15:15 tot 16:45 volgens Todoist)
 const MATCH = ["oats", "lunch", "diner", "whey", "kwarkbak"];   // volgorde waarin een log-regel aan een plan-item gekoppeld wordt
 const CHAT = "https://claude.ai/code/session_011t24oPR8mFWWH41qFtCR1n";   // de chat "Food loggen": daar stuur je de foto
+const DASH = "https://claude.ai/artifact/Qviyjt5ZCTHGvqDiPNHpR2";   // Dashboard: dagrapport met eten, gewicht, training en geld
 const KOKEN = "https://claude.ai/artifact/LYhwoMJhFjV4VomkzvZp8U";   // Koken-doc: recepten, weegkaart en kookschema van de week
 const COLORS = { k: "#FFB547", p: "#5EDB7A", c: "#B69CFF", f: "#FF8FB1" };
 
@@ -88,12 +89,13 @@ const duo = (ctx, s) => { const unitOf = (key, name, color, v) => HStack({ spaci
   return HStack({ spacing: 12, maxWidth: "infinity" }, unitOf("k", "Kcal", COLORS.k, s.k), unitOf("p", "Eiwit", COLORS.p, s.p)); };
 
 const photoIcon = () => Link(CHAT, Icon("camera", { label: "Foto loggen in de chat Food loggen", font: 17, weight: "semibold", color: INK, width: 32, height: 32, border: { color: LINE, width: 1 }, clip: "circle" }));
-const photoWide = () => Link(CHAT, HStack({ spacing: 6, height: 36, maxWidth: "infinity", background: INK, clip: "capsule" }, Icon("camera", { font: 17, weight: "semibold", color: GROUND }), t("Foto loggen", 13, "semibold", { color: GROUND, padding: { trailing: 4 } })));
+const photoWide = () => Link(CHAT, HStack({ spacing: 0, height: 36, maxWidth: "infinity", background: INK, clip: "capsule" }, t("Foto loggen", 13, "semibold", { color: GROUND, maxWidth: "infinity", textAlign: "center" })));
 const instrIcon = () => Link(KOKEN, Icon("book-open", { label: "Instructies: recepten en kookschema", font: 17, weight: "semibold", color: INK, width: 32, height: 32, border: { color: LINE, width: 1 }, clip: "circle" }));
-const instrWide = () => Link(KOKEN, HStack({ spacing: 6, height: 36, maxWidth: "infinity", border: { color: LINE, width: 1 }, clip: "capsule" }, Icon("book-open", { font: 17, weight: "semibold", color: INK }), t("Instructies", 13, "semibold", { padding: { trailing: 4 } })));
+const instrWide = () => Link(KOKEN, HStack({ spacing: 0, height: 36, maxWidth: "infinity", border: { color: LINE, width: 1 }, clip: "capsule" }, t("Instructies", 13, "semibold", { maxWidth: "infinity", textAlign: "center" })));
+const dashIcon = () => Link(DASH, Icon("chart-bar", { label: "Dashboard", font: 17, weight: "semibold", color: INK, width: 36, height: 36, border: { color: LINE, width: 1 }, clip: "circle" }));
 const refreshBtn = (size = 36) => Button({ action: "refresh", label: "Ververs: haal het gelogde eten opnieuw op" }, Icon("arrow-clockwise", { font: 17, weight: "semibold", color: INK, width: size, height: size, border: { color: LINE, width: 1 }, clip: "circle" }));
-const links = () => HStack({ spacing: 8 }, photoWide(), instrWide());
-const bar = () => HStack({ spacing: 8 }, photoWide(), instrWide(), refreshBtn());
+const links = () => HStack({ spacing: 8 }, photoWide(), instrWide(), dashIcon());
+const bar = () => HStack({ spacing: 8 }, photoWide(), instrWide(), dashIcon(), refreshBtn());
 
 const cap = s => second(s, 13, LEFT);
 // Agenda: gepland eten met tijd, plus wat je echt at. Een log-regel wordt aan een plan-item gekoppeld op woorden in de omschrijving
@@ -142,7 +144,7 @@ widget = {
     const f = ctx.family, sel = selIso(ctx), s = status(ctx, f === "small" || f === "medium" ? undefined : sel), gap = Spacer({ minLength: 8 }), H = heightOf(ctx) - 32;
     let body;
     if (f === "small") body = [rings(ctx, s, "small"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, photoIcon(), instrIcon(), refreshBtn(32))];
-    else if (f === "medium") body = [rings(ctx, s, "medium"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, photoWide(), instrWide(), refreshBtn())];
+    else if (f === "medium") body = [rings(ctx, s, "medium"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, photoWide(), instrWide(), dashIcon(), refreshBtn())];
     else if (f === "extraWide") body = [HStack({ spacing: 32, align: "top", ...FULL, frameAlign: "topLeading" },
       VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, links(), Spacer({ minLength: 8 }), tabs(ctx), Spacer({ minLength: 8 }), agenda(ctx, H - 36 - 32 - 16 - 8, sel)),
       VStack({ align: "leading", spacing: 8, width: 335, ...FULL, frameAlign: "topLeading" }, HStack({ spacing: 0, maxWidth: "infinity" }, Spacer({ minLength: 0 }), refreshBtn()), duo(ctx, s)))];
