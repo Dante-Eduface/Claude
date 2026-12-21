@@ -2,7 +2,7 @@
 @page { size: Letter; margin: 0; }
 :root { --accent:#101828; --blue-200:#d9dde8; --blue-100:#e6e9f1; --blue-50:#f3f4f8; --muted:#55596a; }
 body { width: 215.9mm; height: 279.4mm; position: relative; overflow: hidden; }
-.hbars.wide .hbar { grid-template-columns: 62mm 1fr 24mm; }
+.hbars.wide .hbar { grid-template-columns: 74mm 1fr 20mm; }
 .hbars.wide .hbar.off { color: var(--muted); }
 .hbars.wide .hbar.off b { color: var(--muted); font-weight: 400; }
 .fill.out { background: #fff; border: 0.5mm solid var(--accent); box-sizing: border-box; }

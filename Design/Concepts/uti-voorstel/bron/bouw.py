@@ -71,21 +71,22 @@ def write(name, body):
 # 01 Proposal
 write("1-proposal", f'''
 <h1>Proposal</h1>
-<p class="lead">Eduface is an educational AI model, developed with Leiden University and Radboud University, that gives feedback on student work. Per criterion it proposes a score and a comment. The instructor checks, edits and approves each one before the student sees anything.</p>
+<p class="lead">Eduface is an educational AI model, developed with universities around the world, that gives feedback on student work. Per criterion it proposes a score and a comment. UTI decides how much human review each proposal gets. This case starts with HVAC, where UTI Operations shared the numbers.</p>
 <div class="label" style="margin-top:9mm">The question this answers</div>
 <p class="statement" style="margin-top:2mm">How does HVAC keep grading inside the shift schedule as the program grows?</p>
 <div class="stack" style="margin-top:10mm"><div class="duo">
   <section class="card tertiary"><div class="label">Grading today</div><div class="num" style="margin-top:3mm">{h10(TOTAL_H)} h</div><p class="desc">A year, all HVAC sections, at 45 minutes per section a day (UTI estimate: 30 to 60)</p></section>
-  <section class="card primary"><div class="label">With Eduface</div><div class="num" style="margin-top:3mm">{usd(COST)}</div><p class="desc">Licence a year: {LICENSED:,.0f} students at ${PRICE:.0f} per student per month</p></section>
+  <section class="card primary"><div class="label">With Eduface</div><div class="num" style="margin-top:3mm">${PRICE:.0f}</div><p class="desc">per student per month. In HVAC that is {usd(COST)} a year for {LICENSED:,.0f} students</p></section>
 </div></div>''')
 
 # 02 Challenge (dark)
 write("2-challenge", f'''
 <h1>Challenge</h1>
 <div class="stack">
-  <section class="card primary">{ttl("users","HVAC doubled in a year")}
-    <div class="hbars wide">{hb("Sections per course start, 2025", 29, 98, "about 29")}{hb("Sections per course start, 2026", 98, 98, "about 98", on=True)}</div>
-    <div class="hbars wide" style="margin-top:3mm">{hb("Instructors with 2 or 3 sections, 2025", 14, 42, "14%")}{hb("Instructors with 2 or 3 sections, Oct 2026", 42, 42, "42%", on=True)}</div>
+  <section class="card primary">{ttl("users","HVAC more than tripled in a year")}
+    <div class="hbars wide">{hb("Sections per start, Oct 2025", 29, 98, "about 29")}{hb("Sections per start, Oct 2026", 98, 98, "about 98", on=True)}</div>
+    <div class="hbars wide" style="margin-top:3mm">{hb("Instructors per start, Oct 2025", 22, 67, "22")}{hb("Instructors per start, Oct 2026", 67, 67, "67", on=True)}</div>
+    <div class="hbars wide" style="margin-top:3mm">{hb("Instructors with 2-3 sections, Oct 2025", 14, 42, "14%")}{hb("Instructors with 2-3 sections, Oct 2026", 42, 42, "42%", on=True)}</div>
   </section>
   <section class="card secondary">{ttl("clock","Two and three sections do not fit the schedule")}
     <div class="hbars wide">{hb("Two sections, time scheduled", 65, 135, "65 min")}{hb("Two sections, grading needed", 90, 135, "90 min", on=True)}{hb("Three sections, grading needed", 135, 135, "135 min", on=True)}</div>
@@ -125,10 +126,12 @@ write("4-investment", f'''
 <h1>Investment</h1>
 <div class="stack">
   <section class="card primary">
-    <div class="num">{usd(COST)}</div>
-    <p class="desc">a year · {LICENSED:,.0f} students* × ${PRICE:.0f}.00 per student per month × 12 months</p>
-    <div class="panel"><div class="strong">One price for every student</div>
-      <div class="small">Annual licence, based on average active students across the year. No tiers, no extra tool fee.</div></div>
+    <div class="num">${PRICE:.2f}</div>
+    <p class="desc">per student per month · annual licence, based on average active students across the year</p>
+    <div class="panel"><div class="strong">The licence follows the students</div>
+      <div class="small">No tiers, no extra tool fee. The cost moves with the number of active students.</div></div>
+    <div class="panel"><div class="strong">In HVAC: {usd(COST)} a year</div>
+      <div class="small">{LICENSED:,.0f} students* × ${PRICE:.2f} × 12 months</div></div>
   </section>
   <section class="card secondary">{ttl("flag","Pays for itself at about 17 minutes a day")}
     <p class="desc">That is {h10(NEED_H)} hours a year at ${RATE:.0f}, per instructor with two or three sections. The cases assume more:</p>
@@ -143,7 +146,8 @@ write("5-risk", f'''
 <div class="stack tight">
 {risk("Saved time is not saved money", ["Low counts only grading outside scheduled hours", "Expected and High are shown as capacity at instructor-hour cost", "UTI Operations confirms how these hours are paid"], "Middel")}
 {risk("Grading time is an estimate", ["UTI's 30 to 60 minutes per section is not tracked", "A control group logs grading time before and during the pilot", "The result is rerun in the model with measured numbers"], "Middel")}
-{risk("The tool must take enough time off", [f"Eduface assumes {pc(RED)}, tested in the pilot", "The instructor still checks and approves every score", "That checking time stays in the numbers"], "Laag tot middel")}
+{risk("Review depth will differ per instructor", ["UTI approves the model's instructions once, at organisation level. Instructors run the checks on the AI's proposals", "Some instructors will approve every proposal. Others will check a sample, to see whether the model understood the assignment", "Eduface does not recommend sampling, but expects it to happen. The pilot measures review time per section"], "Middel")}
+{risk("The tool must take enough time off", [f"Eduface assumes {pc(RED)}, tested in the pilot", "Time the instructor still spends reviewing stays in the numbers", "How much time is saved depends on how deeply UTI reviews"], "Laag tot middel")}
 </div>''')
 
 # 06 Next steps (dark)
@@ -154,6 +158,7 @@ write("6-next-steps", f'''
     <table class="t" style="margin-top:3mm"><tr><th style="text-align:left">Measure</th><th style="text-align:left;padding-left:4mm">Tests</th></tr>
       <tr><td style="color:var(--accent);font-weight:600">Grading time per section</td><td style="text-align:left;padding-left:4mm">The 45 minutes and the {pc(RED)} (High: {pc(HIGH['r'])})</td></tr>
       <tr><td style="color:var(--accent);font-weight:600">Grading outside scheduled hours</td><td style="text-align:left;padding-left:4mm">The gap of about 25 minutes in two section shifts</td></tr>
+      <tr><td style="color:var(--accent);font-weight:600">Review time per section</td><td style="text-align:left;padding-left:4mm">Proposals approved in full against proposals sampled, and the time each takes</td></tr>
       <tr><td style="color:var(--accent);font-weight:600">Pay rules, two and three sections</td><td style="text-align:left;padding-left:4mm">Paid time or not, and the rate</td></tr>
     </table>
   </section>

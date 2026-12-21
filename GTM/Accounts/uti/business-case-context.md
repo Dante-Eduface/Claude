@@ -109,3 +109,10 @@ Weggelaten, want geen input: Privacy (UTI is Amerikaans, onze privacykennis is N
 - Besluiten in `Decisions/log.md` (append-only), formaat `[JJJJ-MM-DD] DECISION: ... | REASONING: ... | CONTEXT: ...`.
 - Commit-trailers: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` en `Claude-Session: https://claude.ai/code/session_011t24oRj2MCDktvAE9V6N4t`.
 - Volledige chatgeschiedenis van deze sessie: `/root/.claude/projects/-home-user-Claude/1f03f438-3d5e-5a4b-9583-b06acb889cbb.jsonl` (verdwijnt als de container wordt vervangen).
+
+## 10. Update 21-12-2026 (tweede ronde managementversie)
+
+- **Review-gebruik:** Risk-pagina heeft de rij "Review depth will differ per instructor". Inhoud: UTI keurt de modelinstructies eenmalig op organisatieniveau goed, instructeurs voeren de checks op de AI-voorstellen uit, sommigen keuren alles goed en anderen nemen een steekproef. Eduface raadt steekproeven niet aan maar verwacht ze. De pilot meet "review time per section". Proposal-pagina zegt alleen "UTI decides how much human review each proposal gets" (product.md: "Institutions choose how much human oversight they want").
+- **Universiteiten:** "Leiden University and Radboud University" is vervangen door "universities around the world". Product.md noemt alleen Leiden en Radboud als bouwpartners en NL-klanten, dus "wereldwijd" is een keuze van Dante die hij moet kunnen onderbouwen.
+- **Investment:** opent met $3,00 per student per maand ("The licence follows the students"), daaronder "In HVAC: $79.200 a year". De uitbreiding naar andere programma's staat er niet expliciet in.
+- **Groeikop gecorrigeerd:** niet "doubled" maar "more than tripled". Export van Bas (HVAC Data.xlsx, mail 13 nov): secties per start 29 naar 98 (Export-tab) of 25 naar 97 (Instructor Detail-tab), instructeurs 22 naar 67, instructeurs met 2 of 3 secties 14% naar 42%. De 29 is de conservatieve basis.
