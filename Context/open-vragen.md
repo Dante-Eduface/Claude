@@ -1,6 +1,6 @@
 # Open vragen
 
-_Aangelegd 19-09-2026, bijgewerkt 02-10-2026._
+_Aangelegd 19-09-2026, bijgewerkt 16-12-2026 (A10 erbij), daarvoor 13-12-2026 (A6 t/m A9 en P11 beantwoord, F-vragen naar het coach-doc)._
 
 De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat is een vraag die ik **niet zelf mag invullen**.
 
@@ -14,16 +14,14 @@ De enige plek waar openstaande vragen aan Dante staan. Een vraag die hier staat 
 
 ## Open
 
+**Vragen over sport, eten en gewicht (F-nummers) staan sinds 13-12-2026 in het coach-doc**, onder Open vragen: https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK. Dante beantwoordt ze daar.
+
 | # | Vraag | Waarom het uitmaakt | Sinds |
 |---|---|---|---|
+| A10 | **Wat is je nieuwe hoofddoel bij Eduface?** "Elke maand 20 salesprocessen starten" geldt sinds 16-12-2026 niet meer. | `current-priorities.md` en het doc "Eduface: de waarheid" staan tot dan op OPEN. | 16-12-2026 |
 | A5 | **Wordt de leidende maat "geboekte eerste gesprekken per week", vijf stuks?** Uren deep work blijven dan het scorebord, de gesprekken worden de knop waar je op stuurt. | Uren zijn beinvloedbaar maar matig voorspellend: je kunt 28 uur aan het verkeerde werk besteden. Zie `Context/deep-work.md`. | 19-09-2026 |
-| A6 | Verhuist de financiele controle van zaterdag 09:00 naar 11:00? | Nu valt hij in blok 2, terwijl het shallow werk is. De pauze is geen alternatief, die blijft leeg. | 20-09-2026 |
-| A8 | **Ruil je de heenreis om van lezen naar schrijven?** Heen schrijven (frisste uur), terug lezen. Nu lees je beide kanten, acht uur per week input zonder output. | Schrijven is het zwaarste denkwerk dat er is en hoort in je beste uur. Lezen houdt prima stand met een halve batterij. | 20-09-2026 |
-| A9 | Waar landt dat schrijven? Apple Notes, een schrift, of een bestand in deze repo? | In de repo betekent dat ik het kan lezen en je context vanzelf actueel blijft. Een schrift is sneller op een trein. Jouw keuze. | 20-09-2026 |
-| A7 | Verhuist schoonmaken van zaterdag 16:00 naar zondag 15:00? | Dan staat alles met het huis op de thuisdag. Boodschappen blijven bewust op zaterdag, een dag voor het koken. | 19-09-2026 |
 | W4 | Wanneer komt de NPS-meting op Enterprise er? | Tot die er is staat het doel in `current-priorities.md` als niet stuurbaar. Dante weet het nog niet. | 19-09-2026 |
 | W5 | Na twee weken deep work: welk weektarget zetten we vast? | Het schema staat op 28 uur. De eerste twee weken zijn een nulmeting. | Vanaf 03-10-2026 |
-| P11 | Wordt de vaardigheid van dit jaar "een bericht schrijven waar iemand op reageert"? | Dat volgt uit A5: als de maat geboekte gesprekken is, is dat de vaardigheid die hem bepaalt. | 19-09-2026 |
 | G15 | De actuele standen van je potjes. Je levert hier een nieuw bestand voor. | `Context/financien.md` noemt bewust geen bedragen tot dat er is. | 19-09-2026 |
 | V1 | **Welke Azure-regio('s)?** De DPA zegt "Nederland + EU" en elders "gehost in Nederland". | Een instelling vraagt dit als eerste. Tot het bevestigd is zeggen we alleen "EU". | 02-10-2026 |
 | V3 | **`Platform/product.md` zegt "Studentdata gaat nooit naar externe AI-aanbieders".** Google Cloud OCR verwerkt wel studentdocumenten (in de EU, bevestigd). Blijft die zin staan, en telt OCR als "AI-aanbieder"? | Een instelling leest beide en ziet het verschil. | 02-10-2026 |
@@ -82,7 +80,7 @@ Blijft staan zodat zichtbaar is wat er al gevraagd is. Alles hieronder is op 19-
 | Is 10.000 euro vermogen nog het doel? | Ja. | `Context/financien.md` |
 | Doe je de 55/35/10-verdeling echt? | Ja, met de hand op salarisdag. | `Context/financien.md` |
 | Heb je Trade Republic al? | Ja. | `Context/financien.md` |
-| Komt er nog een InBody? | Nee, nu niet en later niet. Geen metingen, geen gewichtdoel. | `Context/personal.md` |
+| Komt er nog een InBody? | Nee. Achterhaald op 12-12-2026: tracking (wegen, eten, vetpercentage) is weer gewenst. Geen gewichtdoel blijft. | coach-doc |
 | Mogen de calorieën omlaag? | Ja. Herrekend naar 2.800. | `Personal/fitness/calorieen.md` |
 | Gym ma/wo/vr/zo of di/do/za/zo? | Di, do, za, zo. De agenda klopt, het oude schema niet. | `Context/personal.md` |
 | Klopt het dat je di en do eerder stopt met werken voor de gym? | Ja, bewust. | `Context/personal.md` |
@@ -101,7 +99,22 @@ Blijft staan zodat zichtbaar is wat er al gevraagd is. Alles hieronder is op 19-
 | Zijn de weekendblokken al bezet? | Opgelost. Gym dashboard is eruit, week plannen en LinkedIn staan nu in blok 1. | `Context/deep-work.md` |
 | LinkedIn-post elke zondag, terwijl content geen prioriteit is? | Die is wel prioriteit. Het is een Eduface-taak en hoort bij het SHIFT-project. | `Context/current-priorities.md` |
 | Waar staat de productpagina? | Gebruik `Platform/product.md` voor productclaims. Dat is de bron. | `Context/eduface.md` |
-| Ga je wekelijks wegen? | Ja, een keer per week. | `Context/personal.md` |
+| Ga je wekelijks wegen? | Achterhaald: sinds 12-12-2026 dagelijks. | coach-doc |
 | Draag je nog een WHOOP? | Gestopt. Geen herstel- of slaapdata meer. | `Context/personal.md` |
 | Wat doe je in het pauze-uur? | Gecorrigeerd op 20-09-2026: helemaal leeg. Eten en lopen, geen scherm. Shallow werk gaat naar de middag, want dat is werktijd en geen pauze. | `Context/deep-work.md` |
 | "Hulp voor het huis" en de oude uitgaven? | Geschrapt. Kijk vooruit, niet naar het verleden. De situatie is anders. | geschrapt |
+| Wat wisselt er per week in het menu, en hoe geef je feedback? (F4, 12-12-2026) | Vooral het avondeten. Lunch mag wisselen over een klein aantal gerechten. Feedback per avondeten: "herhalen" of "schrappen". | `Context/personal.md` |
+| Voorraad: waar leeft die? (F7, 12-12-2026) | In een Claude Sheet, omdat dat het makkelijkst is om boodschappen in te zetten. | `Context/personal.md` |
+| Voorraad: hoe nauwkeurig? (F8, 12-12-2026) | Alles in huis, ook kast, kruiden en blikken. Zowel grammen als "ongeveer een halve zak" mag. | `Context/personal.md` |
+| Voorraad: hoe geef je door dat je iets gemaakt hebt? (F9, 12-12-2026) | Hij geeft alleen afwijkingen door. Ik ga ervan uit dat hij het menu volgt en boek zelf af. | `Context/personal.md` |
+| Welke cut? (F11, 12-12-2026) | Middel: 2.200 kcal, 190 g eiwit, 65 g vet, 215 g koolhydraten, tot Curaçao (26-01-2027). | `Context/personal.md` |
+| Welke maaltijden zijn de twee gerechten? (F12, deels, 12-12-2026) | Lunch en avondeten. Ontbijt en tussendoortjes vast. | `Context/personal.md` |
+| Financiele controle op zaterdag, hoe laat? (A6, 13-12-2026) | Kijk in Todoist, daar staat het moment ("Financieel controle", op 13-12: za 14:00). | Todoist, project Agenda |
+| Schoonmaken verhuizen? (A7, 13-12-2026) | Kijk in Todoist ("Schoon maken", op 13-12: za 19:00). | Todoist, project Agenda |
+| Heenreis schrijven in plaats van lezen? (A8, 13-12-2026) | Al gedaan, staat in Todoist ("🚆 & 📝", ma en wo 06:14). | Todoist, project Agenda |
+| Waar landt het schrijven? (A9, 13-12-2026) | In zijn handgeschreven boekje. | hier |
+| Vaardigheid van dit jaar? (P11, 13-12-2026) | Te specifiek, geschrapt. Hij heeft er niet per se een. | geschrapt |
+| Welke Lower-sessie op welke dag? (F5, 13-12-2026) | Maakt niet uit, Strong laat zien wat hij trainde. | coach-doc |
+| Eten bijhouden? (F3, 13-12-2026) | In een eigen chat Food tracking, met foto's. Het menu is de basis. | coach-doc |
+| Na de gym klaar met eten om 20:00? (F6, 13-12-2026) | 20:00 klopt als harde grens, de maaltijdtijden ervoor zijn flexibel. | coach-doc |
+| Twee gerechten meerdere weken? (F12, 13-12-2026) | Nee, elke week nieuwe gerechten. | Koken-chat |

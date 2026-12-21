@@ -4,7 +4,7 @@
 >
 > **Niets invullen wat je kunt navragen.** Alles wat open is staat in `Context/open-vragen.md`.
 
-_Laatst bijgewerkt: 20-09-2026, na twee rondes antwoorden van Dante zelf._
+_Laatst bijgewerkt: 13-12-2026 (sport, eten en gewicht verhuisd naar het coach-doc). Daarvoor 12-12-2026 (tracking van eten, gewicht en vetpercentage weer gewenst; voorraadsysteem gewenst; fysiekdoel lean esthetisch). Daarvoor 20-09-2026, na twee rondes antwoorden van Dante zelf._
 
 ## Basis
 
@@ -15,49 +15,14 @@ _Laatst bijgewerkt: 20-09-2026, na twee rondes antwoorden van Dante zelf._
 - **Geen lange-termijndoelen, bewust niet.** Eén prioriteit, het hele jaar. Niet invullen en niet naar vragen.
 - Nu alleen. Zijn eigen woorden: het alleen zijn gaat hem niet makkelijk af, maar het levert veel tijd op om te focussen en daar is hij oké mee.
 
-## Sport en lichaam
+## Sport, eten en gewicht
 
-Gestopt met American football (Düsseldorf Panthers, nickel). Daarmee vervallen de reizen van drie keer per week naar Düsseldorf. **Er komt geen competitieve sport voor in de plaats.**
+**Staat niet meer hier.** Sinds 13-12-2026 is de bron het korte Claude Doc **"Coach: sport, eten en gewicht"**: https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK (artifact `24bf98b1-c482-4660-b5a4-08ffd4b52738`). Daar staan alleen de Doelen, de keuze cut of bulk, het dagdoel, **wat alle chats over hem aannemen** (hij toetst dat wekelijks) en de open vragen. Staat hier of elders in de repo iets over sport, eten, wegen of tracking dat het doc tegenspreekt, dan wint het doc. Weekwerk zit in de chats Wegen, Sporten, Koken, Boodschappen en Food tracking.
 
-### Wat hij wil, en wat hij niet wil
-
-Zijn twee prioriteiten voor gezondheid, letterlijk: **goede intensiteit tijdens gymsessies** en **goed eten**. Verder niks.
-
-**Geen metingen meer.** Geen InBody, nu niet en later niet. Gewicht en lichaamsdata interesseren hem niet. Kom dus niet met tracking, grafieken of een dashboard om zijn lichaam te meten, en stel geen doel in kilo's voor: *"ik heb niet echt een gewichtdoel, ik wil gewoon groter worden."*
-
-**Geen app bouwen.** De trainingsapp met login en database uit de oude handoff is van de baan.
-
-### De split
-
-Vier dagen per week, upper/lower. Volumeprioriteit ligt op **lats en laterale deltoid** (het V-taper-frame), de rest op onderhoudsvolume. Hij logt in de **Strong**-app. **Gestopt met WHOOP** (19-09-2026), dus er is geen herstel- of slaapdata meer. De schema's staan in `Personal/fitness/schema/`.
-
-| Dag | Training | Tijd |
-|---|---|---|
-| Dinsdag | Lower A | 17:00 tot 19:00 |
-| Donderdag | Upper A | 17:00 tot 19:00 |
-| Zaterdag | Lower B | 13:00 tot 15:00 |
-| Zondag | Upper B | 13:00 tot 15:00 |
-
-Consistent en wat hem betreft niet onderhandelbaar. Dat di en do om 17:00 begint, betekent dat hij die dagen de trein van 16:05 pakt en dus eerder stopt met werken. Dat is bewust.
-
-### Eten
-
-**2.800 kcal per dag**, herzien op 19-09-2026 omdat de oude 3.100 berekend was toen hij nog football speelde. De onderbouwing staat in `Personal/fitness/calorieen.md`.
-
-| | |
-|---|---|
-| Calorieën | 2.800 |
-| Eiwit | 180 gram |
-| Vet | 80 gram |
-| Koolhydraten | 340 gram |
-
-**Lust hij niet:** feta, walnoten, chiliflakes, chipotle, sambal, gember.
-
-**Laatste InBody, augustus 2026, en de laatste die er komt:** 89,4 kg, 10,2% vet, 46,8 kg spiermassa, BMR 2.104 kcal.
-
-**Wel: één keer per week op de weegschaal.** Zaterdagochtend, nuchter. Niet om het getal maar om de richting: gaat het harder dan een halve kilo per maand omhoog, dan 200 kcal eraf; beweegt het in twee maanden niet, dan 200 erbij. Dat is het enige signaal waarmee de 2.800 bijgesteld kan worden.
-
-**Let op:** eten is ook zijn eerste faalpunt op een werkdag. Zijn eigen woorden: *"een dag gaat vooral mis als ik ongezond begin te eten."* Dat maakt dit geen los gezondheidsonderwerp maar een werkonderwerp.
+- **Wanneer hij sport, kookt, boodschappen doet en weegt staat nergens vast.** Lees dat elke keer live uit zijn to-do's in Todoist, project Agenda (taken Upper, Lower, Koken, Picnic Boodschappen, Wegen onder 🔋). **Niet uit Google Calendar** (zijn eigen keuze, 13-12-2026). Hij verandert dat vaak, dus een vastgelegd schema is snel fout.
+- Boodschappen doet hij via Picnic, per afdeling gegroepeerd, minus de voorraad (Claude Sheet https://claude.ai/artifact/MXtQMXzELyQN64ucQYLzE2).
+- Wat in de repo blijft is ruwe data en gereedschap: `Personal/fitness/` (schema's, Strong-export, `metingen.csv`, `macros.py`, menu-json).
+- Wat hier vroeger stond (split, macro's, eetregels; de InBody van augustus geldt sinds 13-12-2026 als onnauwkeurig) staat in de git-geschiedenis van dit bestand.
 
 ## Geld
 
@@ -69,6 +34,7 @@ Staat apart in **`Context/financien.md`**. Laadt ook niet automatisch.
 
 - Geen HBO of MBA, bewust niet. Wil kennis die hij direct kan toepassen. Eduface is zijn business school.
 - Boeken die bij zijn fase passen: *The Mom Test*, *$100M Offers* (Hormozi), *Zero to One* (Thiel).
+- **Schrijven** doet hij in de trein heen (ma en wo, staat in Todoist) in zijn handgeschreven boekje (13-12-2026).
 - Leest nu *Deep Work* (Newport). Wat daaruit in zijn werkweek terechtkomt staat in `Context/deep-work.md`.
 - **Welke vaardigheid hij het komende jaar ontwikkelt, volgt uit de leidende maat**, niet uit een aparte keuze. Zijn redenering: de skill die bij de lead metric hoort, dat is waar hij hard in moet worden. Staat nog open als P11.
 

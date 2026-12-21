@@ -1,0 +1,361 @@
+{
+  "week": 51,
+  "range": "ma 14 dec t/m zo 20 dec 2026",
+  "prep_date": "zondag 13 december",
+  "doel": {
+    "kcal": 2200,
+    "eiwit": 190,
+    "vet": 65,
+    "koolh": 215
+  },
+  "targets": {
+    "kcal": 2200,
+    "eiwit": "190 g · vet 65 g · koolh. 215 g",
+    "stop_eating": "20:00"
+  },
+  "pre_tijd": "15:30",
+  "days": [
+    {
+      "dag": "Maandag",
+      "training": "Rust",
+      "plan": {
+        "ontbijt": "O1",
+        "lunch": "L1",
+        "pre": null,
+        "diner": "D1",
+        "snacks": [
+          "S1",
+          "S2"
+        ]
+      },
+      "macros": "2.218 kcal · 189 g eiwit · 60 g vet · 217 g koolh.",
+      "ontbijt": "Overnight oats met blauwe bessen, cashews en skyr",
+      "lunch": "Pasta bolognese met parmezaan",
+      "diner": "Kip-burrito bowl met zwarte bonen, mais en yoghurt-limoensaus",
+      "snack": "Skyr met amandelen en blauwe bessen + Magere kwark",
+      "pre": null
+    },
+    {
+      "dag": "Dinsdag",
+      "training": "Lower, 17:00",
+      "plan": {
+        "ontbijt": "O1",
+        "lunch": "L1",
+        "pre": "S1",
+        "diner": "D1",
+        "snacks": [
+          "S2"
+        ]
+      },
+      "macros": "2.218 kcal · 189 g eiwit · 60 g vet · 217 g koolh.",
+      "ontbijt": "Overnight oats met blauwe bessen, cashews en skyr",
+      "lunch": "Pasta bolognese met parmezaan",
+      "diner": "Kip-burrito bowl met zwarte bonen, mais en yoghurt-limoensaus",
+      "snack": "Magere kwark",
+      "pre": "Skyr met amandelen en blauwe bessen"
+    },
+    {
+      "dag": "Woensdag",
+      "training": "Rust",
+      "plan": {
+        "ontbijt": "O1",
+        "lunch": "L1",
+        "pre": null,
+        "diner": "D1",
+        "snacks": [
+          "S1",
+          "S2"
+        ]
+      },
+      "macros": "2.218 kcal · 189 g eiwit · 60 g vet · 217 g koolh.",
+      "ontbijt": "Overnight oats met blauwe bessen, cashews en skyr",
+      "lunch": "Pasta bolognese met parmezaan",
+      "diner": "Kip-burrito bowl met zwarte bonen, mais en yoghurt-limoensaus",
+      "snack": "Skyr met amandelen en blauwe bessen + Magere kwark",
+      "pre": null
+    },
+    {
+      "dag": "Donderdag",
+      "training": "Upper, 17:00",
+      "plan": {
+        "ontbijt": "O1",
+        "lunch": "L1",
+        "pre": "S1",
+        "diner": "D1",
+        "snacks": [
+          "S2"
+        ]
+      },
+      "macros": "2.218 kcal · 189 g eiwit · 60 g vet · 217 g koolh.",
+      "ontbijt": "Overnight oats met blauwe bessen, cashews en skyr",
+      "lunch": "Pasta bolognese met parmezaan",
+      "diner": "Kip-burrito bowl met zwarte bonen, mais en yoghurt-limoensaus",
+      "snack": "Magere kwark",
+      "pre": "Skyr met amandelen en blauwe bessen"
+    },
+    {
+      "dag": "Vrijdag",
+      "training": "Rust",
+      "plan": {
+        "ontbijt": "O1",
+        "lunch": "L1",
+        "pre": null,
+        "diner": "D1",
+        "snacks": [
+          "S1",
+          "S2"
+        ]
+      },
+      "macros": "2.218 kcal · 189 g eiwit · 60 g vet · 217 g koolh.",
+      "ontbijt": "Overnight oats met blauwe bessen, cashews en skyr",
+      "lunch": "Pasta bolognese met parmezaan",
+      "diner": "Kip-burrito bowl met zwarte bonen, mais en yoghurt-limoensaus",
+      "snack": "Skyr met amandelen en blauwe bessen + Magere kwark",
+      "pre": null
+    },
+    {
+      "dag": "Zaterdag",
+      "training": "Lower, 13:00",
+      "plan": {
+        "ontbijt": "O1",
+        "lunch": "L1",
+        "pre": null,
+        "diner": "D1",
+        "snacks": [
+          "S1",
+          "S2"
+        ]
+      },
+      "macros": "2.218 kcal · 189 g eiwit · 60 g vet · 217 g koolh.",
+      "ontbijt": "Overnight oats met blauwe bessen, cashews en skyr",
+      "lunch": "Pasta bolognese met parmezaan",
+      "diner": "Kip-burrito bowl met zwarte bonen, mais en yoghurt-limoensaus",
+      "snack": "Skyr met amandelen en blauwe bessen + Magere kwark",
+      "pre": null
+    },
+    {
+      "dag": "Zondag",
+      "training": "Upper, 13:00",
+      "plan": {
+        "ontbijt": "O1",
+        "lunch": "L1",
+        "pre": null,
+        "diner": "D1",
+        "snacks": [
+          "S1",
+          "S2"
+        ]
+      },
+      "macros": "2.218 kcal · 189 g eiwit · 60 g vet · 217 g koolh.",
+      "ontbijt": "Overnight oats met blauwe bessen, cashews en skyr",
+      "lunch": "Pasta bolognese met parmezaan",
+      "diner": "Kip-burrito bowl met zwarte bonen, mais en yoghurt-limoensaus",
+      "snack": "Skyr met amandelen en blauwe bessen + Magere kwark",
+      "pre": null
+    }
+  ],
+  "recepten": [
+    {
+      "id": "O1",
+      "soort": "ontbijt",
+      "naam": "Overnight oats met blauwe bessen, cashews en skyr",
+      "status": "nieuw",
+      "ingredienten": [
+        [
+          "havermout",
+          45
+        ],
+        [
+          "melk_half",
+          200
+        ],
+        [
+          "bessen",
+          100
+        ],
+        [
+          "skyr",
+          150
+        ],
+        [
+          "cashews",
+          15
+        ]
+      ],
+      "bereiding": "De avond ervoor mengen en in de koelkast. Bessen en skyr erbovenop. Maak er drie of vier tegelijk, ze houden 3 dagen.",
+      "macros": "486 kcal · 33 g eiwit · 14 g vet · 56 g koolh.",
+      "tekst": "havermout 45 g · halfvolle melk 200 ml · blauwe bessen (diepvries) 100 g · skyr 150 g · cashewnoten 15 g"
+    },
+    {
+      "id": "L1",
+      "soort": "lunch",
+      "naam": "Pasta bolognese met parmezaan",
+      "status": "nieuw",
+      "ingredienten": [
+        [
+          "pasta",
+          65
+        ],
+        [
+          "rundgehakt",
+          150
+        ],
+        [
+          "passata",
+          200
+        ],
+        [
+          "tomatenpuree",
+          20
+        ],
+        [
+          "wortel",
+          50
+        ],
+        [
+          "parmezaan",
+          15
+        ],
+        [
+          "olijfolie",
+          5
+        ]
+      ],
+      "bereiding": "Gehakt en geraspte wortel aanbraden in de olie, puree en passata erbij, 20 min laag vuur. Pasta apart koken en erdoor, parmezaan erover. Per portie in een bakje, magnetron.",
+      "macros": "692 kcal · 47 g eiwit · 26 g vet · 64 g koolh.",
+      "tekst": "pasta, droog 65 g · rundergehakt, mager 150 g · passata 200 g · tomatenpuree 20 g · wortel 50 g · parmezaan 15 g · olijfolie 5 g"
+    },
+    {
+      "id": "D1",
+      "soort": "diner",
+      "naam": "Kip-burrito bowl met zwarte bonen, mais en yoghurt-limoensaus",
+      "status": "nieuw",
+      "ingredienten": [
+        [
+          "kipfilet",
+          160
+        ],
+        [
+          "rijst",
+          55
+        ],
+        [
+          "zwarte_bonen",
+          100
+        ],
+        [
+          "mais",
+          40
+        ],
+        [
+          "paprika",
+          100
+        ],
+        [
+          "gr_yoghurt",
+          100
+        ],
+        [
+          "avocado",
+          40
+        ]
+      ],
+      "bereiding": "Kip bakken met paprikapoeder, komijn en knoflook. Rijst koken, bonen, mais en paprika erbij. Yoghurt met limoen en wat water als saus, avocado vers erop. Geen chili.",
+      "macros": "662 kcal · 58 g eiwit · 12 g vet · 73 g koolh.",
+      "tekst": "kipfilet 160 g · basmatirijst, droog 55 g · zwarte bonen, uitgelekt 100 g · mais uit blik 40 g · paprika 100 g · Griekse yoghurt 2% 100 g · avocado 40 g"
+    },
+    {
+      "id": "S1",
+      "soort": "snack",
+      "naam": "Skyr met amandelen en blauwe bessen",
+      "status": "nieuw",
+      "ingredienten": [
+        [
+          "skyr",
+          200
+        ],
+        [
+          "amandelen",
+          15
+        ],
+        [
+          "bessen",
+          50
+        ]
+      ],
+      "bereiding": "",
+      "macros": "236 kcal · 26 g eiwit · 8 g vet · 14 g koolh.",
+      "tekst": "skyr 200 g · amandelen 15 g · blauwe bessen (diepvries) 50 g"
+    },
+    {
+      "id": "S2",
+      "soort": "snack",
+      "naam": "Magere kwark",
+      "status": "nieuw",
+      "ingredienten": [
+        [
+          "kwark",
+          250
+        ]
+      ],
+      "bereiding": "",
+      "macros": "142 kcal · 25 g eiwit · 1 g vet · 10 g koolh.",
+      "tekst": "magere kwark 250 g"
+    }
+  ],
+  "changes": [
+    "Cut tot Curaçao (26-01-2027): 2.200 kcal, 190 g eiwit, 65 g vet en 215 g koolhydraten, elke dag hetzelfde. Doel is ongeveer 0,5 kg per week eraf met behoud van spier.",
+    "Twee gerechten voor de hele week: pasta bolognese als lunch en kip-burrito bowl als avondeten. Ontbijt is één gerecht (overnight oats), en er zijn twee vaste tussendoortjes.",
+    "Elke portie staat vast, je hoeft niets te wegen behalve bij het koken op zondag.",
+    "Gekookt eten houdt 3 tot 4 dagen in de koelkast: de porties voor ma, di en wo gaan de koelkast in, die voor do t/m zo de vriezer. Haal ze de avond ervoor eruit.",
+    "De snack voor de gym op dinsdag en donderdag is de skyr met amandelen en bessen om 15:30 op kantoor.",
+    "Geen gember, chili, feta of walnoten. Na twee weken kijk ik naar je weekgemiddelde en stel ik bij.",
+    "Onder elke dag staat wat hij oplevert. Dat zijn schattingen op 5 tot 8 procent nauwkeurig."
+  ],
+  "rotatie": {
+    "eiwit": "rund 1 (bolognese, 7 lunches) · kip 1 (burrito bowl, 7 avonden) · zuivel in ontbijt en tussendoortjes",
+    "saus": "tomaat (bolognese) · yoghurt-limoen (bowl)",
+    "let_op": "Eén lunch en één avondeten de hele week. Wordt het saai, dan wissel ik de sauzen en toppings (bijvoorbeeld pesto of een andere yoghurtsaus) en laat ik de gerechten staan. Wil je de twee gerechten liever elke week wisselen, zeg het dan."
+  },
+  "prep": [
+    {
+      "fase": "Zondag, in een keer koken",
+      "stappen": [
+        "Pasta koken: 455 g droog. Rijst koken: 385 g droog.",
+        "Bolognesesaus voor 7: gehakt 1.050 g met 350 g geraspte wortel aanbraden in 35 g olijfolie, puree 140 g en passata 1.400 g erbij, 25 min laag vuur. Pasta erdoor, parmezaan 105 g erover.",
+        "Kip 1.120 g bakken met paprikapoeder, komijn en knoflook. Bonen en mais uit het blik uitgelekt, paprika 700 g in stukjes erbij.",
+        "Alles in 14 bakjes: 7 bolognese, 7 bowls (zonder avocado, die snij je vers). Yoghurt-limoensaus 700 g yoghurt met limoen apart in een pot."
+      ]
+    },
+    {
+      "fase": "Opslag",
+      "stappen": [
+        "Koelkast: bolognese en bowl voor ma, di en wo. Vriezer: de porties voor do, vr, za en zo.",
+        "Haal de portie van morgen de avond ervoor uit de vriezer.",
+        "Overnight oats: zondag 3 potjes, woensdag 4 potjes. Skyr, kwark en bessen vers kopen."
+      ]
+    }
+  ],
+  "boodschappen": [
+    {
+      "groep": "Vlees en vis",
+      "items": "kipfilet 1.120 g · rundergehakt, mager 1.050 g"
+    },
+    {
+      "groep": "Zuivel en ei",
+      "items": "skyr 2.450 g · magere kwark 1.750 g · Griekse yoghurt 700 g · halfvolle melk 1.400 ml · parmezaan 105 g"
+    },
+    {
+      "groep": "Koolhydraten",
+      "items": "pasta 455 g · basmatirijst 385 g · havermout 315 g"
+    },
+    {
+      "groep": "Groente en fruit",
+      "items": "avocado 2 · paprika 4 · wortel 350 g · diepvries blauwe bessen 1.050 g · zwarte bonen 3 blik (ongeveer 700 g uitgelekt) · mais 2 blik (ongeveer 280 g uitgelekt) · limoen 3 · knoflook · ui"
+    },
+    {
+      "groep": "Kast",
+      "items": "passata 1.400 g · tomatenpuree 140 g · amandelen 105 g · cashewnoten 105 g · olijfolie 35 g · paprikapoeder · komijn"
+    }
+  ]
+}

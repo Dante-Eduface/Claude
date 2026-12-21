@@ -20,7 +20,7 @@ Bij werktaken blijf je in werkcontext. Geen persoonlijke context erbij halen.
 ## Persoonlijk (alleen op verzoek)
 
 - Persoonlijke context staat in `Context/personal.md` en `Context/financien.md`. Die zijn **bewust geen `@import`**, dus ze laden nooit vanzelf mee.
-- Lees ze alleen als de taak echt persoonlijk is. Sport, eten en leren staan in `personal.md`; alles met geld in `financien.md`.
+- Lees ze alleen als de taak echt persoonlijk is. Sport, eten en gewicht staan in het coach-doc (https://claude.ai/artifact/5YCLPGam1ZwzS5rfRhKmpK), leren in `personal.md`; alles met geld in `financien.md`.
 - Werk je aan een persoonlijke taak, houd werkcontext er dan buiten.
 
 ## Diepere bronnen
