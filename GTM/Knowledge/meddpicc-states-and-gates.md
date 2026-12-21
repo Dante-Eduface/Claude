@@ -1,5 +1,7 @@
 # MEDDPICC states and gates, coaching reference
 
+> **Sinds 15-12-2026 gelden vijf salesfases met eigen exit gates:** Discovery, Scoping (incl. testdag), EB meeting, Contracting, Rollout. Geen pilots en geen POV meer. Zie `eduface-salesfases.md`. Part 1 hieronder is achtergrond.
+
 > **Sinds 11-12-2026 wordt er gescoord volgens het boek:** 1-10 per element, Risks als RAG, geen weging. Zie `meddpicc-sso-grid-boek.md`. Dit bestand blijft de beschrijving van de zes Eduface-salesfases en hun gates; de treden per element hieronder zijn achtergrond, niet de score.
 
 Reference for coaching Eduface deals on the internal MEDDPICC grid. It defines

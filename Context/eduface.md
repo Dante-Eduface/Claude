@@ -58,5 +58,5 @@ Niet elke sessie lezen, wel altijd naar verwijzen in plaats van uit het hoofd be
 
 - **Privacy, IT-veiligheid, DPA/DPIA:** skill `privacy-it` (`.claude/skills/privacy-it/`). De kennis staat in `platform-privacykennis.md` in die map. Niet uit het hoofd beweren waar data staat of hoe lang die bewaard blijft.
 - **Prijs:** `GTM/Pricing/prijsmodel-psu-26-27.md`. 3 per student per maand in de valuta van de markt, drempel 300 lerenden. Nooit een prijs uit het hoofd noemen, altijd dit bestand lezen.
-- **Salesproces en gates:** `GTM/Knowledge/sales-handbook-v1.md`, `GTM/Knowledge/meddpicc-states-and-gates.md`.
+- **Salesproces en gates:** de vijf fases met exit gates staan in `GTM/Knowledge/eduface-salesfases.md` (15-12-2026, geen pilots meer). Achtergrond: `GTM/Knowledge/sales-handbook-v1.md`, `GTM/Knowledge/meddpicc-states-and-gates.md`. De boekkennis zelf (MEDDICC, Andy Whyte): `GTM/Knowledge/meddicc-boek/README.md`.
 - **Pipeline en dealstand:** Close, niet een bestand hier.
