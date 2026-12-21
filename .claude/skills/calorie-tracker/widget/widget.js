@@ -1,19 +1,19 @@
 // Food tracker. Doel 2.200 kcal is een maximum (cut tot Curaçao 26-01-2027), eiwit 190 g, koolh. 215 g, vet 65 g.
 // Wat je eet komt uit data.json: dat bouwt tracker.py feed uit calorie-log.xlsx en wordt na elke log in de chat Food loggen op deze widget gezet.
-// Het PLAN (gepland eten met tijd) staat hieronder en wordt bij elk nieuw weekmenu bijgewerkt. Week 52: diner kip-fried rice, lunch nog open.
+// Het PLAN (gepland eten met tijd) staat hieronder en wordt bij elk nieuw weekmenu bijgewerkt. Avondeten is nog open (gebruiker 21-12): elke log vanaf 17:00 telt als avondeten.
 const MAX = 2200, PROT = 190;
 const GOALS = { k: MAX, p: PROT, c: 215, f: 65 };
 const MACROS = [["k", "kcal", "fire"], ["p", "Eiwit", "barbell"], ["c", "Koolh.", "grains"], ["f", "Vet", "drop"]];
 // MEALS: [naam, kcal, eiwit, koolh., vet]. KEYS: woorden in de log-omschrijving waaraan we de maaltijd herkennen.
 const MEALS = {
   oats: ["Oats", 550, 54, 54, 15], kwarkbak: ["Kwark", 320, 48, 16, 6],
-  diner: ["Kip-fried rice", 445, 69, 20, 5],
+  diner: ["Avondeten", 550, 60, 40, 15],
   whey: ["Protein shake", 120, 24, 3, 2],
 };
-const KEYS = { oats: ["oats", "havermout", "overnight"], diner: ["fried rice", "fried", "bloemkool"], whey: ["shake", "whey"], kwarkbak: ["kwark"] };
+const KEYS = { oats: ["oats", "havermout", "overnight"], diner: ["avondeten", "diner"], whey: ["shake", "whey"], kwarkbak: ["kwark"] };
 const TIMES = { kwarkbak: "12:00", oats: "14:30", diner: "18:00" };   // vaste maaltijden (Todoist: Lunch 12:00, Tussendoortje 14:30, Avondeten 18:00)
 const GYM = { 2: "16:45", 4: "16:45", 6: "16:45", 0: "16:45" };   // di, do, za, zo: protein shake na de gym (training 15:15 tot 16:45 volgens Todoist)
-const MATCH = ["oats", "diner", "whey", "kwarkbak"];   // volgorde waarin een log-regel aan een plan-item gekoppeld wordt
+const MATCH = ["oats", "whey", "diner", "kwarkbak"];   // volgorde waarin een log-regel aan een plan-item gekoppeld wordt
 const CHAT = "https://claude.ai/code/session_011t24oPR8mFWWH41qFtCR1n";   // de chat "Food loggen": daar stuur je de foto
 const DASH = "https://claude.ai/artifact/Qviyjt5ZCTHGvqDiPNHpR2";   // Dashboard: dagrapport met eten, gewicht, training en geld
 const KOKEN = "https://claude.ai/artifact/LYhwoMJhFjV4VomkzvZp8U";   // Koken-doc: recepten, weegkaart en kookschema van de week
@@ -102,7 +102,7 @@ const cap = s => second(s, 13, LEFT);
 // (KEYS); wat nergens bij hoort komt er als extra regel bij. Meer regels = kleinere regels.
 const rowsOf = (ctx, iso = todayIso(ctx)) => { const wd = wdOf(iso), ids = [...Object.keys(TIMES), ...(GYM[wd] ? ["whey"] : [])], time = id => (id === "whey" ? GYM[wd] : TIMES[id]);
   const pool = logOf(ctx, iso).map(e => ({ ...e, used: false })), got = {};
-  for (const id of MATCH) { if (!ids.includes(id)) continue; const mins = hm => (+hm.slice(0, 2)) * 60 + (+hm.slice(3, 5)) || 0, at = mins(time(id)), c = pool.filter(x => !x.used && KEYS[id].some(w => x.n.toLowerCase().includes(w))).sort((a, b) => Math.abs(mins(a.t) - at) - Math.abs(mins(b.t) - at)), e = c[0]; if (e) { e.used = true; got[id] = e; } }
+  for (const id of MATCH) { if (!ids.includes(id)) continue; const mins = hm => (+hm.slice(0, 2)) * 60 + (+hm.slice(3, 5)) || 0, at = mins(time(id)), c = pool.filter(x => !x.used && (KEYS[id].some(w => x.n.toLowerCase().includes(w)) || (id === "diner" && mins(x.t) >= 1020))).sort((a, b) => Math.abs(mins(a.t) - at) - Math.abs(mins(b.t) - at)), e = c[0]; if (e) { e.used = true; got[id] = e; } }
   const ticked = (ctx.state.ticks ?? {})[iso] ?? [];
   const planned = ids.map(id => { const e = got[id], tick = !e && ticked.includes(id); return { id, time: time(id), name: MEALS[id][0], k: e ? e.k : MEALS[id][1], p: e ? e.p : MEALS[id][2], c: e ? e.c : MEALS[id][3], f: e ? e.f : MEALS[id][4], done: !!e || tick, extra: false }; });
   const extra = pool.filter(x => !x.used).map(x => ({ time: x.t || "00:00", name: x.s, k: x.k, p: x.p, c: x.c, f: x.f, done: true, extra: true }));
