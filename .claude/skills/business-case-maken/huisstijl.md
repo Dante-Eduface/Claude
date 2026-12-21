@@ -16,8 +16,9 @@ Vastgelegd 29-10-2026, uit Dantes feedback tijdens het Academica-voorstel. Alles
 - **Eigen tint per onderdeel** voor de primary en secondary kaarten, allemaal binnen de blauwfamilie (zie `TINT` in `motor/bouwstenen.py`).
 
 ## Kleur
-- Donkerblauw `#000326` is **accent**: tekst, iconentegels, de balk waar het om gaat, en de achtergrond van donkere pagina's. Nooit als groot vlak op een witte pagina.
-- Verder alleen lichtere varianten van dat blauw en wit.
+- **Sinds 21-12-2026: de huisstijl van de klant.** Hun hoofdkleur neemt de rol van het donkerblauw over, hun font die van League Spartan als dat past. De regels hieronder blijven gelden, met hun kleur in plaats van het blauw. Geen huisstijl te vinden? Dan het Eduface-blauw.
+- De hoofdkleur (bij Academica donkerblauw `#000326`) is **accent**: tekst, iconentegels, de balk waar het om gaat, en de achtergrond van donkere pagina's. Nooit als groot vlak op een witte pagina.
+- Verder alleen lichtere varianten van die kleur en wit.
 - **Geen rood, groen of oranje.** Ook niet om een afwijking te markeren: gebruik donker tegenover licht, vet tegenover normaal.
 - **Eén uitzondering: open punten.** Gaat het document eerst naar de champion, dan krijgt alles wat zij nog moet aanvullen of waar meer duidelijkheid over moet komen een geel blok (`todo()` in `motor/bouwstenen.py`). Zo valt het meteen op (Dante, 03-11-2026).
 - Logo's van instellingen houden hun eigen kleuren. Op een donkere pagina staat het logo op een wit vlak.

@@ -3,7 +3,7 @@
 Gebruik: python3 academica.py <werkmap>
 """
 import sys
-sys.path.insert(0, '/home/user/Claude/.claude/skills/business-case-design/motor')
+sys.path.insert(0, '/home/user/Claude/.claude/skills/business-case-maken/motor')
 from bouwstenen import *
 
 MAP = sys.argv[1]

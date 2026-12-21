@@ -3,7 +3,7 @@
 _Laatst bijgewerkt: 2026-11-12._
 
 ## Wat is dit
-Lopende deal. Businesscase in A4-vorm, gebouwd met de skill `/business-case-design`: `Design/Concepts/academica-voorstel/` (elf pagina's, versie 03-11-2026). Dealstand en eigenaar: Close.
+Lopende deal. Businesscase in A4-vorm, gebouwd met de skill `/business-case-maken`: `Design/Concepts/academica-voorstel/` (elf pagina's, versie 03-11-2026). Dealstand en eigenaar: Close.
 
 ## Wie
 - **Marjolein Looij**: champion, gaf op 03-11-2026 feedback op de businesscase.
