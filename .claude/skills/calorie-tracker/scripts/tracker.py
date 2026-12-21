@@ -232,13 +232,17 @@ def cmd_feed(a):
     import json
     wb = load()
     d = as_date(a.date) if a.date else now().date()
-    log = sorted((r for r in rows(wb) if as_date(r["Date"]) == d), key=lambda r: str(r["Time"]))
-    from datetime import timezone
-    out = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-           "day": d.isoformat(),
-           "log": [{"t": str(r["Time"])[:5], "n": str(r["Description"])[:60], "s": short_name(r["Description"]),
-                    "k": round(float(r["Calories"] or 0)), "p": round(float(r["Protein (g)"] or 0)),
-                    "c": round(float(r["Carbs (g)"] or 0)), "f": round(float(r["Fat (g)"] or 0))} for r in log]}
+    from datetime import timezone, timedelta
+    item = lambda r: {"t": str(r["Time"])[:5], "n": str(r["Description"])[:60], "s": short_name(r["Description"]),
+                      "k": round(float(r["Calories"] or 0)), "p": round(float(r["Protein (g)"] or 0)),
+                      "c": round(float(r["Carbs (g)"] or 0)), "f": round(float(r["Fat (g)"] or 0))}
+    days = {}
+    for i in range(0, -1, -1):   # alleen vandaag: small en medium tonen geen andere dagen (reach-check)
+        day = d - timedelta(days=i)
+        log = sorted((r for r in rows(wb) if as_date(r["Date"]) == day), key=lambda r: str(r["Time"]))
+        if log or i == 0:
+            days[day.isoformat()] = [item(r) for r in log]
+    out = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "days": days}
     FEED.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(FEED)
 

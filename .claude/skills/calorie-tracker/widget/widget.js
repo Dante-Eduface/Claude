@@ -1,19 +1,21 @@
 // Food tracker. Doel 2.200 kcal is een maximum (cut tot Curaçao 26-01-2027), eiwit 190 g, koolh. 215 g, vet 65 g.
-// Wat je eet komt uit data.json: dat bouwt `tracker.py feed` uit calorie-log.xlsx en wordt na elke log in de chat Food tracking op deze widget gezet.
-// Het PLAN (gepland eten met tijd) staat hieronder en wordt elke zondag bijgewerkt (lunch en diner = gerechten van die week).
+// Wat je eet komt uit data.json: dat bouwt tracker.py feed uit calorie-log.xlsx en wordt na elke log in de chat Food loggen op deze widget gezet.
+// Het PLAN (gepland eten met tijd) staat hieronder en wordt bij elk nieuw weekmenu bijgewerkt. Week 52: diner kip-fried rice, lunch nog open.
 const MAX = 2200, PROT = 190;
 const GOALS = { k: MAX, p: PROT, c: 215, f: 65 };
 const MACROS = [["k", "kcal", "fire"], ["p", "Eiwit", "barbell"], ["c", "Koolh.", "grains"], ["f", "Vet", "drop"]];
 // MEALS: [naam, kcal, eiwit, koolh., vet]. KEYS: woorden in de log-omschrijving waaraan we de maaltijd herkennen.
 const MEALS = {
   oats: ["Oats", 550, 54, 54, 15], kwarkbak: ["Kwark", 320, 48, 16, 6],
-  lunch: ["Lunch", 600, 50, 60, 15], diner: ["Kip-fried rice", 445, 69, 20, 5],
+  diner: ["Kip-fried rice", 445, 69, 20, 5],
   whey: ["Protein shake", 120, 24, 3, 2],
 };
-const KEYS = { oats: ["oats", "havermout", "overnight"], lunch: ["kerrie"], diner: ["pinda", "soja"], whey: ["shake"], kwarkbak: ["kwark"] };
-const TIMES = { kwarkbak: "12:00", oats: "15:00", diner: "18:00" };   // vaste maaltijden (Todoist: Lunch 12:00, Tussendoortje 14:30, Avondeten 18:00)
+const KEYS = { oats: ["oats", "havermout", "overnight"], diner: ["fried rice", "fried", "bloemkool"], whey: ["shake", "whey"], kwarkbak: ["kwark"] };
+const TIMES = { kwarkbak: "12:00", oats: "14:30", diner: "18:00" };   // vaste maaltijden (Todoist: Lunch 12:00, Tussendoortje 14:30, Avondeten 18:00)
 const GYM = { 2: "16:45", 4: "16:45", 6: "16:45", 0: "16:45" };   // di, do, za, zo: protein shake na de gym (training 15:15 tot 16:45 volgens Todoist)
+const MATCH = ["oats", "diner", "whey", "kwarkbak"];   // volgorde waarin een log-regel aan een plan-item gekoppeld wordt
 const CHAT = "https://claude.ai/code/session_011t24oPR8mFWWH41qFtCR1n";   // de chat "Food loggen": daar stuur je de foto
+const DASH = "https://claude.ai/artifact/Qviyjt5ZCTHGvqDiPNHpR2";   // Dashboard: dagrapport met eten, gewicht, training en geld
 const KOKEN = "https://claude.ai/artifact/LYhwoMJhFjV4VomkzvZp8U";   // Koken-doc: recepten, weegkaart en kookschema van de week
 const COLORS = { k: "#FFB547", p: "#5EDB7A", c: "#B69CFF", f: "#FF8FB1" };
 
@@ -36,7 +38,7 @@ const dayOf = (when, zone) => {
 };
 const sayDay = (day, locale, options = { weekday: "short", month: "short", day: "numeric" }) => formatOf(locale, { ...options, timeZone: "UTC" }).format(new Date(day * DAY));
 const daysFrom = (first, n) => Array.from({ length: n }, (_, i) => first + i);
-const midnights = (now, n = 3) => Array.from({ length: n }, (_, i) => { const d = new Date(now); return { at: new Date(d.getFullYear(), d.getMonth(), d.getDate() + i + 1).getTime() + 1000, state: {} }; });
+const midnights = (now, n = 3) => Array.from({ length: n }, (_, i) => { const d = new Date(now); return { at: new Date(d.getFullYear(), d.getMonth(), d.getDate() + i + 1).getTime() + 1000, state: { sel: null } }; });
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
 const system = ({ ground = { light: "#FFFFFF", dark: "#1F1F1F" }, well = { light: "#F4F4F4", dark: "#2C2C2C" }, ink = { light: "#1A1A1A", dark: "#EFEFEF" }, gray = { light: "#1A1A1AB3", dark: "#EFEFEFB3" }, accent = ink, muted = { light: "#1A1A1A9E", dark: "#EFEFEF8C" } } = {}) => {
   const t = (s, font, weight, o = {}) => Text(String(s), { font, weight, color: ink, lineLimit: 1, ...o });
@@ -49,10 +51,15 @@ const LEFT = { maxWidth: "infinity", frameAlign: "leading" };
 // Wat er vandaag gegeten is, uit data.json (feed). Een ander dag in de feed telt niet mee.
 const dayNow = ctx => dayOf(ctx.now, ctx.timeZone);
 const isoOf = day => new Date(day * DAY).toISOString().slice(0, 10);
-const logOf = ctx => { const f = ctx.state.feed; return f && f.day === isoOf(dayNow(ctx)) ? f.log : []; };
+const wdOf = iso => new Date(iso + "T00:00:00Z").getUTCDay();   // 0 = zondag
+const addDays = (iso, n) => isoOf(Date.parse(iso + "T00:00:00Z") / DAY + n);
+const todayIso = ctx => isoOf(dayNow(ctx));
+const selIso = ctx => ctx.state.sel ?? todayIso(ctx);   // welke dag open staat (tabs)
+const NLDAYS = ["zo", "ma", "di", "wo", "do", "vr", "za"];
+const logOf = (ctx, iso) => ctx.state.feed?.days?.[iso] ?? [];
 const sumOf = list => list.reduce((s, e) => ({ k: s.k + e.k, p: s.p + e.p, c: s.c + e.c, f: s.f + e.f }), { k: 0, p: 0, c: 0, f: 0 });
 const num = (ctx, n) => new Intl.NumberFormat(ctx.locale).format(Math.round(n));
-const status = ctx => { const o = sumOf(rowsOf(ctx).filter(r => r.done)), left = MAX - o.k; return { ...o, left, over: left < 0 }; };
+const status = (ctx, iso) => { const o = sumOf(rowsOf(ctx, iso).filter(r => r.done)), left = MAX - o.k; return { ...o, left, over: left < 0 }; };
 const unit = key => (key === "k" ? "" : " g");
 const hot = (key, v) => (key === "k" ? v >= GOALS.k * 0.9 : key !== "p" && v > GOALS[key]);
 const inkOf = (key, v) => (hot(key, v) ? WARN : INK);
@@ -82,65 +89,67 @@ const duo = (ctx, s) => { const unitOf = (key, name, color, v) => HStack({ spaci
   return HStack({ spacing: 12, maxWidth: "infinity" }, unitOf("k", "Kcal", COLORS.k, s.k), unitOf("p", "Eiwit", COLORS.p, s.p)); };
 
 const photoIcon = () => Link(CHAT, Icon("camera", { label: "Foto loggen in de chat Food loggen", font: 17, weight: "semibold", color: INK, width: 32, height: 32, border: { color: LINE, width: 1 }, clip: "circle" }));
-const photoWide = () => Link(CHAT, HStack({ spacing: 6, height: 36, maxWidth: "infinity", background: INK, clip: "capsule" }, Icon("camera", { font: 17, weight: "semibold", color: GROUND }), t("Foto loggen", 13, "semibold", { color: GROUND, padding: { trailing: 4 } })));
+const photoWide = () => Link(CHAT, HStack({ spacing: 0, height: 36, maxWidth: "infinity", background: INK, clip: "capsule" }, t("Foto loggen", 13, "semibold", { color: GROUND, maxWidth: "infinity", textAlign: "center" })));
 const instrIcon = () => Link(KOKEN, Icon("book-open", { label: "Instructies: recepten en kookschema", font: 17, weight: "semibold", color: INK, width: 32, height: 32, border: { color: LINE, width: 1 }, clip: "circle" }));
-const instrWide = () => Link(KOKEN, HStack({ spacing: 6, height: 36, maxWidth: "infinity", border: { color: LINE, width: 1 }, clip: "capsule" }, Icon("book-open", { font: 17, weight: "semibold", color: INK }), t("Instructies", 13, "semibold", { padding: { trailing: 4 } })));
+const instrWide = () => Link(KOKEN, HStack({ spacing: 0, height: 36, maxWidth: "infinity", border: { color: LINE, width: 1 }, clip: "capsule" }, t("Instructies", 13, "semibold", { maxWidth: "infinity", textAlign: "center" })));
+const dashIcon = () => Link(DASH, Icon("chart-bar", { label: "Dashboard", font: 17, weight: "semibold", color: INK, width: 36, height: 36, border: { color: LINE, width: 1 }, clip: "circle" }));
 const refreshBtn = (size = 36) => Button({ action: "refresh", label: "Ververs: haal het gelogde eten opnieuw op" }, Icon("arrow-clockwise", { font: 17, weight: "semibold", color: INK, width: size, height: size, border: { color: LINE, width: 1 }, clip: "circle" }));
-const links = () => HStack({ spacing: 8 }, photoWide(), instrWide());
-const bar = () => HStack({ spacing: 8 }, photoWide(), instrWide(), refreshBtn());
+const links = () => HStack({ spacing: 8 }, photoWide(), instrWide(), dashIcon());
+const bar = () => HStack({ spacing: 8 }, photoWide(), instrWide(), dashIcon(), refreshBtn());
 
 const cap = s => second(s, 13, LEFT);
-// Agenda: gepland eten met tijd, plus wat je echt at. Oats, kwark en shake herken je aan woorden (KEYS). Lunch en diner zijn het
-// grootste gelogde gerecht in hun tijdvak (WIN): wat je toen at, vervangt het plan. Een plan-item waarvan het tijdvak voorbij is
-// terwijl je in dat tijdvak iets anders logde, is vervangen en valt weg. Wat nergens bij hoort komt er als extra regel bij.
-const WIN = { kwarkbak: ["11:00", "14:00"], lunch: ["11:00", "14:00"], oats: ["14:00", "16:30"], whey: ["16:30", "18:00"], diner: ["16:30", "24:00"] };
-const nowHM = ctx => { const p = {}; for (const { type, value } of formatOf("en-GB", { timeZone: ctx.timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ctx.now))) p[type] = value; return p.hour + ":" + p.minute; };
-const inWin = (id, tm) => tm >= WIN[id][0] && tm < WIN[id][1];
-const rowsOf = ctx => { const wd = (dayNow(ctx) + 4) % 7, ids = [...Object.keys(TIMES), ...(GYM[wd] ? ["whey"] : [])], time = id => (id === "whey" ? GYM[wd] : TIMES[id]);
-  const log = logOf(ctx), pool = log.map(e => ({ ...e, used: false })), got = {}, hm = nowHM(ctx);
-  for (const id of ["oats", "whey", "kwarkbak"]) { if (!ids.includes(id)) continue; const e = pool.find(x => !x.used && KEYS[id].some(w => x.n.toLowerCase().includes(w))); if (e) { e.used = true; got[id] = e; } }
-  for (const id of ["lunch", "diner"].filter(x => ids.includes(x))) { const c = pool.filter(x => !x.used && inWin(id, x.t)).sort((a, b) => b.k - a.k)[0]; if (c) { c.used = true; got[id] = c; } }
-  const ticked = (ctx.state.ticks ?? {})[isoOf(dayNow(ctx))] ?? [];
-  const gone = id => !got[id] && !ticked.includes(id) && hm >= WIN[id][1] && log.some(x => inWin(id, x.t));
-  const planned = ids.filter(id => !gone(id)).map(id => { const e = got[id], tick = !e && ticked.includes(id); return { id, time: e && e.t ? e.t : time(id), name: e ? e.s : MEALS[id][0], k: e ? e.k : MEALS[id][1], p: e ? e.p : MEALS[id][2], c: e ? e.c : MEALS[id][3], f: e ? e.f : MEALS[id][4], done: !!e || tick, extra: false }; });
+// Agenda: gepland eten met tijd, plus wat je echt at. Een log-regel wordt aan een plan-item gekoppeld op woorden in de omschrijving
+// (KEYS); wat nergens bij hoort komt er als extra regel bij. Meer regels = kleinere regels.
+const rowsOf = (ctx, iso = todayIso(ctx)) => { const wd = wdOf(iso), ids = [...Object.keys(TIMES), ...(GYM[wd] ? ["whey"] : [])], time = id => (id === "whey" ? GYM[wd] : TIMES[id]);
+  const pool = logOf(ctx, iso).map(e => ({ ...e, used: false })), got = {};
+  for (const id of MATCH) { if (!ids.includes(id)) continue; const mins = hm => (+hm.slice(0, 2)) * 60 + (+hm.slice(3, 5)) || 0, at = mins(time(id)), c = pool.filter(x => !x.used && KEYS[id].some(w => x.n.toLowerCase().includes(w))).sort((a, b) => Math.abs(mins(a.t) - at) - Math.abs(mins(b.t) - at)), e = c[0]; if (e) { e.used = true; got[id] = e; } }
+  const ticked = (ctx.state.ticks ?? {})[iso] ?? [];
+  const planned = ids.map(id => { const e = got[id], tick = !e && ticked.includes(id); return { id, time: time(id), name: MEALS[id][0], k: e ? e.k : MEALS[id][1], p: e ? e.p : MEALS[id][2], c: e ? e.c : MEALS[id][3], f: e ? e.f : MEALS[id][4], done: !!e || tick, extra: false }; });
   const extra = pool.filter(x => !x.used).map(x => ({ time: x.t || "00:00", name: x.s, k: x.k, p: x.p, c: x.c, f: x.f, done: true, extra: true }));
   return [...planned, ...extra].sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0)); };
-const agenda = (ctx, avail) => { let rows = rowsOf(ctx); const cap26 = Math.max(3, Math.floor((avail + 8) / 40));
+const agenda = (ctx, avail, iso) => { let rows = rowsOf(ctx, iso); const cap26 = Math.max(3, Math.floor((avail + 8) / 40));
   while (rows.length > cap26) { const i = rows.findIndex(r => r.done); rows.splice(i < 0 ? 0 : i, 1); }
-  const n = rows.length, sp = 8, rh = Math.floor((avail - sp * (n - 1)) / Math.max(n, 1)), compact = rh < 46, h = compact ? Math.max(32, Math.min(rh, 34)) : Math.min(rh, 54), nextAt = rows.findIndex(r => !r.done && !r.extra);
-  return VStack({ align: "leading", spacing: sp, ...LEFT }, rows.map((r, i) => { const next = i === nextAt, ink = next ? INK : r.done ? GRAY : INK;
+  const n = rows.length, sp = 8, rh = Math.floor((avail - sp * (n - 1)) / Math.max(n, 1)), compact = rh < 46, h = compact ? Math.max(32, Math.min(rh, 36)) : Math.min(rh, 54), nextAt = iso === todayIso(ctx) ? rows.findIndex(r => !r.done && !r.extra) : -1;
+  return VStack({ align: "leading", spacing: sp, ...LEFT, height: avail, frameAlign: "topLeading" }, rows.map((r, i) => { const next = i === nextAt, ink = next ? INK : r.done ? GRAY : INK;
     const row = HStack({ spacing: 10, height: h, maxWidth: "infinity" }, t(r.time, 15, next ? "bold" : "regular", { color: next ? INK : GRAY, width: compact ? 46 : 54, frameAlign: "leading" }),
       Rectangle({ fill: next ? ACCENT : LINE, width: 3, height: h - (compact ? 8 : 16) }),
       compact ? t(r.name, 15, next ? "bold" : "semibold", { color: ink, ...LEFT }) : VStack({ align: "leading", spacing: 8, ...LEFT }, t(r.name, 15, next ? "bold" : "semibold", { color: ink, ...LEFT }), second(r.k + " kcal · " + r.p + " g eiwit", 13, { ...LEFT })),
       Icon(r.done ? "check-circle" : "circle", { font: 20, style: r.done ? "fill" : undefined, color: r.done ? ACCENT : GRAY }));
-    return r.extra ? row : Button({ action: "toggle", args: { id: r.id }, label: r.done ? "Gedaan, tik om weg te halen" : "Nog te doen, tik om te vinken" }, row); })); };
+    return r.extra || iso > todayIso(ctx) ? row : Button({ action: "toggle", args: { id: r.id, day: iso }, label: r.done ? "Gedaan, tik om weg te halen" : "Nog te doen, tik om te vinken" }, row); })); };
+const tabs = ctx => { const today = todayIso(ctx), sel = selIso(ctx), mon = addDays(today, -((wdOf(today) + 6) % 7));
+  return HStack({ spacing: 4, maxWidth: "infinity" }, Array.from({ length: 7 }, (_, i) => { const iso = addDays(mon, i), on = iso === sel;
+    return Button({ action: "pick", args: { day: iso }, label: on ? "Deze dag staat open" : "Toon deze dag" },
+      t(NLDAYS[(i + 1) % 7], 13, "semibold", { color: on ? GROUND : iso === today ? ACCENT : GRAY, background: on ? INK : null, ...(on ? {} : { border: { color: LINE, width: 1 } }), cornerRadius: 16, height: 32, maxWidth: "infinity", textAlign: "center" })); })); };
 const heightOf = ctx => ctx.height ?? ({ large: 318, extraLarge: 554, extraWide: 318 }[ctx.family] ?? 318);
 
 widget = {
   layout: 2,
-  initialState: { feed: null, ticks: {} }, refreshMinutes: 30,
+  initialState: { feed: null, ticks: {}, sel: null }, refreshMinutes: 30,
   timeline(ctx) { return midnights(ctx.now); },
-  async load(ctx) { const d = storage.get("data", null);
-    if (!d || typeof d !== "object" || typeof d.day !== "string" || !Array.isArray(d.log)) return;
-    ctx.state.feed = { day: d.day, at: String(d.at || ""), log: d.log.slice(0, 40).map(e => ({ t: String(e?.t ?? "").slice(0, 5), n: String(e?.n ?? "").slice(0, 60), s: String(e?.s ?? e?.n ?? "").slice(0, 24), k: +e?.k || 0, p: +e?.p || 0, c: +e?.c || 0, f: +e?.f || 0 })) }; },
+  async load(ctx) { let d = storage.get("data", null); if (d && typeof d === "object" && !d.days && typeof d.day === "string" && Array.isArray(d.log)) d = { at: d.at, days: { [d.day]: d.log } };   // oude vorm: 1 dag
+    if (!d || typeof d !== "object" || !d.days || typeof d.days !== "object") return;
+    const days = {}, keys = Object.keys(d.days).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && Array.isArray(d.days[k])).sort().slice(-8);
+    for (const k of keys) days[k] = d.days[k].slice(0, 40).map(e => ({ t: String(e?.t ?? "").slice(0, 5), n: String(e?.n ?? "").slice(0, 60), s: String(e?.s ?? e?.n ?? "").slice(0, 24), k: +e?.k || 0, p: +e?.p || 0, c: +e?.c || 0, f: +e?.f || 0 }));
+    ctx.state.feed = { at: String(d.at || ""), days }; },
   actions: {
     refresh(ctx) { return widget.load(ctx); },
     // Zelf vinken: telt mee tot de chat het logt (dan herkent de widget het aan de omschrijving en neemt de log het over).
-    toggle(ctx, args) { const day = isoOf(dayNow(ctx)), id = args?.id; if (!MEALS[id]) return; const t = ctx.state.ticks ?? (ctx.state.ticks = {}), list = t[day] ?? [];
+    pick(ctx, args) { const d = String(args?.day ?? ""); if (/^\d{4}-\d{2}-\d{2}$/.test(d)) ctx.state.sel = d === todayIso(ctx) ? null : d; },
+    toggle(ctx, args) { const day = /^\d{4}-\d{2}-\d{2}$/.test(String(args?.day)) ? args.day : todayIso(ctx), id = args?.id; if (!MEALS[id] || day > todayIso(ctx)) return; const t = ctx.state.ticks ?? (ctx.state.ticks = {}), list = t[day] ?? [];
       t[day] = list.includes(id) ? list.filter(x => x !== id) : [...list, id];
-      for (const k of Object.keys(t)) if (k < day) delete t[k]; },
+      for (const k of Object.keys(t)) if (k < addDays(todayIso(ctx), -8)) delete t[k]; },
   },
-  leftOut: { small: ["toggle"], medium: ["toggle"] },
+  leftOut: { small: ["toggle", "pick"], medium: ["toggle", "pick"] },
   render(ctx) {
-    const f = ctx.family, s = status(ctx), gap = Spacer({ minLength: 8 }), H = heightOf(ctx) - 32;
+    const f = ctx.family, sel = selIso(ctx), s = status(ctx, f === "small" || f === "medium" ? undefined : sel), gap = Spacer({ minLength: 8 }), H = heightOf(ctx) - 32;
     let body;
     if (f === "small") body = [rings(ctx, s, "small"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, photoIcon(), instrIcon(), refreshBtn(32))];
-    else if (f === "medium") body = [rings(ctx, s, "medium"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, photoWide(), instrWide(), refreshBtn())];
+    else if (f === "medium") body = [rings(ctx, s, "medium"), gap, HStack({ spacing: 8, margin: { horizontal: -4, bottom: -4 } }, photoWide(), instrWide(), dashIcon(), refreshBtn())];
     else if (f === "extraWide") body = [HStack({ spacing: 32, align: "top", ...FULL, frameAlign: "topLeading" },
-      VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, links(), Spacer({ minLength: 8 }), agenda(ctx, H - 56)),
+      VStack({ align: "leading", spacing: 0, width: 335, ...FULL, frameAlign: "topLeading" }, links(), Spacer({ minLength: 8 }), tabs(ctx), Spacer({ minLength: 8 }), agenda(ctx, H - 36 - 32 - 16 - 8, sel)),
       VStack({ align: "leading", spacing: 8, width: 335, ...FULL, frameAlign: "topLeading" }, HStack({ spacing: 0, maxWidth: "infinity" }, Spacer({ minLength: 0 }), refreshBtn()), duo(ctx, s)))];
-    else body = [bar(), gap, agenda(ctx, H - 36 - 72 - 16 - 8), gap, duo(ctx, s)];
-    return VStack({ ...root, align: "leading", spacing: 0, design: "rounded" }, body);
+    else body = [bar(), tabs(ctx), agenda(ctx, H - 36 - 32 - 72 - 32, sel), duo(ctx, s)];
+    return VStack({ ...root, align: "leading", spacing: f === "large" || f === "extraLarge" ? 8 : 0, design: "rounded" }, body);
   },
   extraWide: ctx => widget.render(ctx),
   lockScreen: {
