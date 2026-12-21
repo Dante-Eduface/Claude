@@ -1,60 +1,15 @@
 {
- "at": "2026-12-20T19:19:38Z",
- "day": "2026-12-20",
+ "at": "2026-12-21T11:01:13Z",
+ "day": "2026-12-21",
  "log": [
   {
-   "t": "10:15",
-   "n": "Zelfgemaakt flatbread (stuk ~60 g) met 1 plak kaas 48+",
-   "s": "Zelfgemaakt flatb…",
-   "k": 220,
-   "p": 10,
-   "c": 28,
-   "f": 8
-  },
-  {
-   "t": "12:45",
-   "n": "Flatbread (~60 g) met 1 ei en 1 plak kaas 48+",
-   "s": "Flatbread",
-   "k": 305,
-   "p": 17,
-   "c": 28,
-   "f": 14
-  },
-  {
-   "t": "12:50",
-   "n": "Pinda-soja kip (~250 g) met ~120 g gekookte basmati",
-   "s": "Pinda-soja kip",
-   "k": 630,
-   "p": 64,
-   "c": 42,
-   "f": 18
-  },
-  {
-   "t": "15:00",
-   "n": "Overnight oats: 45 g havermout, 200 ml volle melk, 284 g mag",
-   "s": "Overnight oats",
-   "k": 577,
-   "p": 65,
-   "c": 50,
-   "f": 13
-  },
-  {
-   "t": "16:45",
-   "n": "Proteïneshake na de gym (1 schep whey met water)",
-   "s": "Proteïneshake",
-   "k": 120,
-   "p": 24,
-   "c": 3,
-   "f": 2
-  },
-  {
-   "t": "18:00",
-   "n": "Pinda-soja kip (~200 g) met ~150 g gekookte basmati",
-   "s": "Pinda-soja kip",
-   "k": 575,
-   "p": 52,
-   "c": 48,
-   "f": 15
+   "t": "11:58",
+   "n": "Griekse yoghurt 10% vet (2 el, ~40 g)",
+   "s": "Griekse yoghurt 1…",
+   "k": 48,
+   "p": 2,
+   "c": 2,
+   "f": 4
   }
  ]
 }
