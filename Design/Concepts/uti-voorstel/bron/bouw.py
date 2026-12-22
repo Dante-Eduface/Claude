@@ -10,7 +10,7 @@ import openpyxl
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-sys.path.insert(0, str(HERE.parent / "motor"))
+sys.path.insert(0, str(ROOT / ".claude/skills/business-case-maken/motor"))
 from bouwstenen import *  # noqa
 
 WORK = Path(sys.argv[1]).resolve(); OUT = Path(sys.argv[2]).resolve()
@@ -54,7 +54,7 @@ def hb(lbl, hrs, top, val, on=False, off=False, out=False):
 
 def foot(n, total=5):
     return (f'<div class="foot"><div class="logos"><img src="{UTI}"><img src="{EDU}"></div>'
-            f'<span>Draft for validation by UTI, {DATE}</span><span class="sp"></span><span>{n} / {total}</span></div>')
+            f'<span class="sp"></span><span>{n} / {total}</span></div>')
 
 def write(name, body):
     page(str(WORK), name, body)
