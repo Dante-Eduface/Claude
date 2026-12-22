@@ -110,5 +110,5 @@ body.dark > .small, body.dark > .note { color: rgba(255,255,255,0.75); }
 /* Krappe pagina: kleinere ruimte tussen de blokken */
 .stack.tight > * + * { margin-top: 4mm; }
 
-/* Hoed van Eduface in de rechterbovenhoek van elke pagina, deels buiten de pagina. Vervangt de dunne lijn onder de kop (Dante, 22-12-2026). */
-.hoed { position: absolute; top: -5mm; right: -5mm; width: 28mm; height: auto; pointer-events: none; }
+/* Hoed van Eduface rechtsboven, volledig zichtbaar en op de rechtermarge uitgelijnd met de titel. Vervangt de dunne lijn onder de kop (Dante, 22-12-2026). Niet buiten de pagina laten steken: dan krimpt Chromium de hele pagina bij het printen en komt er een witte rand op donkere pagina's. */
+.hoed { position: absolute; top: 13mm; right: 20mm; width: 22mm; height: auto; pointer-events: none; }

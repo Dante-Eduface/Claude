@@ -57,7 +57,7 @@ Uit het menu in `onderdelen.md` kies je per versie: de managementversie krijgt a
 - **PDF:** bij de definitieve versie, of als Dante erom vraagt. Bestandsnaam `<Instelling> Business Case.pdf` (en `... Business Case - champion.pdf`), met de titel ook in de documentgegevens.
 - **pptx:** alleen op verzoek.
 - **Plek:** in een projectomgeving `/mnt/project-files/<klant>/business-case-decks/`, met het bouwscript in `bron/`. In de repo `Design/Concepts/<klant>-voorstel/`. Het bouwscript blijft bewaard, zodat nieuwe cijfers van de klant snel verwerkt zijn.
-- **Voet en kop:** voet met logo's en paginanummer, zonder conceptlabel of datum. Geen lijn onder de kop, wel de hoed in de rechterbovenhoek (zie `huisstijl.md`).
+- **Voet en kop:** voet met logo's en paginanummer, zonder conceptlabel of datum. Geen lijn onder de kop, wel de hoed rechtsboven, volledig zichtbaar (zie `huisstijl.md`).
 - **Logo:** dat van de klant links in de footer, dat van Eduface ernaast (`Design/Merk/logos/`). Schoollogo's in `Design/Merk/logo-van-scholen/Logo's/`. Nooit een logo van een naamgenoot.
 - **Mail aan de champion:** via de skill `schrijven`, als gewone tekst zonder codeblok of citaatstreep.
 

@@ -10,7 +10,7 @@ Vastgelegd 29-10-2026, uit Dantes feedback tijdens het Academica-voorstel. Alles
 - Voetnoten met een sterretje, heel klein, onder de grafiek waar ze bij horen.
 - Geef elke pagina één eigen blikvanger (groot getal, poppetjes, balken per docent). Zonder blikvanger lijken pagina's op elkaar.
 - Laat ruimte: A4 staand, marge 20 mm, liever een halflege pagina dan een volle.
-- **Geen dunne lijn onder de kop.** Die leest als AI-sjabloon (Dante, 22-12-2026). In plaats daarvan staat de Eduface-hoed (`motor/hoed.png`, ook in `Design/Merk/logos/hoed_groen.png`) in de rechterbovenhoek van elke pagina, deels buiten de pagina. `page()` zet hem er vanzelf op.
+- **Geen dunne lijn onder de kop.** Die leest als AI-sjabloon (Dante, 22-12-2026). In plaats daarvan staat de Eduface-hoed (`motor/hoed.png`, ook in `Design/Merk/logos/hoed_groen.png`) rechtsboven op elke pagina, 22 mm breed, volledig zichtbaar en op de rechtermarge uitgelijnd met de titel. Nooit buiten de pagina laten steken: Chromium krimpt dan de hele pagina bij het printen en op donkere pagina's komt een witte rand rechts en onder. `page()` zet hem er vanzelf op.
 - **Geen conceptlabel in de voet.** Geen "Draft for validation" of datum onderaan. De voet heeft alleen de logo's en het paginanummer (Dante, 22-12-2026). Wat nog open is staat in gele `todo()`-blokken, niet in de voet.
 
 ## Afwisseling door het document
