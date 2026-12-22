@@ -74,7 +74,7 @@ Alle kennis uit de skill (SKILL.md, onderdelen.md, huisstijl.md) staat letterlij
 
 ## 6. De managementversie die nu staat
 
-Zes pagina's, Engels, **Letter** (Dante heeft nog niet bevestigd of dit goed is, A4 is de skill-standaard), accent UTI-navy `#101828`:
+Vijf pagina's (sinds 22-12-2026 zonder Next steps), Engels, **Letter** (Dante heeft nog niet bevestigd of dit goed is, A4 is de skill-standaard), accent UTI-navy `#101828`:
 1. **Proposal**: Eduface-zin (Leiden en Radboud, docent keurt goed), de vraag, 19.130 uur tegenover $79.200.
 2. **Challenge**: groei 29 naar 98 secties, 14% naar 42%, ingepland tegenover nodig (65 / 90 / 135 minuten).
 3. **Return**: uren-grafiek en de drie cases in kolommen, plus de freed-capacity-noot.

@@ -52,7 +52,7 @@ def hb(lbl, hrs, top, val, on=False, off=False, out=False):
     fill = f'<div class="fill{" out" if out else ""}" style="width:{w:.2f}%"></div>'
     return f'<div class="{cls}"><span>{lbl}</span><div class="track">{fill}</div><b>{val}</b></div>'
 
-def foot(n, total=6):
+def foot(n, total=5):
     return (f'<div class="foot"><div class="logos"><img src="{UTI}"><img src="{EDU}"></div>'
             f'<span>Draft for validation by UTI, {DATE}</span><span class="sp"></span><span>{n} / {total}</span></div>')
 
@@ -148,24 +148,6 @@ write("5-risk", f'''
 {risk("Grading time is an estimate", ["UTI's 30 to 60 minutes per section is not tracked", "A control group logs grading time before and during the pilot", "The result is rerun in the model with measured numbers"], "Middel")}
 {risk("Review depth will differ per instructor", ["UTI approves the model's instructions once, at organisation level. Instructors run the checks on the AI's proposals", "Some instructors will approve every proposal. Others will check a sample, to see whether the model understood the assignment", "Eduface does not recommend sampling, but expects it to happen. The pilot measures review time per section"], "Middel")}
 {risk("The tool must take enough time off", [f"Eduface assumes {pc(RED)}, tested in the pilot", "Time the instructor still spends reviewing stays in the numbers", "How much time is saved depends on how deeply UTI reviews"], "Laag tot middel")}
-</div>''')
-
-# 06 Next steps (dark)
-write("6-next-steps", f'''
-<h1>Next steps</h1>
-<div class="stack">
-  <section class="card primary">{ttl("rocket","What the pilot measures")}
-    <table class="t" style="margin-top:3mm"><tr><th style="text-align:left">Measure</th><th style="text-align:left;padding-left:4mm">Tests</th></tr>
-      <tr><td style="color:var(--accent);font-weight:600">Grading time per section</td><td style="text-align:left;padding-left:4mm">The 45 minutes and the {pc(RED)} (High: {pc(HIGH['r'])})</td></tr>
-      <tr><td style="color:var(--accent);font-weight:600">Grading outside scheduled hours</td><td style="text-align:left;padding-left:4mm">The gap of about 25 minutes in two section shifts</td></tr>
-      <tr><td style="color:var(--accent);font-weight:600">Review time per section</td><td style="text-align:left;padding-left:4mm">Proposals approved in full against proposals sampled, and the time each takes</td></tr>
-      <tr><td style="color:var(--accent);font-weight:600">Pay rules, two and three sections</td><td style="text-align:left;padding-left:4mm">Paid time or not, and the rate</td></tr>
-    </table>
-  </section>
-  <section class="card secondary">{ttl("chat","Decision rule")}
-    <p class="desc">The licence pays for itself if the pilot shows about {NEED_MIN:.0f} minutes a day less paid or overtime grading per instructor with two or three sections.</p>
-  </section>
-  {todo("Dates for the pilot and the next meetings are not in the calendar yet. Please add the steps you want to see here, with who and when.", label="Open point")}
 </div>''')
 
 # ------------------------------------------------------------------ renderen
