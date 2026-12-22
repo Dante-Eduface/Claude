@@ -111,4 +111,4 @@ body.dark > .small, body.dark > .note { color: rgba(255,255,255,0.75); }
 .stack.tight > * + * { margin-top: 4mm; }
 
 /* Hoed van Eduface in de rechterbovenhoek van elke pagina, deels buiten de pagina. Vervangt de dunne lijn onder de kop (Dante, 22-12-2026). */
-.hoed { position: absolute; top: -9mm; right: -9mm; width: 46mm; height: auto; pointer-events: none; }
+.hoed { position: absolute; top: -5mm; right: -5mm; width: 28mm; height: auto; pointer-events: none; }
