@@ -12,7 +12,8 @@ const MEALS = {
 };
 const KEYS = { oats: ["oats", "havermout", "overnight"], diner: ["avondeten", "diner"], whey: ["shake", "whey"], kwarkbak: ["kwark"] };
 const TIMES = { kwarkbak: "12:00", oats: "14:30", diner: "18:00" };   // vaste maaltijden (Todoist: Lunch 12:00, Tussendoortje 14:30, Avondeten 18:00)
-const GYM = { 2: "16:45", 4: "16:45", 6: "16:45", 0: "16:45" };   // di, do, za, zo: protein shake na de gym (training 15:15 tot 16:45 volgens Todoist)
+const GYM = { 2: "16:45", 4: "16:45", 6: "16:45", 0: "16:45" };
+const GYMDAY = { "2026-12-22": null, "2026-12-23": "16:45" };   // verschoven: Upper van di 22-12 naar wo 23-12   // di, do, za, zo: protein shake na de gym (training 15:15 tot 16:45 volgens Todoist)
 const MATCH = ["oats", "whey", "diner", "kwarkbak"];   // volgorde waarin een log-regel aan een plan-item gekoppeld wordt
 const CHAT = "https://claude.ai/code/session_011t24oPR8mFWWH41qFtCR1n";   // de chat "Food loggen": daar stuur je de foto
 const DASH = "https://claude.ai/artifact/Qviyjt5ZCTHGvqDiPNHpR2";   // Dashboard: dagrapport met eten, gewicht, training en geld
@@ -100,7 +101,7 @@ const bar = () => HStack({ spacing: 8 }, photoWide(), instrWide(), dashIcon(), r
 const cap = s => second(s, 13, LEFT);
 // Agenda: gepland eten met tijd, plus wat je echt at. Een log-regel wordt aan een plan-item gekoppeld op woorden in de omschrijving
 // (KEYS); wat nergens bij hoort komt er als extra regel bij. Meer regels = kleinere regels.
-const rowsOf = (ctx, iso = todayIso(ctx)) => { const wd = wdOf(iso), ids = [...Object.keys(TIMES), ...(GYM[wd] ? ["whey"] : [])], time = id => (id === "whey" ? GYM[wd] : TIMES[id]);
+const rowsOf = (ctx, iso = todayIso(ctx)) => { const wd = wdOf(iso), gym = iso in GYMDAY ? GYMDAY[iso] : GYM[wd], ids = [...Object.keys(TIMES), ...(gym ? ["whey"] : [])], time = id => (id === "whey" ? gym : TIMES[id]);
   const pool = logOf(ctx, iso).map(e => ({ ...e, used: false })), got = {};
   for (const id of MATCH) { if (!ids.includes(id)) continue; const mins = hm => (+hm.slice(0, 2)) * 60 + (+hm.slice(3, 5)) || 0, at = mins(time(id)), c = pool.filter(x => !x.used && (KEYS[id].some(w => x.n.toLowerCase().includes(w)) || (id === "diner" && mins(x.t) >= 1020))).sort((a, b) => Math.abs(mins(a.t) - at) - Math.abs(mins(b.t) - at)), e = c[0]; if (e) { e.used = true; got[id] = e; } }
   const ticked = (ctx.state.ticks ?? {})[iso] ?? [];
