@@ -1,24 +1,15 @@
 {
- "at": "2026-12-21T18:58:24Z",
+ "at": "2026-12-22T18:22:45Z",
  "days": {
-  "2026-12-21": [
+  "2026-12-22": [
    {
-    "t": "11:58",
-    "n": "Griekse yoghurt 10% vet (2 el, ~40 g)",
-    "s": "Griekse yoghurt 1…",
-    "k": 48,
-    "p": 2,
-    "c": 2,
-    "f": 4
-   },
-   {
-    "t": "12:30",
-    "n": "Kip-fried rice met bloemkoolrijst, 1 bakje",
-    "s": "Kip-fried rice",
-    "k": 445,
-    "p": 69,
-    "c": 20,
-    "f": 5
+    "t": "12:00",
+    "n": "Kwarkbak (250 g kwark, 30 g whey, 10 g chia) [gepland]",
+    "s": "Kwarkbak",
+    "k": 320,
+    "p": 48,
+    "c": 16,
+    "f": 6
    },
    {
     "t": "14:30",
@@ -28,24 +19,6 @@
     "p": 54,
     "c": 54,
     "f": 15
-   },
-   {
-    "t": "14:39",
-    "n": "3 boterhammen met boter en melkhagelslag (geschat: 3x35 g br",
-    "s": "3 boterhammen",
-    "k": 585,
-    "p": 12,
-    "c": 80,
-    "f": 26
-   },
-   {
-    "t": "18:00",
-    "n": "Kip 300 g (gebakken gewicht) met 200 g kool",
-    "s": "Kip 300 g",
-    "k": 545,
-    "p": 96,
-    "c": 8,
-    "f": 11
    }
   ]
  }
