@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T20:10:42Z",
+ "at": "2026-12-23T20:11:23Z",
  "days": {
   "2026-12-23": [
    {
@@ -21,6 +21,15 @@
     "f": 0
    },
    {
+    "t": "12:00",
+    "n": "Kwarkbak (250 g kwark, 30 g whey, 10 g chia), afgevinkt in w",
+    "s": "Kwarkbak",
+    "k": 320,
+    "p": 48,
+    "c": 16,
+    "f": 6
+   },
+   {
     "t": "13:20",
     "n": "Kip-fried rice met bloemkoolrijst, 1 bakje",
     "s": "Kip-fried rice",
@@ -28,6 +37,15 @@
     "p": 69,
     "c": 20,
     "f": 5
+   },
+   {
+    "t": "14:30",
+    "n": "Overnight oats (45 g havermout, 200 ml volle melk, 150 g kwa",
+    "s": "Overnight oats",
+    "k": 550,
+    "p": 54,
+    "c": 54,
+    "f": 15
    },
    {
     "t": "17:45",
