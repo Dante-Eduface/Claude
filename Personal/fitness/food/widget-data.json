@@ -1,51 +1,15 @@
 {
- "at": "2026-12-22T19:29:48Z",
+ "at": "2026-12-23T09:34:39Z",
  "days": {
-  "2026-12-22": [
+  "2026-12-23": [
    {
-    "t": "12:00",
-    "n": "Kwarkbak (250 g kwark, 30 g whey, 10 g chia) [gepland]",
-    "s": "Kwarkbak",
-    "k": 320,
-    "p": 48,
-    "c": 16,
-    "f": 6
-   },
-   {
-    "t": "14:30",
-    "n": "Overnight oats (45 g havermout, 200 ml volle melk, 150 g kwa",
-    "s": "Overnight oats",
-    "k": 550,
-    "p": 54,
-    "c": 54,
-    "f": 15
-   },
-   {
-    "t": "18:00",
-    "n": "Kip-fried rice met bloemkoolrijst, 1 bakje",
-    "s": "Kip-fried rice",
-    "k": 445,
-    "p": 69,
-    "c": 20,
+    "t": "10:34",
+    "n": "Zelfgemaakt flatbread met zaadjes (~60 g, foto)",
+    "s": "Zelfgemaakt flatb…",
+    "k": 150,
+    "p": 7,
+    "c": 18,
     "f": 5
-   },
-   {
-    "t": "19:20",
-    "n": "Dubai poffertjes (geschat: ~10 poffertjes met pistache-choco",
-    "s": "Dubai poffertjes",
-    "k": 550,
-    "p": 10,
-    "c": 60,
-    "f": 30
-   },
-   {
-    "t": "20:29",
-    "n": "Nature Valley Protein reep pinda-chocolade (40 g)",
-    "s": "Nature Valley Pro…",
-    "k": 190,
-    "p": 10,
-    "c": 14,
-    "f": 12
    }
   ]
  }
