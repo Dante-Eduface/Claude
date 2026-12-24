@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T18:22:52Z",
+ "at": "2026-12-24T21:13:23Z",
  "days": {
   "2026-12-24": [
    {
@@ -28,6 +28,33 @@
     "p": 54,
     "c": 54,
     "f": 15
+   },
+   {
+    "t": "18:00",
+    "n": "Zoete aardappel (~200 g), stoofvlees (~150 g), 1 aardappelgr",
+    "s": "Zoete aardappel",
+    "k": 760,
+    "p": 49,
+    "c": 72,
+    "f": 30
+   },
+   {
+    "t": "19:00",
+    "n": "IJs 50 g (schatting)",
+    "s": "IJs 50 g",
+    "k": 110,
+    "p": 2,
+    "c": 13,
+    "f": 6
+   },
+   {
+    "t": "19:30",
+    "n": "Extra kwarkbak met whey",
+    "s": "Extra kwarkbak",
+    "k": 320,
+    "p": 48,
+    "c": 16,
+    "f": 6
    }
   ]
  }
