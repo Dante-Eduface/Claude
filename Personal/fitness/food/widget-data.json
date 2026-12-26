@@ -1,51 +1,15 @@
 {
- "at": "2026-12-25T15:06:04Z",
+ "at": "2026-12-26T10:56:40Z",
  "days": {
-  "2026-12-25": [
+  "2026-12-26": [
    {
-    "t": "10:54",
-    "n": "Kipsalade met mayo, mais, erwten, ananas, paprika (150 g, sc",
-    "s": "Kipsalade",
-    "k": 300,
-    "p": 18,
-    "c": 12,
-    "f": 20
-   },
-   {
-    "t": "14:00",
-    "n": "4 gekookte eieren",
-    "s": "4 gekookte eieren",
-    "k": 310,
-    "p": 25,
-    "c": 2,
-    "f": 21
-   },
-   {
-    "t": "15:30",
-    "n": "Kipsalade, tweede portie (aanname 150 g, schatting)",
-    "s": "Kipsalade, tweede…",
-    "k": 300,
-    "p": 18,
-    "c": 12,
-    "f": 20
-   },
-   {
-    "t": "15:30",
-    "n": "4 mini broodjes (~25 g per stuk, zonder beleg, schatting)",
-    "s": "4 mini broodjes",
-    "k": 280,
-    "p": 10,
-    "c": 52,
-    "f": 3
-   },
-   {
-    "t": "16:05",
-    "n": "Nature Valley Protein reep pinda-chocolade (40 g)",
-    "s": "Nature Valley Pro…",
-    "k": 190,
-    "p": 10,
-    "c": 13,
-    "f": 12
+    "t": "11:56",
+    "n": "3 gekookte eieren",
+    "s": "3 gekookte eieren",
+    "k": 235,
+    "p": 19,
+    "c": 1,
+    "f": 16
    }
   ]
  }
